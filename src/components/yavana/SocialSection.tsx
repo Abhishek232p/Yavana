@@ -84,13 +84,13 @@ export default function SocialSection() {
                 ease: 'easeOut',
                 delay: 0.1 * index,
               }}
-              className={`${moment.span} group relative ${moment.height} rounded-2xl overflow-hidden cursor-pointer`}
+              className={`${moment.span} group relative ${moment.height} rounded-2xl overflow-hidden cursor-pointer polaroid-frame`}
             >
               <Image
                 src={moment.image}
                 alt={moment.label}
                 fill
-                className="object-cover transition-transform duration-1000 group-hover:scale-110"
+                className="object-cover transition-all duration-1000 group-hover:scale-110 vintage-hover"
                 sizes="(max-width: 768px) 50vw, 33vw"
               />
               {/* Instagram icon watermark */}
@@ -111,7 +111,7 @@ export default function SocialSection() {
           ))}
         </div>
 
-        {/* Instagram link */}
+        {/* Instagram link with gradient text */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
@@ -122,9 +122,15 @@ export default function SocialSection() {
             href="https://instagram.com/yavanapushkar"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-ivory/30 text-xs tracking-[0.3em] uppercase font-sans hover:text-gold/50 transition-colors duration-500"
+            className="inline-flex items-center gap-2 text-xs tracking-[0.3em] uppercase font-sans hover:opacity-80 transition-opacity duration-500"
+            style={{
+              backgroundImage: 'linear-gradient(90deg, #C4A96A, #D4BC8A, #6B7B5E)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+            }}
           >
-            <Instagram size={14} />
+            <Instagram size={14} style={{ WebkitTextFillColor: '#C4A96A' }} />
             Follow the journey @yavanapushkar
           </a>
         </motion.div>

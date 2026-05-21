@@ -64,7 +64,15 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.2, ease: 'easeOut', delay: 0.3 }}
               className="font-serif text-7xl sm:text-8xl md:text-9xl font-light tracking-[0.15em] text-white mb-6"
-              style={{ textShadow: '0 0 40px rgba(196, 169, 106, 0.15), 0 2px 10px rgba(0,0,0,0.3)' }}
+              style={{
+                textShadow: '0 0 40px rgba(196, 169, 106, 0.15), 0 2px 10px rgba(0,0,0,0.3)',
+                backgroundImage: 'linear-gradient(90deg, #ffffff 0%, #D4BC8A 25%, #ffffff 50%, #D4BC8A 75%, #ffffff 100%)',
+                backgroundSize: '200% auto',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                animation: 'shimmer-text 8s linear infinite',
+              }}
             >
               YAVANĀ
             </motion.h1>
@@ -76,6 +84,24 @@ export default function HeroSection() {
             >
               Where silence becomes an experience.
             </motion.p>
+
+            {/* Golden line that expands from center */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1, delay: 1.0 }}
+              className="flex justify-start mb-8"
+            >
+              <div
+                className="h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent origin-center"
+                style={{
+                  animation: 'golden-line-center 2.5s ease-out 1.2s forwards',
+                  width: '0px',
+                  maxWidth: '200px',
+                }}
+              />
+            </motion.div>
+
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -83,9 +109,9 @@ export default function HeroSection() {
               className="flex items-center gap-3 text-white/70 text-sm tracking-[0.3em] uppercase font-sans"
             >
               <span>Pushkar</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+              <span className="w-1.5 h-1.5 rounded-full bg-gold" style={{ animation: 'dot-pulse 3s ease-in-out infinite' }} />
               <span>Café</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+              <span className="w-1.5 h-1.5 rounded-full bg-gold" style={{ animation: 'dot-pulse 3s ease-in-out infinite 1s' }} />
               <span>Sanctuary</span>
             </motion.div>
           </div>
@@ -118,12 +144,27 @@ export default function HeroSection() {
         </div>
       </motion.div>
 
+      {/* Warm fog/mist at bottom */}
+      <div className="absolute bottom-0 left-0 right-0 h-40 pointer-events-none z-10">
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent"
+          style={{ animation: 'warm-fog 12s ease-in-out infinite' }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'linear-gradient(to top, rgba(196,169,106,0.08) 0%, rgba(139,115,85,0.04) 40%, transparent 100%)',
+            animation: 'warm-fog-reverse 15s ease-in-out infinite',
+          }}
+        />
+      </div>
+
       {/* Scroll Indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 2 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-3"
       >
         <span className="text-white/50 text-xs tracking-[0.3em] uppercase font-sans">
           Scroll

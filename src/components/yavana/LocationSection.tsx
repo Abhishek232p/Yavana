@@ -5,6 +5,13 @@ import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { MapPin, Clock, Phone } from 'lucide-react';
 
+const journeyBadges = [
+  { emoji: '🔔', label: 'Temple Bells' },
+  { emoji: '🌤️', label: 'Evening Light' },
+  { emoji: '🏛️', label: 'Rooftop Skyline' },
+  { emoji: '🚶', label: 'Walking Journey' },
+];
+
 export default function LocationSection() {
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
@@ -15,8 +22,10 @@ export default function LocationSection() {
       id="visit"
       className="relative py-32 md:py-40 bg-ivory-light texture-overlay overflow-hidden"
     >
-      {/* Compass rose decorative element */}
-      <div className="absolute top-20 right-10 md:right-20 compass-rose z-[2]">
+      {/* Compass rose decorative element - slowly rotating */}
+      <div className="absolute top-20 right-10 md:right-20 compass-rose z-[2]"
+        style={{ animation: 'compass-rotate 120s linear infinite' }}
+      >
         <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="60" cy="60" r="55" stroke="#C4A96A" strokeWidth="0.5" />
           <circle cx="60" cy="60" r="40" stroke="#C4A96A" strokeWidth="0.3" />
@@ -29,6 +38,20 @@ export default function LocationSection() {
           <text x="117" y="63" textAnchor="middle" fill="#C4A96A" fontSize="7" fontFamily="serif">E</text>
           <text x="60" y="118" textAnchor="middle" fill="#C4A96A" fontSize="7" fontFamily="serif">S</text>
           <text x="4" y="63" textAnchor="middle" fill="#C4A96A" fontSize="7" fontFamily="serif">W</text>
+        </svg>
+      </div>
+
+      {/* Animated dotted path SVG */}
+      <div className="absolute left-1/2 top-1/4 -translate-x-1/2 pointer-events-none z-[1] w-full max-w-2xl px-8">
+        <svg width="100%" height="400" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-[0.08]">
+          <path
+            d="M100 50 C200 50 150 150 250 150 S350 250 300 300 S450 350 500 380"
+            stroke="#C4A96A"
+            strokeWidth="1.5"
+            strokeDasharray="6 6"
+            style={{ animation: 'dash-flow 2s linear infinite' }}
+            fill="none"
+          />
         </svg>
       </div>
 
@@ -97,18 +120,17 @@ export default function LocationSection() {
               noise of the world falls away like a veil.
             </p>
 
-            {/* Journey Tags with pulse animation */}
+            {/* Journey Tags with weather/time badges */}
             <div className="flex flex-wrap gap-3">
-              {['Temple Bells', 'Evening Lights', 'Rooftop Skyline', 'Walking Journey'].map(
-                (tag) => (
-                  <span
-                    key={tag}
-                    className="px-4 py-2 text-xs tracking-[0.2em] uppercase font-sans text-olive border border-gold/20 rounded-full animate-tag-pulse"
-                  >
-                    {tag}
-                  </span>
-                )
-              )}
+              {journeyBadges.map((badge) => (
+                <span
+                  key={badge.label}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs tracking-[0.2em] uppercase font-sans text-olive border border-gold/20 rounded-full animate-tag-pulse"
+                >
+                  <span className="text-sm">{badge.emoji}</span>
+                  {badge.label}
+                </span>
+              ))}
             </div>
 
             {/* Location Details */}

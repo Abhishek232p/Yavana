@@ -56,14 +56,14 @@ export default function StorySection() {
 
         {/* Split Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          {/* Left - Doorway Image */}
+          {/* Left - Doorway Image with warm light leak */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 1.2, ease: 'easeOut', delay: 0.2 }}
             className="relative"
           >
-            <div className="arch-shape overflow-hidden shadow-[0_30px_80px_rgba(44,44,44,0.2),0_10px_30px_rgba(44,44,44,0.1)]">
+            <div className="arch-shape overflow-hidden shadow-[0_30px_80px_rgba(44,44,44,0.2),0_10px_30px_rgba(44,44,44,0.1)] relative">
               <Image
                 src="/images/story-doorway.png"
                 alt="Pushkar Doorway"
@@ -71,6 +71,14 @@ export default function StorySection() {
                 height={1152}
                 className="w-full h-auto object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+              {/* Warm light leak overlay */}
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background: 'linear-gradient(135deg, transparent 40%, rgba(196,169,106,0.15) 60%, rgba(212,168,75,0.08) 80%, transparent 100%)',
+                  animation: 'light-leak 8s ease-in-out infinite',
+                }}
               />
             </div>
             {/* Decorative arch overlay */}
@@ -95,7 +103,10 @@ export default function StorySection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, ease: 'easeOut', delay: 0.6 + index * 0.2 }}
-                className="text-charcoal-light text-lg leading-relaxed font-sans font-light"
+                className={`text-charcoal-light text-lg leading-relaxed font-sans font-light ${
+                  index === 0 ? 'drop-cap' : ''
+                }`}
+                style={{ textIndent: index > 0 ? '1.5em' : undefined }}
               >
                 {text}
               </motion.p>
@@ -105,7 +116,16 @@ export default function StorySection() {
                 Pushkar
               </span>
               <span className="w-1 h-1 rounded-full bg-gold/40" />
-              <span className="text-gold/60 text-xs tracking-[0.3em] uppercase font-sans">
+              {/* Lotus icon before "Since 2023" */}
+              <span className="flex items-center gap-1.5 text-gold/60 text-xs tracking-[0.3em] uppercase font-sans">
+                <svg width="10" height="10" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-50">
+                  <ellipse cx="100" cy="60" rx="15" ry="35" transform="rotate(0 100 100)" fill="#C4A96A" />
+                  <ellipse cx="100" cy="60" rx="15" ry="35" transform="rotate(72 100 100)" fill="#C4A96A" />
+                  <ellipse cx="100" cy="60" rx="15" ry="35" transform="rotate(144 100 100)" fill="#C4A96A" />
+                  <ellipse cx="100" cy="60" rx="15" ry="35" transform="rotate(216 100 100)" fill="#C4A96A" />
+                  <ellipse cx="100" cy="60" rx="15" ry="35" transform="rotate(288 100 100)" fill="#C4A96A" />
+                  <circle cx="100" cy="100" r="10" fill="#C4A96A" />
+                </svg>
                 Since 2023
               </span>
             </div>

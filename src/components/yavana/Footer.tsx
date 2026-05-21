@@ -1,7 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { Instagram, Facebook, Twitter, Mail } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Instagram, Facebook, Twitter, Mail, ArrowUp } from 'lucide-react';
 
 const footerLinks = [
   { label: 'Story', href: '#story' },
@@ -30,8 +31,12 @@ export default function Footer() {
     }
   };
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <footer className="relative bg-ivory border-t border-gold/10">
+    <footer className="relative bg-ivory border-t border-gold/10 linen-texture">
       {/* Decorative arch divider at top */}
       <div className="absolute -top-px left-0 right-0 flex justify-center pointer-events-none overflow-hidden h-8">
         <svg
@@ -49,7 +54,7 @@ export default function Footer() {
         </svg>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 items-start">
           {/* Logo & Description */}
           <div className="space-y-5">
@@ -101,7 +106,7 @@ export default function Footer() {
                   key={social.label}
                   href={social.href}
                   aria-label={social.label}
-                  className="w-10 h-10 rounded-full border border-gold/20 flex items-center justify-center text-charcoal-light/50 hover:text-gold hover:border-gold/40 hover:shadow-[0_0_12px_rgba(196,169,106,0.2)] transition-all duration-500"
+                  className="w-10 h-10 rounded-full border border-gold/20 flex items-center justify-center text-charcoal-light/50 hover:text-gold hover:border-gold/40 hover:shadow-[0_0_12px_rgba(196,169,106,0.2)] hover:rotate-12 transition-all duration-500"
                 >
                   <social.icon size={16} />
                 </a>
@@ -115,12 +120,27 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-16 pt-8 border-t border-gold/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-charcoal-light/30 text-xs font-sans font-light tracking-wider">
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.5, delay: 0.5 }}
+            className="text-charcoal-light/30 text-xs font-sans font-light tracking-wider"
+          >
             &copy; 2025 Yavanā Pushkar. All rights reserved.
-          </p>
-          <p className="text-charcoal-light/20 text-xs font-sans font-light tracking-wider">
-            Crafted with stillness
-          </p>
+          </motion.p>
+          <div className="flex items-center gap-6">
+            <p className="text-charcoal-light/20 text-xs font-sans font-light tracking-wider">
+              Crafted with stillness
+            </p>
+            {/* Back to top button */}
+            <button
+              onClick={scrollToTop}
+              className="group w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center text-charcoal-light/30 hover:text-gold hover:border-gold/40 hover:-translate-y-0.5 transition-all duration-500"
+              aria-label="Back to top"
+            >
+              <ArrowUp size={12} className="transition-transform duration-300 group-hover:-translate-y-0.5" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

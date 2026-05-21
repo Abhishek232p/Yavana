@@ -416,3 +416,290 @@ html {
   opacity: 0.06;
   pointer-events: none;
 }
+
+/* ============================
+   ADDITIONAL ANIMATION KEYFRAMES (Task 6-d/6-e)
+   ============================ */
+
+/* Navbar warm shadow (gold/amber tint) */
+@keyframes warm-shadow-pulse {
+  0%, 100% { box-shadow: 0 4px 30px rgba(196, 169, 106, 0.08); }
+  50% { box-shadow: 0 4px 35px rgba(196, 169, 106, 0.14); }
+}
+
+/* Shimmer gradient text sweep */
+@keyframes shimmer-text {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Golden line expand from center */
+@keyframes golden-line-center {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+/* Gentle dot pulse */
+@keyframes dot-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.6); opacity: 0.4; }
+}
+
+/* Warm fog drift at bottom */
+@keyframes warm-fog {
+  0% { transform: translateX(-5%) scaleX(1.1); opacity: 0.3; }
+  50% { transform: translateX(2%) scaleX(1); opacity: 0.5; }
+  100% { transform: translateX(-5%) scaleX(1.1); opacity: 0.3; }
+}
+
+@keyframes warm-fog-reverse {
+  0% { transform: translateX(3%) scaleX(1); opacity: 0.25; }
+  50% { transform: translateX(-4%) scaleX(1.1); opacity: 0.45; }
+  100% { transform: translateX(3%) scaleX(1); opacity: 0.25; }
+}
+
+/* Light leak (warm gold overlay drift) */
+@keyframes light-leak {
+  0% { transform: translate(-30%, -30%) rotate(15deg); opacity: 0; }
+  20% { opacity: 0.15; }
+  80% { opacity: 0.08; }
+  100% { transform: translate(30%, 30%) rotate(15deg); opacity: 0; }
+}
+
+/* Drop cap styling */
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-cormorant), serif;
+  font-size: 4em;
+  line-height: 0.8;
+  padding-right: 0.1em;
+  padding-top: 0.05em;
+  color: #C4A96A;
+  font-weight: 300;
+}
+
+/* Steam animation for menu items */
+@keyframes steam-wisp {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+  15% { opacity: 0.4; }
+  50% { transform: translateY(-20px) translateX(5px) scale(1.3); opacity: 0.2; }
+  100% { transform: translateY(-40px) translateX(-3px) scale(0.8); opacity: 0; }
+}
+
+@keyframes steam-wisp-2 {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+  15% { opacity: 0.3; }
+  50% { transform: translateY(-25px) translateX(-6px) scale(1.2); opacity: 0.15; }
+  100% { transform: translateY(-45px) translateX(4px) scale(0.7); opacity: 0; }
+}
+
+/* Light flicker for atmosphere section */
+@keyframes warm-flicker {
+  0%, 100% { background-color: rgba(245, 240, 232, 1); }
+  25% { background-color: rgba(248, 242, 230, 1); }
+  50% { background-color: rgba(243, 238, 228, 1); }
+  75% { background-color: rgba(247, 241, 232, 1); }
+}
+
+/* Book page turn CSS */
+@keyframes page-turn {
+  0% { transform: perspective(600px) rotateY(0deg); }
+  100% { transform: perspective(600px) rotateY(-15deg); }
+}
+
+/* Ambient text crossfade */
+@keyframes ambient-fade {
+  0%, 20% { opacity: 1; }
+  25%, 45% { opacity: 0; }
+  50%, 70% { opacity: 0; }
+  75%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Cloud / mist drift for rooftop */
+@keyframes cloud-drift {
+  0% { transform: translateX(-10%); opacity: 0.15; }
+  50% { transform: translateX(5%); opacity: 0.25; }
+  100% { transform: translateX(-10%); opacity: 0.15; }
+}
+
+@keyframes cloud-drift-slow {
+  0% { transform: translateX(8%); opacity: 0.1; }
+  50% { transform: translateX(-6%); opacity: 0.2; }
+  100% { transform: translateX(8%); opacity: 0.1; }
+}
+
+/* Star twinkle */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* Paper texture noise */
+.paper-texture {
+  position: relative;
+}
+.paper-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+/* Film grain overlay */
+.film-grain {
+  position: relative;
+}
+.film-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: overlay;
+}
+
+/* Linen texture for footer */
+.linen-texture {
+  position: relative;
+}
+.linen-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C4A96A' stroke-width='0.3' opacity='0.08'%3E%3Cline x1='0' y1='0' x2='80' y2='80'/%3E%3Cline x1='10' y1='0' x2='80' y2='70'/%3E%3Cline x1='20' y1='0' x2='80' y2='60'/%3E%3Cline x1='30' y1='0' x2='80' y2='50'/%3E%3Cline x1='0' y1='10' x2='70' y2='80'/%3E%3Cline x1='0' y1='20' x2='60' y2='80'/%3E%3Cline x1='0' y1='30' x2='50' y2='80'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Scroll progress glow */
+.scroll-progress-glow {
+  box-shadow: 0 0 8px rgba(196, 169, 106, 0.4), 0 0 2px rgba(196, 169, 106, 0.6);
+}
+
+/* Polaroid frame effect */
+.polaroid-frame {
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.polaroid-frame:hover {
+  padding: 12px 12px 40px 12px;
+  background: #FAF7F0;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15), 0 2px 10px rgba(0, 0, 0, 0.1);
+  transform: rotate(-1deg) scale(1.02);
+}
+
+/* Concentric ripple */
+@keyframes ripple {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* Typewriter cursor blink */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Candle flame in modal */
+@keyframes candle-flame {
+  0%, 100% { transform: scaleY(1) scaleX(1) rotate(0deg); opacity: 0.9; }
+  20% { transform: scaleY(1.1) scaleX(0.9) rotate(-2deg); opacity: 1; }
+  40% { transform: scaleY(0.95) scaleX(1.05) rotate(1deg); opacity: 0.85; }
+  60% { transform: scaleY(1.05) scaleX(0.95) rotate(-1deg); opacity: 0.95; }
+  80% { transform: scaleY(0.98) scaleX(1.02) rotate(2deg); opacity: 0.9; }
+}
+
+/* Checkmark draw animation */
+@keyframes checkmark-draw {
+  0% { stroke-dashoffset: 50; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Float up label animation */
+@keyframes float-label {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-4px); }
+}
+
+/* Compass slow rotate */
+@keyframes compass-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Dotted path dash animation */
+@keyframes dash-flow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -20; }
+}
+
+/* Section fade transition */
+@keyframes section-fade-in {
+  0% { opacity: 0.85; }
+  100% { opacity: 1; }
+}
+
+/* Clip path reveal from bottom */
+@keyframes clip-reveal {
+  0% { clip-path: inset(100% 0 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
+/* Gold glow text */
+.gold-glow-text {
+  text-shadow: 0 0 10px rgba(196, 169, 106, 0.3), 0 0 20px rgba(196, 169, 106, 0.1);
+}
+
+/* Nav underline from center */
+.nav-underline-center {
+  position: relative;
+}
+.nav-underline-center::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: #C4A96A;
+  transition: width 0.5s ease, left 0.5s ease;
+}
+.nav-underline-center:hover::after {
+  width: 100%;
+  left: 0%;
+}
+
+/* Warm shadow for cards */
+.warm-shadow {
+  box-shadow: 0 4px 20px rgba(139, 115, 85, 0.08), 0 1px 6px rgba(196, 169, 106, 0.05);
+  transition: box-shadow 0.7s ease;
+}
+.warm-shadow:hover {
+  box-shadow: 0 12px 50px rgba(139, 115, 85, 0.15), 0 4px 20px rgba(196, 169, 106, 0.1);
+}
+
+/* Vintage sepia on hover */
+.vintage-hover {
+  transition: filter 0.7s ease;
+}
+.vintage-hover:hover {
+  filter: sepia(0.2) saturate(0.9) brightness(0.95);
+}
+
+/* Mouse glow following (set via JS custom property) */
+.mouse-glow {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+.mouse-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(300px circle at var(--mouse-x) var(--mouse-y), rgba(196, 169, 106, 0.06), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}

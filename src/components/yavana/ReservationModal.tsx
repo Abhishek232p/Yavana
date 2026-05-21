@@ -34,6 +34,8 @@ export default function ReservationModal({
     requests: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [focusedField, setFocusedField] = useState<string | null>(null);
   const { toast } = useToast();
 
   const handleChange = (
@@ -73,22 +75,29 @@ export default function ReservationModal({
         return;
       }
 
-      onOpenChange(false);
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        date: '',
-        time: '',
-        guests: '2',
-        requests: '',
-      });
+      // Show success animation
+      setShowSuccess(true);
 
-      toast({
-        title: 'Reservation Confirmed',
-        description:
-          'Your experience at Yavanā has been reserved. We look forward to welcoming you into stillness.',
-      });
+      // Wait for animation, then close
+      setTimeout(() => {
+        onOpenChange(false);
+        setShowSuccess(false);
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          date: '',
+          time: '',
+          guests: '2',
+          requests: '',
+        });
+
+        toast({
+          title: 'Reservation Confirmed',
+          description:
+            'Your experience at Yavanā has been reserved. We look forward to welcoming you into stillness.',
+        });
+      }, 2000);
     } catch {
       toast({
         title: 'Connection Error',
@@ -146,6 +155,47 @@ export default function ReservationModal({
             }}
           />
 
+          {/* Candle animation in top-right corner */}
+          <div className="absolute top-12 right-8 pointer-events-none z-20 opacity-30">
+            <div className="relative w-3 h-8">
+              {/* Flame */}
+              <div
+                className="absolute -top-3 left-1/2 -translate-x-1/2 w-2.5 h-4 rounded-full bg-gradient-to-t from-amber-400/80 via-orange-300/60 to-yellow-200/40"
+                style={{ animation: 'candle-flame 1.5s ease-in-out infinite' }}
+              />
+              {/* Wick */}
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-1.5 bg-charcoal/30" />
+              {/* Wax */}
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-5 rounded-sm bg-ivory/80" />
+              {/* Glow */}
+              <div
+                className="absolute -top-6 -left-2 w-7 h-7 rounded-full bg-amber-200/10 blur-sm"
+                style={{ animation: 'warm-pulse 2s ease-in-out infinite' }}
+              />
+            </div>
+          </div>
+
+          {/* Success animation overlay */}
+          {showSuccess && (
+            <div className="absolute inset-0 z-50 flex items-center justify-center bg-ivory-light/95 rounded-2xl">
+              <div className="flex flex-col items-center gap-4">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="32" cy="32" r="28" stroke="#6B7B5E" strokeWidth="2" opacity="0.3" />
+                  <path
+                    d="M20 32L28 40L44 24"
+                    stroke="#6B7B5E"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeDasharray="50"
+                    style={{ animation: 'checkmark-draw 0.8s ease-out forwards' }}
+                  />
+                </svg>
+                <p className="font-serif text-xl text-olive-dark tracking-wide">Reserved</p>
+              </div>
+            </div>
+          )}
+
           <div className="relative z-10 p-8 sm:p-10">
             <DialogHeader className="mb-8">
               <div className="flex items-center gap-3 mb-4">
@@ -170,7 +220,9 @@ export default function ReservationModal({
               <div className="space-y-2">
                 <Label
                   htmlFor="name"
-                  className="text-xs tracking-[0.2em] uppercase font-sans text-charcoal-light"
+                  className={`text-xs tracking-[0.2em] uppercase font-sans text-charcoal-light transition-all duration-300 ${
+                    focusedField === 'name' ? '-translate-y-1 text-gold' : ''
+                  }`}
                 >
                   Name
                 </Label>
@@ -180,6 +232,8 @@ export default function ReservationModal({
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
+                    onFocus={() => setFocusedField('name')}
+                    onBlur={() => setFocusedField(null)}
                     required
                     className="bg-ivory/60 border-gold/15 rounded-none focus:border-gold focus:ring-0 font-sans text-sm transition-all duration-500"
                     placeholder="Your full name"
@@ -193,7 +247,9 @@ export default function ReservationModal({
                 <div className="space-y-2">
                   <Label
                     htmlFor="email"
-                    className="text-xs tracking-[0.2em] uppercase font-sans text-charcoal-light"
+                    className={`text-xs tracking-[0.2em] uppercase font-sans text-charcoal-light transition-all duration-300 ${
+                      focusedField === 'email' ? '-translate-y-1 text-gold' : ''
+                    }`}
                   >
                     Email
                   </Label>
@@ -204,6 +260,8 @@ export default function ReservationModal({
                       type="email"
                       value={formData.email}
                       onChange={handleChange}
+                      onFocus={() => setFocusedField('email')}
+                      onBlur={() => setFocusedField(null)}
                       required
                       className="bg-ivory/60 border-gold/15 rounded-none focus:border-gold focus:ring-0 font-sans text-sm transition-all duration-500"
                       placeholder="your@email.com"
@@ -214,7 +272,9 @@ export default function ReservationModal({
                 <div className="space-y-2">
                   <Label
                     htmlFor="phone"
-                    className="text-xs tracking-[0.2em] uppercase font-sans text-charcoal-light"
+                    className={`text-xs tracking-[0.2em] uppercase font-sans text-charcoal-light transition-all duration-300 ${
+                      focusedField === 'phone' ? '-translate-y-1 text-gold' : ''
+                    }`}
                   >
                     Phone
                   </Label>
@@ -225,6 +285,8 @@ export default function ReservationModal({
                       type="tel"
                       value={formData.phone}
                       onChange={handleChange}
+                      onFocus={() => setFocusedField('phone')}
+                      onBlur={() => setFocusedField(null)}
                       className="bg-ivory/60 border-gold/15 rounded-none focus:border-gold focus:ring-0 font-sans text-sm transition-all duration-500"
                       placeholder="+91 00000 00000"
                     />
@@ -238,7 +300,9 @@ export default function ReservationModal({
                 <div className="space-y-2">
                   <Label
                     htmlFor="date"
-                    className="text-xs tracking-[0.2em] uppercase font-sans text-charcoal-light"
+                    className={`text-xs tracking-[0.2em] uppercase font-sans text-charcoal-light transition-all duration-300 ${
+                      focusedField === 'date' ? '-translate-y-1 text-gold' : ''
+                    }`}
                   >
                     Date
                   </Label>
@@ -249,6 +313,8 @@ export default function ReservationModal({
                       type="date"
                       value={formData.date}
                       onChange={handleChange}
+                      onFocus={() => setFocusedField('date')}
+                      onBlur={() => setFocusedField(null)}
                       required
                       className="bg-ivory/60 border-gold/15 rounded-none focus:border-gold focus:ring-0 font-sans text-sm transition-all duration-500"
                     />
@@ -258,7 +324,9 @@ export default function ReservationModal({
                 <div className="space-y-2">
                   <Label
                     htmlFor="time"
-                    className="text-xs tracking-[0.2em] uppercase font-sans text-charcoal-light"
+                    className={`text-xs tracking-[0.2em] uppercase font-sans text-charcoal-light transition-all duration-300 ${
+                      focusedField === 'time' ? '-translate-y-1 text-gold' : ''
+                    }`}
                   >
                     Time
                   </Label>
@@ -268,6 +336,8 @@ export default function ReservationModal({
                       name="time"
                       value={formData.time}
                       onChange={handleChange}
+                      onFocus={() => setFocusedField('time')}
+                      onBlur={() => setFocusedField(null)}
                       required
                       className="w-full h-9 bg-ivory/60 border border-gold/15 rounded-none px-3 text-sm font-sans text-charcoal-light focus:border-gold focus:ring-0 focus:outline-none transition-all duration-500"
                     >
@@ -287,7 +357,9 @@ export default function ReservationModal({
               <div className="space-y-2">
                 <Label
                   htmlFor="guests"
-                  className="text-xs tracking-[0.2em] uppercase font-sans text-charcoal-light"
+                  className={`text-xs tracking-[0.2em] uppercase font-sans text-charcoal-light transition-all duration-300 ${
+                    focusedField === 'guests' ? '-translate-y-1 text-gold' : ''
+                  }`}
                 >
                   Number of Guests
                 </Label>
@@ -297,6 +369,8 @@ export default function ReservationModal({
                     name="guests"
                     value={formData.guests}
                     onChange={handleChange}
+                    onFocus={() => setFocusedField('guests')}
+                    onBlur={() => setFocusedField(null)}
                     className="w-full h-9 bg-ivory/60 border border-gold/15 rounded-none px-3 text-sm font-sans text-charcoal-light focus:border-gold focus:ring-0 focus:outline-none transition-all duration-500"
                   >
                     {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
@@ -314,7 +388,9 @@ export default function ReservationModal({
               <div className="space-y-2">
                 <Label
                   htmlFor="requests"
-                  className="text-xs tracking-[0.2em] uppercase font-sans text-charcoal-light"
+                  className={`text-xs tracking-[0.2em] uppercase font-sans text-charcoal-light transition-all duration-300 ${
+                    focusedField === 'requests' ? '-translate-y-1 text-gold' : ''
+                  }`}
                 >
                   Special Requests
                 </Label>
@@ -324,6 +400,8 @@ export default function ReservationModal({
                     name="requests"
                     value={formData.requests}
                     onChange={handleChange}
+                    onFocus={() => setFocusedField('requests')}
+                    onBlur={() => setFocusedField(null)}
                     rows={3}
                     className="bg-ivory/60 border-gold/15 rounded-none focus:border-gold focus:ring-0 font-sans text-sm resize-none transition-all duration-500"
                     placeholder="Any dietary needs, celebrations, or preferences..."
@@ -337,6 +415,7 @@ export default function ReservationModal({
                 type="submit"
                 disabled={isSubmitting}
                 className="w-full bg-olive hover:bg-olive-dark text-ivory-light font-serif tracking-[0.2em] uppercase text-sm py-5 rounded-none transition-all duration-500 hover:shadow-[0_6px_30px_rgba(107,123,94,0.3)] disabled:opacity-60"
+                style={{ boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.08)' }}
               >
                 {isSubmitting ? 'Reserving...' : 'Confirm Your Experience'}
               </Button>

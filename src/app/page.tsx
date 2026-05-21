@@ -15,6 +15,7 @@ import ReservationCTA from '@/components/yavana/ReservationCTA';
 import Footer from '@/components/yavana/Footer';
 import ReservationModal from '@/components/yavana/ReservationModal';
 import AmbientPlayer from '@/components/yavana/AmbientPlayer';
+import PageLoader from '@/components/yavana/PageLoader';
 
 export default function Home() {
   const [reservationOpen, setReservationOpen] = useState(false);
@@ -34,8 +35,14 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col bg-ivory-light">
-      {/* Scroll progress indicator */}
-      <div className="scroll-progress-bar" style={{ width: `${scrollProgress}%` }} />
+      {/* Page loader overlay */}
+      <PageLoader />
+
+      {/* Scroll progress indicator with subtle glow */}
+      <div
+        className="scroll-progress-bar scroll-progress-glow"
+        style={{ width: `${scrollProgress}%` }}
+      />
 
       <Navbar onReserveClick={() => setReservationOpen(true)} />
 
@@ -43,25 +50,41 @@ export default function Home() {
         <HeroSection />
 
         <div className="section-divider" />
-        <StorySection />
+        <div style={{ animation: 'section-fade-in 1s ease-out' }}>
+          <StorySection />
+        </div>
 
-        <MenuSection />
-
-        <div className="section-divider" />
-        <AtmosphereSection />
-
-        <div className="section-divider" />
-        <SpaceSection />
-
-        <RooftopSection />
+        <div style={{ animation: 'section-fade-in 1s ease-out' }}>
+          <MenuSection />
+        </div>
 
         <div className="section-divider" />
-        <JournalSection />
-
-        <SocialSection />
+        <div style={{ animation: 'section-fade-in 1s ease-out' }}>
+          <AtmosphereSection />
+        </div>
 
         <div className="section-divider" />
-        <LocationSection />
+        <div style={{ animation: 'section-fade-in 1s ease-out' }}>
+          <SpaceSection />
+        </div>
+
+        <div style={{ animation: 'section-fade-in 1s ease-out' }}>
+          <RooftopSection />
+        </div>
+
+        <div className="section-divider" />
+        <div style={{ animation: 'section-fade-in 1s ease-out' }}>
+          <JournalSection />
+        </div>
+
+        <div style={{ animation: 'section-fade-in 1s ease-out' }}>
+          <SocialSection />
+        </div>
+
+        <div className="section-divider" />
+        <div style={{ animation: 'section-fade-in 1s ease-out' }}>
+          <LocationSection />
+        </div>
 
         <ReservationCTA onReserveClick={() => setReservationOpen(true)} />
       </main>

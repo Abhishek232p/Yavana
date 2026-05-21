@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, useScroll, useTransform, motionValue, useMotionValue, animate } from 'framer-motion';
 
 const spaces = [
   {
@@ -36,6 +36,9 @@ const spaces = [
     image: '/images/rooftop-sunset.png',
   },
 ];
+
+// Parallax speeds for each card (CSS translate percentages)
+const parallaxOffsets = [5, 2, 4, 1, 3, 2];
 
 export default function SpaceSection() {
   const ref = useRef<HTMLElement>(null);
@@ -98,7 +101,7 @@ export default function SpaceSection() {
 
         {/* Counter & Progress */}
         <div className="flex items-center justify-between mb-8 px-4">
-          <span className="text-gold/60 text-sm font-sans tracking-[0.2em]">
+          <span className="text-gold/60 text-sm font-mono tracking-[0.2em] gold-glow-text">
             {String(activeIndex + 1).padStart(2, '0')} / {String(spaces.length).padStart(2, '0')}
           </span>
           <div className="flex-1 mx-6 h-px bg-ivory/10 relative">
@@ -132,21 +135,26 @@ export default function SpaceSection() {
                 }}
                 className="snap-center flex-shrink-0 w-[85vw] sm:w-[60vw] md:w-[45vw] lg:w-[35vw] group"
               >
-                <div className="arch-shape overflow-hidden relative transition-shadow duration-700 group-hover:shadow-[0_0_50px_rgba(196,169,106,0.12)]">
-                  <Image
-                    src={space.image}
-                    alt={space.title}
-                    width={1344}
-                    height={768}
-                    className="w-full h-72 sm:h-80 md:h-96 object-cover transition-transform duration-1000 group-hover:scale-105"
-                  />
+                <div className="arch-shape overflow-hidden relative warm-shadow group-hover:shadow-[0_0_50px_rgba(196,169,106,0.15),0_12px_60px_rgba(139,115,85,0.12)] transition-shadow duration-700">
+                  <div className="relative overflow-hidden">
+                    <Image
+                      src={space.image}
+                      alt={space.title}
+                      width={1344}
+                      height={768}
+                      className="w-full h-72 sm:h-80 md:h-96 object-cover transition-transform duration-1000 group-hover:scale-105"
+                      style={{
+                        transform: `translateY(${parallaxOffsets[index]}px)`,
+                      }}
+                    />
+                  </div>
                   {/* Warm glow overlay on hover */}
                   <div className="absolute inset-0 bg-gradient-to-t from-amber-900/0 via-transparent to-transparent group-hover:from-amber-900/10 transition-all duration-700" />
                   {/* Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
                   {/* Text on image */}
                   <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-                    <span className="text-gold text-xs tracking-[0.3em] uppercase font-sans">
+                    <span className="text-gold text-xs tracking-[0.3em] uppercase font-mono gold-glow-text">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <h3 className="font-serif text-2xl sm:text-3xl text-white mt-2 font-light">
@@ -166,12 +174,25 @@ export default function SpaceSection() {
           <div className="absolute top-0 right-0 w-8 h-full bg-gradient-to-l from-charcoal to-transparent pointer-events-none z-10" />
         </div>
 
+        {/* Thin golden progress bar at bottom */}
+        <div className="mt-12 mx-4">
+          <div className="h-0.5 bg-ivory/5 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-gold/30 via-gold/60 to-gold/30 rounded-full transition-all duration-300 ease-out"
+              style={{
+                width: `${scrollProgress * 100}%`,
+                boxShadow: '0 0 6px rgba(196, 169, 106, 0.3)',
+              }}
+            />
+          </div>
+        </div>
+
         {/* Scroll hint */}
         <motion.p
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 1, delay: 1.2 }}
-          className="text-center text-ivory/30 text-xs tracking-[0.3em] uppercase font-sans mt-12"
+          className="text-center text-ivory/30 text-xs tracking-[0.3em] uppercase font-sans mt-8"
         >
           Scroll to explore →
         </motion.p>

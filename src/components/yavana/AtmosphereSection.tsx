@@ -22,6 +22,12 @@ const atmospheres = [
   },
 ];
 
+const ambientTexts = [
+  'Warm lamps casting amber pools on stone floors. The quiet hum of someone reading three tables away.',
+  'The laptop corner where ideas find their shape. A gentle rhythm of keystrokes and coffee cups.',
+  'And the rooftop at sunset — where the temple skyline turns to gold and the whole world slows to a breath.',
+];
+
 const ambientText = 'Warm lamps casting amber pools on stone floors. The quiet hum of someone reading three tables away. The laptop corner where ideas find their shape. And the rooftop at sunset — where the temple skyline turns to gold and the whole world slows to a breath.';
 
 export default function AtmosphereSection() {
@@ -29,6 +35,7 @@ export default function AtmosphereSection() {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
   const [displayedText, setDisplayedText] = useState('');
   const [textStarted, setTextStarted] = useState(false);
+  const [ambientIndex, setAmbientIndex] = useState(0);
 
   useEffect(() => {
     if (isInView && !textStarted) {
@@ -48,11 +55,20 @@ export default function AtmosphereSection() {
     return () => clearTimeout(timer);
   }, [textStarted, displayedText]);
 
+  // Ambient text cycling
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setAmbientIndex((prev) => (prev + 1) % ambientTexts.length);
+    }, 6000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section
       ref={ref}
       id="experience"
       className="relative py-32 md:py-40 bg-ivory overflow-hidden"
+      style={{ animation: 'warm-flicker 10s ease-in-out infinite' }}
     >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
@@ -101,6 +117,16 @@ export default function AtmosphereSection() {
                   {/* Warm amber glow overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-amber-900/30 via-transparent to-transparent" />
                   <div className="absolute inset-0 bg-amber-500/5 group-hover:bg-amber-500/10 transition-colors duration-700" />
+
+                  {/* Book page-turn effect on hover for reading corner */}
+                  {atmosphere.title === 'The Reading Corner' && (
+                    <div
+                      className="absolute inset-0 origin-left transition-transform duration-[1.2s] ease-in-out group-hover:[transform:perspective(600px)_rotateY(-12deg)]"
+                      style={{
+                        background: 'linear-gradient(90deg, rgba(245,240,232,0.15) 0%, rgba(245,240,232,0.05) 60%, transparent 100%)',
+                      }}
+                    />
+                  )}
                 </div>
 
                 {/* Content */}
@@ -125,6 +151,20 @@ export default function AtmosphereSection() {
               <span className="inline-block w-0.5 h-4 bg-gold/50 ml-0.5 animate-candle align-middle" />
             )}
           </p>
+        </div>
+
+        {/* Cycling ambient text descriptions */}
+        <div className="mt-8 text-center">
+          <motion.p
+            key={ambientIndex}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 0.4, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 1.5, ease: 'easeInOut' }}
+            className="text-charcoal-light/30 text-sm font-sans font-light italic tracking-wide"
+          >
+            {ambientTexts[ambientIndex]}
+          </motion.p>
         </div>
       </div>
     </section>

@@ -2,8 +2,9 @@
 
 import Image from 'next/image';
 import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Clock } from 'lucide-react';
+import JournalModal from './JournalModal';
 
 const journals = [
   {
@@ -35,6 +36,13 @@ const journals = [
 export default function JournalSection() {
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const [journalOpen, setJournalOpen] = useState(false);
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+
+  const openJournal = (slug: string) => {
+    setSelectedSlug(slug);
+    setJournalOpen(true);
+  };
 
   return (
     <section
@@ -77,12 +85,12 @@ export default function JournalSection() {
           </h2>
         </motion.div>
 
-        {/* Featured Image with Ken Burns effect */}
+        {/* Featured Image with Ken Burns effect + film grain */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1.2, ease: 'easeOut', delay: 0.2 }}
-          className="relative h-64 sm:h-80 md:h-96 rounded-3xl overflow-hidden mb-16 md:mb-20"
+          className="relative h-64 sm:h-80 md:h-96 rounded-3xl overflow-hidden mb-16 md:mb-20 film-grain"
         >
           <Image
             src="/images/journal.png"
@@ -107,47 +115,68 @@ export default function JournalSection() {
                 delay: 0.3 + 0.15 * index,
               }}
               className="group cursor-pointer"
+              onClick={() => openJournal(journal.slug)}
             >
-              <div className="relative bg-ivory rounded-2xl p-8 sm:p-10 border border-gold/10 transition-all duration-700 group-hover:border-gold/25 group-hover:shadow-[0_8px_40px_rgba(196,169,106,0.08)]">
+              <div className="relative bg-ivory rounded-2xl p-8 sm:p-10 border border-gold/10 transition-all duration-700 group-hover:border-gold/25 group-hover:shadow-[0_8px_40px_rgba(196,169,106,0.08)] paper-texture">
                 {/* Gold accent top line */}
                 <div className="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
 
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-gold/60 text-xs tracking-[0.3em] uppercase font-sans">
-                    {journal.date}
-                  </span>
-                  <span className="flex items-center gap-1.5 text-charcoal-light/40 text-xs font-sans">
-                    <Clock size={10} />
-                    {journal.readTime}
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-gold/60 text-xs tracking-[0.3em] uppercase font-sans">
+                      {journal.date}
+                    </span>
+                    <span className="flex items-center gap-1.5 text-charcoal-light/40 text-xs font-sans">
+                      <Clock size={10} />
+                      {journal.readTime}
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-2xl font-light text-charcoal mb-4 leading-tight">
+                    {journal.title}
+                  </h3>
+                  <p className="text-charcoal-light/60 text-sm font-sans font-light leading-relaxed mb-6">
+                    {journal.excerpt}
+                  </p>
+                  <span
+                    className="inline-flex items-center gap-2 text-olive text-xs tracking-[0.2em] uppercase font-sans group-hover:gap-4 transition-all duration-500"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openJournal(journal.slug);
+                    }}
+                  >
+                    Read More
+                    {/* Animated arrow that extends on hover */}
+                    <svg
+                      className="w-4 h-1 transition-all duration-500 group-hover:w-6"
+                      fill="none"
+                      viewBox="0 0 24 8"
+                    >
+                      <motion.line
+                        x1="0" y1="4" x2="16" y2="4"
+                        stroke="currentColor"
+                        strokeWidth="1"
+                      />
+                      <motion.polyline
+                        points="14,1 18,4 14,7"
+                        stroke="currentColor"
+                        strokeWidth="1"
+                        fill="none"
+                      />
+                    </svg>
                   </span>
                 </div>
-                <h3 className="font-serif text-2xl font-light text-charcoal mb-4 leading-tight">
-                  {journal.title}
-                </h3>
-                <p className="text-charcoal-light/60 text-sm font-sans font-light leading-relaxed mb-6">
-                  {journal.excerpt}
-                </p>
-                <span className="inline-flex items-center gap-2 text-olive text-xs tracking-[0.2em] uppercase font-sans group-hover:gap-3 transition-all duration-500">
-                  Read More
-                  <svg
-                    className="w-3 h-3"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={1.5}
-                      d="M17 8l4 4m0 0l-4 4m4-4H3"
-                    />
-                  </svg>
-                </span>
               </div>
             </motion.article>
           ))}
         </div>
       </div>
+
+      {/* Journal Reading Modal */}
+      <JournalModal
+        open={journalOpen}
+        onOpenChange={setJournalOpen}
+        slug={selectedSlug}
+      />
     </section>
   );
 }

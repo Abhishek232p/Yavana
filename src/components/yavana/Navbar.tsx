@@ -26,6 +26,7 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
   const [lastScrollY, setLastScrollY] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrollFade, setScrollFade] = useState(1);
+  const [activeSection, setActiveSection] = useState('');
 
   const handleScroll = useCallback(() => {
     const currentScrollY = window.scrollY;
@@ -43,6 +44,28 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
     }
     setLastScrollY(currentScrollY);
   }, [lastScrollY]);
+
+  // Track active section for gold dot indicator
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-30% 0px -70% 0px' }
+    );
+
+    navLinks.forEach((link) => {
+      const id = link.href.replace('#', '');
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -65,12 +88,15 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
       transition={{ duration: 0.4, ease: 'easeInOut' }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
         isScrolled
-          ? 'glass-warm shadow-[0_1px_20px_rgba(196,169,106,0.1)]'
+          ? 'glass-warm shadow-[0_2px_30px_rgba(196,169,106,0.12),0_1px_8px_rgba(139,115,85,0.08)]'
           : 'bg-transparent'
       }`}
     >
-      {/* Gold line at bottom when scrolled */}
-      <div className={`absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent transition-opacity duration-700 ${isScrolled ? 'opacity-100' : 'opacity-0'}`} />
+      {/* Warm gold/amber shadow line at bottom when scrolled */}
+      <div className={`absolute bottom-0 left-0 right-0 transition-opacity duration-700 ${isScrolled ? 'opacity-100' : 'opacity-0'}`}>
+        <div className="h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
+        <div className="h-3 bg-gradient-to-b from-gold/[0.06] to-transparent" />
+      </div>
 
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Logo with glow effect */}
@@ -88,7 +114,7 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
               alt="Yavanā Lotus"
               width={36}
               height={36}
-              className="transition-all duration-500 group-hover:scale-110 group-hover:drop-shadow-[0_0_12px_rgba(196,169,106,0.4)]"
+              className="transition-all duration-500 group-hover:scale-110 group-hover:rotate-[5deg] group-hover:drop-shadow-[0_0_12px_rgba(196,169,106,0.4)]"
             />
             {/* Subtle glow ring on hover */}
             <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
@@ -105,18 +131,27 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
 
         {/* Desktop Nav Links with scroll fade */}
         <div className="hidden lg:flex items-center gap-10" style={{ opacity: scrollFade }}>
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => handleNavClick(e, link.href)}
-              className="relative text-sm tracking-[0.15em] uppercase font-sans font-light transition-colors duration-500 hover:text-olive-dark group"
-              style={{ color: isScrolled ? '#4A4A4A' : '#2C2C2C' }}
-            >
-              {link.label}
-              <span className="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all duration-500 group-hover:w-full" />
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const sectionId = link.href.replace('#', '');
+            const isActive = activeSection === sectionId;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                className="nav-underline-center relative text-sm tracking-[0.15em] uppercase font-sans font-light transition-colors duration-500 hover:text-olive-dark"
+                style={{ color: isScrolled ? '#4A4A4A' : '#2C2C2C' }}
+              >
+                {link.label}
+                {/* Tiny gold dot indicator for active section */}
+                <span
+                  className={`absolute -top-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-gold transition-all duration-500 ${
+                    isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-0'
+                  }`}
+                />
+              </a>
+            );
+          })}
         </div>
 
         {/* Reserve Button + Mobile Menu */}
@@ -160,19 +195,39 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
                   </span>
                 </div>
                 <nav className="flex flex-col gap-8 w-full">
-                  {navLinks.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      onClick={(e) => handleNavClick(e, link.href)}
-                      className="font-serif text-2xl tracking-[0.15em] transition-colors duration-500 hover:text-olive-dark"
-                      style={{ color: '#2C2C2C' }}
-                    >
-                      {link.label}
-                    </a>
-                  ))}
+                  {navLinks.map((link, index) => {
+                    const sectionId = link.href.replace('#', '');
+                    const isActive = activeSection === sectionId;
+                    return (
+                      <motion.a
+                        key={link.href}
+                        href={link.href}
+                        onClick={(e) => handleNavClick(e, link.href)}
+                        initial={{ opacity: 0, x: 30 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{
+                          duration: 0.5,
+                          ease: 'easeOut',
+                          delay: 0.08 * index,
+                        }}
+                        className="font-serif text-2xl tracking-[0.15em] transition-colors duration-500 hover:text-olive-dark relative inline-block"
+                        style={{ color: '#2C2C2C' }}
+                      >
+                        {link.label}
+                        {/* Gold dot for active section on mobile */}
+                        {isActive && (
+                          <span className="absolute -left-4 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-gold" />
+                        )}
+                      </motion.a>
+                    );
+                  })}
                 </nav>
-                <div className="mt-12 w-full">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.6 }}
+                  className="mt-12 w-full"
+                >
                   <Button
                     onClick={() => {
                       setMobileOpen(false);
@@ -182,7 +237,7 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
                   >
                     Reserve Table
                   </Button>
-                </div>
+                </motion.div>
               </div>
             </SheetContent>
           </Sheet>
