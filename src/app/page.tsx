@@ -1,0 +1,79 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import Navbar from '@/components/yavana/Navbar';
+import HeroSection from '@/components/yavana/HeroSection';
+import StorySection from '@/components/yavana/StorySection';
+import SpaceSection from '@/components/yavana/SpaceSection';
+import MenuSection from '@/components/yavana/MenuSection';
+import AtmosphereSection from '@/components/yavana/AtmosphereSection';
+import RooftopSection from '@/components/yavana/RooftopSection';
+import JournalSection from '@/components/yavana/JournalSection';
+import SocialSection from '@/components/yavana/SocialSection';
+import LocationSection from '@/components/yavana/LocationSection';
+import ReservationCTA from '@/components/yavana/ReservationCTA';
+import Footer from '@/components/yavana/Footer';
+import ReservationModal from '@/components/yavana/ReservationModal';
+import AmbientPlayer from '@/components/yavana/AmbientPlayer';
+
+export default function Home() {
+  const [reservationOpen, setReservationOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const currentScroll = window.scrollY;
+      const progress = totalHeight > 0 ? (currentScroll / totalHeight) * 100 : 0;
+      setScrollProgress(progress);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-ivory-light">
+      {/* Scroll progress indicator */}
+      <div className="scroll-progress-bar" style={{ width: `${scrollProgress}%` }} />
+
+      <Navbar onReserveClick={() => setReservationOpen(true)} />
+
+      <main className="flex-1">
+        <HeroSection />
+
+        <div className="section-divider" />
+        <StorySection />
+
+        <MenuSection />
+
+        <div className="section-divider" />
+        <AtmosphereSection />
+
+        <div className="section-divider" />
+        <SpaceSection />
+
+        <RooftopSection />
+
+        <div className="section-divider" />
+        <JournalSection />
+
+        <SocialSection />
+
+        <div className="section-divider" />
+        <LocationSection />
+
+        <ReservationCTA onReserveClick={() => setReservationOpen(true)} />
+      </main>
+
+      <Footer />
+
+      {/* Modal & Floating UI */}
+      <ReservationModal
+        open={reservationOpen}
+        onOpenChange={setReservationOpen}
+      />
+      <AmbientPlayer />
+    </div>
+  );
+}

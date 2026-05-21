@@ -1,0 +1,140 @@
+'use client';
+
+import { useRef } from 'react';
+import Image from 'next/image';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ChevronDown } from 'lucide-react';
+
+export default function HeroSection() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start start', 'end start'],
+  });
+
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '20%']);
+  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '10%']);
+  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+
+  return (
+    <section ref={ref} className="relative h-screen w-full overflow-hidden">
+      {/* Background Image with Parallax */}
+      <motion.div className="absolute inset-0" style={{ y: bgY }}>
+        <Image
+          src="/images/hero.png"
+          alt="Yavanā Café Interior"
+          fill
+          priority
+          className="object-cover scale-110"
+          sizes="100vw"
+        />
+        {/* Dark Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/60" />
+        {/* Warm cinematic overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-transparent" />
+      </motion.div>
+
+      {/* Vignette effect */}
+      <div className="vignette-overlay" />
+
+      {/* Warm dust particles */}
+      <div className="warm-dust-container z-10">
+        <div className="warm-dust-particle" style={{ left: '10%', bottom: '-5%', animationDuration: '18s', animationDelay: '0s' }} />
+        <div className="warm-dust-particle" style={{ left: '25%', bottom: '-5%', animationDuration: '22s', animationDelay: '3s' }} />
+        <div className="warm-dust-particle" style={{ left: '45%', bottom: '-5%', animationDuration: '20s', animationDelay: '6s' }} />
+        <div className="warm-dust-particle" style={{ left: '65%', bottom: '-5%', animationDuration: '25s', animationDelay: '2s' }} />
+        <div className="warm-dust-particle" style={{ left: '80%', bottom: '-5%', animationDuration: '19s', animationDelay: '8s' }} />
+        <div className="warm-dust-particle" style={{ left: '35%', bottom: '-5%', animationDuration: '23s', animationDelay: '11s' }} />
+        <div className="warm-dust-particle" style={{ left: '55%', bottom: '-5%', animationDuration: '21s', animationDelay: '5s' }} />
+        <div className="warm-dust-particle" style={{ left: '90%', bottom: '-5%', animationDuration: '17s', animationDelay: '9s' }} />
+        <div className="warm-dust-particle" style={{ left: '15%', bottom: '-5%', animationDuration: '24s', animationDelay: '14s' }} />
+        <div className="warm-dust-particle" style={{ left: '70%', bottom: '-5%', animationDuration: '20s', animationDelay: '7s' }} />
+      </div>
+
+      {/* Content */}
+      <motion.div
+        style={{ y: textY, opacity }}
+        className="relative z-10 h-full flex items-center"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex items-center justify-between">
+          {/* Left Side - Text */}
+          <div className="max-w-2xl">
+            <motion.h1
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.2, ease: 'easeOut', delay: 0.3 }}
+              className="font-serif text-7xl sm:text-8xl md:text-9xl font-light tracking-[0.15em] text-white mb-6"
+              style={{ textShadow: '0 0 40px rgba(196, 169, 106, 0.15), 0 2px 10px rgba(0,0,0,0.3)' }}
+            >
+              YAVANĀ
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.2, ease: 'easeOut', delay: 0.7 }}
+              className="font-serif text-xl sm:text-2xl md:text-3xl italic text-white/90 mb-8 tracking-wide"
+            >
+              Where silence becomes an experience.
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.2, ease: 'easeOut', delay: 1.1 }}
+              className="flex items-center gap-3 text-white/70 text-sm tracking-[0.3em] uppercase font-sans"
+            >
+              <span>Pushkar</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+              <span>Café</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+              <span>Sanctuary</span>
+            </motion.div>
+          </div>
+
+          {/* Right Side - Lotus Icon with enhanced glow */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 2, ease: 'easeOut', delay: 0.8 }}
+            className="hidden md:flex items-center justify-center"
+          >
+            <div className="relative">
+              {/* Golden aura ring */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-56 h-56 rounded-full bg-gradient-radial from-gold/10 via-gold/5 to-transparent animate-warm-pulse" />
+              </div>
+              <div className="animate-lotus-bloom">
+                <div className="animate-gentle-float">
+                  <Image
+                    src="/lotus-icon.png"
+                    alt="Lotus"
+                    width={180}
+                    height={180}
+                    className="drop-shadow-[0_0_40px_rgba(196,169,106,0.5)] drop-shadow-[0_0_80px_rgba(196,169,106,0.2)]"
+                  />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </motion.div>
+
+      {/* Scroll Indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 2 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3"
+      >
+        <span className="text-white/50 text-xs tracking-[0.3em] uppercase font-sans">
+          Scroll
+        </span>
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <ChevronDown className="text-white/50" size={20} />
+        </motion.div>
+      </motion.div>
+    </section>
+  );
+}

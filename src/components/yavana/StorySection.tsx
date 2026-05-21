@@ -1,0 +1,117 @@
+'use client';
+
+import Image from 'next/image';
+import { motion, useInView } from 'framer-motion';
+import { useRef } from 'react';
+
+export default function StorySection() {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: '-100px' });
+
+  const paragraphs = [
+    'Outside, Pushkar hums with its eternal rhythm — temple bells echoing through narrow lanes, the bustle of pilgrims and wanderers, the scent of marigolds and incense weaving through the warm air. It is beautiful chaos. Sacred chaos.',
+    'Inside Yavanā, time moves differently. The stone walls hold centuries of quiet. Natural light filters through arched windows, painting the olive-textured walls in shifting gold. There is no rush here. No urgency. Just the gentle ceremony of coffee being poured, the turning of a page, the warmth of candlelight at dusk.',
+    'This is spiritual minimalism. European aesthetics meeting the ancient soul of Rajasthan. A sanctuary for those who practice the art of slow living — who understand that silence is not emptiness, but presence.',
+  ];
+
+  return (
+    <section
+      ref={ref}
+      id="story"
+      className="relative py-32 md:py-40 bg-ivory-light texture-overlay overflow-hidden"
+    >
+      {/* Lotus watermark SVG behind text */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-[2]">
+        <svg
+          viewBox="0 0 200 200"
+          className="w-[500px] h-[500px] opacity-[0.04]"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          {/* Lotus petal shapes */}
+          <ellipse cx="100" cy="60" rx="20" ry="45" transform="rotate(0 100 100)" fill="#C4A96A" />
+          <ellipse cx="100" cy="60" rx="20" ry="45" transform="rotate(45 100 100)" fill="#C4A96A" />
+          <ellipse cx="100" cy="60" rx="20" ry="45" transform="rotate(90 100 100)" fill="#C4A96A" />
+          <ellipse cx="100" cy="60" rx="20" ry="45" transform="rotate(135 100 100)" fill="#C4A96A" />
+          <ellipse cx="100" cy="60" rx="20" ry="45" transform="rotate(180 100 100)" fill="#C4A96A" />
+          <ellipse cx="100" cy="60" rx="20" ry="45" transform="rotate(225 100 100)" fill="#C4A96A" />
+          <ellipse cx="100" cy="60" rx="20" ry="45" transform="rotate(270 100 100)" fill="#C4A96A" />
+          <ellipse cx="100" cy="60" rx="20" ry="45" transform="rotate(315 100 100)" fill="#C4A96A" />
+          <circle cx="100" cy="100" r="15" fill="#C4A96A" />
+        </svg>
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Label */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 1, ease: 'easeOut' }}
+          className="text-center mb-20 md:mb-28"
+        >
+          <span className="text-gold text-xs tracking-[0.4em] uppercase font-sans">
+            The Story
+          </span>
+        </motion.div>
+
+        {/* Split Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+          {/* Left - Doorway Image */}
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 1.2, ease: 'easeOut', delay: 0.2 }}
+            className="relative"
+          >
+            <div className="arch-shape overflow-hidden shadow-[0_30px_80px_rgba(44,44,44,0.2),0_10px_30px_rgba(44,44,44,0.1)]">
+              <Image
+                src="/images/story-doorway.png"
+                alt="Pushkar Doorway"
+                width={864}
+                height={1152}
+                className="w-full h-auto object-cover"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+            </div>
+            {/* Decorative arch overlay */}
+            <div className="absolute -bottom-4 -right-4 w-32 h-32 border border-gold/20 arch-shape" />
+            <div className="absolute -top-4 -left-4 w-20 h-20 border border-gold/10 arch-shape" />
+          </motion.div>
+
+          {/* Right - Text */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 1.2, ease: 'easeOut', delay: 0.4 }}
+            className="space-y-8"
+          >
+            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-light leading-tight text-charcoal">
+              Built for the people who needed silence.
+            </h2>
+            <div className="w-16 h-px bg-gold" />
+            {paragraphs.map((text, index) => (
+              <motion.p
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.8, ease: 'easeOut', delay: 0.6 + index * 0.2 }}
+                className="text-charcoal-light text-lg leading-relaxed font-sans font-light"
+              >
+                {text}
+              </motion.p>
+            ))}
+            <div className="flex items-center gap-3 pt-4">
+              <span className="text-gold/60 text-xs tracking-[0.3em] uppercase font-sans">
+                Pushkar
+              </span>
+              <span className="w-1 h-1 rounded-full bg-gold/40" />
+              <span className="text-gold/60 text-xs tracking-[0.3em] uppercase font-sans">
+                Since 2023
+              </span>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}

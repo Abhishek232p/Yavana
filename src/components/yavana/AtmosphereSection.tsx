@@ -1,0 +1,132 @@
+'use client';
+
+import Image from 'next/image';
+import { motion, useInView } from 'framer-motion';
+import { useRef, useEffect, useState } from 'react';
+
+const atmospheres = [
+  {
+    image: '/images/atmosphere-reading.png',
+    title: 'The Reading Corner',
+    description: 'Soft lamplight falls on worn pages. Time dissolves into story.',
+  },
+  {
+    image: '/images/atmosphere-laptop.png',
+    title: 'The Creative Nook',
+    description: 'Where ideas breathe. Screens glow gently under warm arches.',
+  },
+  {
+    image: '/images/atmosphere-candle.png',
+    title: 'The Evening Glow',
+    description: 'Candlelight transforms stone into gold. The space becomes a whisper.',
+  },
+];
+
+const ambientText = 'Warm lamps casting amber pools on stone floors. The quiet hum of someone reading three tables away. The laptop corner where ideas find their shape. And the rooftop at sunset — where the temple skyline turns to gold and the whole world slows to a breath.';
+
+export default function AtmosphereSection() {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const [displayedText, setDisplayedText] = useState('');
+  const [textStarted, setTextStarted] = useState(false);
+
+  useEffect(() => {
+    if (isInView && !textStarted) {
+      const timer = setTimeout(() => setTextStarted(true), 1200);
+      return () => clearTimeout(timer);
+    }
+  }, [isInView, textStarted]);
+
+  useEffect(() => {
+    if (!textStarted) return;
+    if (displayedText.length >= ambientText.length) return;
+
+    const timer = setTimeout(() => {
+      setDisplayedText(ambientText.slice(0, displayedText.length + 1));
+    }, 35);
+
+    return () => clearTimeout(timer);
+  }, [textStarted, displayedText]);
+
+  return (
+    <section
+      ref={ref}
+      id="experience"
+      className="relative py-32 md:py-40 bg-ivory overflow-hidden"
+    >
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 1, ease: 'easeOut' }}
+          className="text-center mb-20 md:mb-28"
+        >
+          <span className="text-gold text-xs tracking-[0.4em] uppercase font-sans">
+            The Atmosphere
+          </span>
+          <h2 className="font-serif text-5xl md:text-6xl lg:text-7xl font-light text-charcoal mt-6">
+            Third Place Energy
+          </h2>
+          <p className="text-charcoal-light/60 text-lg font-sans font-light mt-6 max-w-lg mx-auto">
+            Not home. Not work. The space in between where you become yourself again.
+          </p>
+        </motion.div>
+
+        {/* Atmosphere Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+          {atmospheres.map((atmosphere, index) => (
+            <motion.div
+              key={atmosphere.title}
+              initial={{ opacity: 0, y: 50 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{
+                duration: 1,
+                ease: 'easeOut',
+                delay: 0.2 * index,
+              }}
+              className="group relative"
+            >
+              {/* Glass warm card with candlelight animation */}
+              <div className="glass-warm rounded-3xl overflow-hidden transition-all duration-700 group-hover:shadow-[0_16px_60px_rgba(196,169,106,0.15)] animate-candlelight">
+                {/* Image */}
+                <div className="relative h-72 sm:h-80 overflow-hidden">
+                  <Image
+                    src={atmosphere.image}
+                    alt={atmosphere.title}
+                    fill
+                    className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                  {/* Warm amber glow overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-amber-900/30 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-amber-500/5 group-hover:bg-amber-500/10 transition-colors duration-700" />
+                </div>
+
+                {/* Content */}
+                <div className="p-8 sm:p-10">
+                  <h3 className="font-serif text-2xl font-light text-charcoal mb-3">
+                    {atmosphere.title}
+                  </h3>
+                  <p className="text-charcoal-light/70 text-sm font-sans font-light leading-relaxed italic">
+                    {atmosphere.description}
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Ambient Description with typewriter effect */}
+        <div className="mt-20 md:mt-28 text-center max-w-2xl mx-auto">
+          <p className="text-charcoal-light/50 text-base font-sans font-light leading-relaxed min-h-[80px]">
+            {displayedText}
+            {textStarted && displayedText.length < ambientText.length && (
+              <span className="inline-block w-0.5 h-4 bg-gold/50 ml-0.5 animate-candle align-middle" />
+            )}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
