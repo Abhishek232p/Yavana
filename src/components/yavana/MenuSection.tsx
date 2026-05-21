@@ -1,8 +1,11 @@
 'use client';
 
 import Image from 'next/image';
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { motion, AnimatePresence, useInView } from 'framer-motion';
+import { useRef, useState, useMemo } from 'react';
+
+type Category = 'drink' | 'plate' | 'bowl' | 'pastry';
+type FilterTab = 'all' | Category;
 
 const menuItems = [
   {
@@ -56,6 +59,14 @@ const menuItems = [
   },
 ];
 
+const filterTabs: { label: string; value: FilterTab }[] = [
+  { label: 'All', value: 'all' },
+  { label: 'Drinks', value: 'drink' },
+  { label: 'Food', value: 'plate' },
+  { label: 'Bowls', value: 'bowl' },
+  { label: 'Pastry', value: 'pastry' },
+];
+
 // Simple SVG icons for categories
 function CategoryIcon({ category }: { category: string }) {
   switch (category) {
@@ -95,9 +106,64 @@ function CategoryIcon({ category }: { category: string }) {
   }
 }
 
+function MenuCard({ item, index }: { item: typeof menuItems[number]; index: number }) {
+  const isDrink = item.category === 'drink';
+  return (
+    <motion.div
+      layout
+      key={item.name}
+      initial={{ opacity: 0, y: 40 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.3 } }}
+      transition={{
+        duration: 0.6,
+        ease: 'easeOut',
+        delay: 0.08 * index,
+      }}
+      className="group cursor-pointer card-tilt"
+    >
+      <div className="relative overflow-hidden rounded-2xl bg-ivory shadow-[0_4px_30px_rgba(44,44,44,0.06)] transition-all duration-700 group-hover:shadow-[0_12px_50px_rgba(44,44,44,0.12)] group-hover:-translate-y-1 warm-shadow">
+        <div className="relative h-52 sm:h-64 lg:h-72 overflow-hidden">
+          <Image src={item.image} alt={item.name} fill className="object-cover transition-transform duration-1000 group-hover:scale-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
+          <div className="gold-shimmer-overlay" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ivory via-transparent to-transparent opacity-0 group-hover:opacity-30 transition-opacity duration-700" />
+          {isDrink && (
+            <div className="absolute top-4 left-1/2 -translate-x-1/2 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <div className="relative w-8 h-12">
+                <div className="absolute bottom-0 left-1 w-2 h-2 rounded-full bg-white/30" style={{ animation: 'steam-wisp 2.5s ease-out infinite', animationDelay: '0s' }} />
+                <div className="absolute bottom-0 left-4 w-2 h-2 rounded-full bg-white/20" style={{ animation: 'steam-wisp-2 3s ease-out infinite', animationDelay: '0.5s' }} />
+                <div className="absolute bottom-0 left-7 w-1.5 h-1.5 rounded-full bg-white/25" style={{ animation: 'steam-wisp 2.8s ease-out infinite', animationDelay: '1s' }} />
+              </div>
+            </div>
+          )}
+        </div>
+        <div className="p-5 sm:p-6 sm:p-8">
+          <div className="relative h-px mb-4 bg-gold/20 overflow-hidden">
+            <div className="absolute left-0 top-0 h-full w-8 bg-gold transition-all duration-700 group-hover:w-full" />
+          </div>
+          <div className="flex items-start justify-between gap-2 sm:gap-4">
+            <div className="flex items-start gap-2 min-w-0">
+              <CategoryIcon category={item.category} />
+              <h3 className="font-serif text-lg sm:text-2xl font-light text-charcoal truncate">{item.name}</h3>
+            </div>
+            <span className="font-serif text-base sm:text-lg text-gold-dark whitespace-nowrap mt-1 px-2 py-0.5 rounded-full transition-all duration-500 group-hover:bg-gold/10 flex-shrink-0">{item.price}</span>
+          </div>
+          <p className="text-charcoal-light/70 text-sm font-sans font-light leading-relaxed mt-3">{item.description}</p>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function MenuSection() {
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
+  const [activeFilter, setActiveFilter] = useState<FilterTab>('all');
+
+  const filteredItems = useMemo(() => {
+    if (activeFilter === 'all') return menuItems;
+    return menuItems.filter(item => item.category === activeFilter);
+  }, [activeFilter]);
 
   return (
     <section
@@ -111,7 +177,7 @@ export default function MenuSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1, ease: 'easeOut' }}
-          className="text-center mb-20 md:mb-28"
+          className="text-center mb-12 md:mb-16"
         >
           <span className="text-gold text-xs tracking-[0.4em] uppercase font-sans">
             Signature Menu
@@ -124,113 +190,41 @@ export default function MenuSection() {
           </p>
         </motion.div>
 
-        {/* Menu Grid */}
-        <div className="space-y-16">
-          {/* Drinks Section */}
-          <div>
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, ease: 'easeOut' }}
-              className="flex items-center gap-4 mb-8"
-            >
-              <span className="text-gold/60 text-xs tracking-[0.4em] uppercase font-sans font-medium">Drinks</span>
-              <div className="flex-1 h-px bg-gold/10" />
-            </motion.div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-              {menuItems.filter(i => i.category === 'drink').map((item, index) => (
-                <motion.div
-                  key={item.name}
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{
-                    duration: 0.8,
-                    ease: 'easeOut',
-                    delay: 0.12 * index,
-                  }}
-                  className="group cursor-pointer card-tilt"
-                >
-                  <div className="relative overflow-hidden rounded-2xl bg-ivory shadow-[0_4px_30px_rgba(44,44,44,0.06)] transition-all duration-700 group-hover:shadow-[0_12px_50px_rgba(44,44,44,0.12)] group-hover:-translate-y-1 warm-shadow">
-                    <div className="relative h-52 sm:h-64 lg:h-72 overflow-hidden">
-                      <Image src={item.image} alt={item.name} fill className="object-cover transition-transform duration-1000 group-hover:scale-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
-                      <div className="gold-shimmer-overlay" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-ivory via-transparent to-transparent opacity-0 group-hover:opacity-30 transition-opacity duration-700" />
-                      <div className="absolute top-4 left-1/2 -translate-x-1/2 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                        <div className="relative w-8 h-12">
-                          <div className="absolute bottom-0 left-1 w-2 h-2 rounded-full bg-white/30" style={{ animation: 'steam-wisp 2.5s ease-out infinite', animationDelay: '0s' }} />
-                          <div className="absolute bottom-0 left-4 w-2 h-2 rounded-full bg-white/20" style={{ animation: 'steam-wisp-2 3s ease-out infinite', animationDelay: '0.5s' }} />
-                          <div className="absolute bottom-0 left-7 w-1.5 h-1.5 rounded-full bg-white/25" style={{ animation: 'steam-wisp 2.8s ease-out infinite', animationDelay: '1s' }} />
-                        </div>
-                      </div>
-                    </div>
-                    <div className="p-5 sm:p-6 sm:p-8">
-                      <div className="relative h-px mb-4 bg-gold/20 overflow-hidden">
-                        <div className="absolute left-0 top-0 h-full w-8 bg-gold transition-all duration-700 group-hover:w-full" />
-                      </div>
-                      <div className="flex items-start justify-between gap-2 sm:gap-4">
-                        <div className="flex items-start gap-2 min-w-0">
-                          <CategoryIcon category={item.category} />
-                          <h3 className="font-serif text-lg sm:text-2xl font-light text-charcoal truncate">{item.name}</h3>
-                        </div>
-                        <span className="font-serif text-base sm:text-lg text-gold-dark whitespace-nowrap mt-1 px-2 py-0.5 rounded-full transition-all duration-500 group-hover:bg-gold/10 flex-shrink-0">{item.price}</span>
-                      </div>
-                      <p className="text-charcoal-light/70 text-sm font-sans font-light leading-relaxed mt-3">{item.description}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+        {/* Category Filter Tabs */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
+          className="flex justify-center mb-16 md:mb-20"
+        >
+          <div className="flex flex-wrap justify-center gap-3">
+            {filterTabs.map((tab) => (
+              <button
+                key={tab.value}
+                onClick={() => setActiveFilter(tab.value)}
+                className={`font-sans text-xs tracking-[0.2em] uppercase px-5 py-2.5 rounded-full transition-all duration-500 ${
+                  activeFilter === tab.value
+                    ? 'bg-olive text-ivory-light'
+                    : 'bg-transparent text-charcoal-light/50 border border-gold/20 hover:border-gold/40 hover:text-olive'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
+        </motion.div>
 
-          {/* Food Section */}
-          <div>
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, ease: 'easeOut', delay: 0.3 }}
-              className="flex items-center gap-4 mb-8"
-            >
-              <span className="text-gold/60 text-xs tracking-[0.4em] uppercase font-sans font-medium">Food</span>
-              <div className="flex-1 h-px bg-gold/10" />
-            </motion.div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-              {menuItems.filter(i => i.category !== 'drink').map((item, index) => (
-                <motion.div
-                  key={item.name}
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{
-                    duration: 0.8,
-                    ease: 'easeOut',
-                    delay: 0.12 * index + 0.4,
-                  }}
-                  className="group cursor-pointer card-tilt"
-                >
-                  <div className="relative overflow-hidden rounded-2xl bg-ivory shadow-[0_4px_30px_rgba(44,44,44,0.06)] transition-all duration-700 group-hover:shadow-[0_12px_50px_rgba(44,44,44,0.12)] group-hover:-translate-y-1 warm-shadow">
-                    <div className="relative h-52 sm:h-64 lg:h-72 overflow-hidden">
-                      <Image src={item.image} alt={item.name} fill className="object-cover transition-transform duration-1000 group-hover:scale-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
-                      <div className="gold-shimmer-overlay" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-ivory via-transparent to-transparent opacity-0 group-hover:opacity-30 transition-opacity duration-700" />
-                    </div>
-                    <div className="p-5 sm:p-6 sm:p-8">
-                      <div className="relative h-px mb-4 bg-gold/20 overflow-hidden">
-                        <div className="absolute left-0 top-0 h-full w-8 bg-gold transition-all duration-700 group-hover:w-full" />
-                      </div>
-                      <div className="flex items-start justify-between gap-2 sm:gap-4">
-                        <div className="flex items-start gap-2 min-w-0">
-                          <CategoryIcon category={item.category} />
-                          <h3 className="font-serif text-lg sm:text-2xl font-light text-charcoal truncate">{item.name}</h3>
-                        </div>
-                        <span className="font-serif text-base sm:text-lg text-gold-dark whitespace-nowrap mt-1 px-2 py-0.5 rounded-full transition-all duration-500 group-hover:bg-gold/10 flex-shrink-0">{item.price}</span>
-                      </div>
-                      <p className="text-charcoal-light/70 text-sm font-sans font-light leading-relaxed mt-3">{item.description}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
+        {/* Menu Grid — Filtered */}
+        <AnimatePresence mode="popLayout">
+          <motion.div
+            layout
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10"
+          >
+            {filteredItems.map((item, index) => (
+              <MenuCard key={item.name} item={item} index={index} />
+            ))}
+          </motion.div>
+        </AnimatePresence>
 
         {/* View Full Menu Link */}
         <motion.div

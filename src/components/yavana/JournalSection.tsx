@@ -117,7 +117,7 @@ export default function JournalSection() {
               className="group cursor-pointer"
               onClick={() => openJournal(journal.slug)}
             >
-              <div className="relative bg-ivory rounded-2xl p-8 sm:p-10 border border-gold/10 transition-all duration-700 group-hover:border-gold/25 group-hover:shadow-[0_8px_40px_rgba(196,169,106,0.08)] paper-texture">
+              <div className="relative bg-ivory rounded-2xl p-8 sm:p-10 premium-card transition-all duration-700 paper-texture">
                 {/* Gold accent top line */}
                 <div className="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
 
@@ -127,7 +127,7 @@ export default function JournalSection() {
                       {journal.date}
                     </span>
                     <span className="flex items-center gap-1.5 text-charcoal-light/40 text-xs font-sans">
-                      <Clock size={10} />
+                      <Clock size={10} className="animate-warm-pulse" />
                       {journal.readTime}
                     </span>
                   </div>
@@ -138,7 +138,7 @@ export default function JournalSection() {
                     {journal.excerpt}
                   </p>
                   <span
-                    className="inline-flex items-center gap-2 text-olive text-xs tracking-[0.2em] uppercase font-sans group-hover:gap-4 transition-all duration-500"
+                    className="elegant-link inline-flex items-center gap-2 text-olive text-xs tracking-[0.2em] uppercase font-sans group-hover:gap-4 transition-all duration-500"
                     onClick={(e) => {
                       e.stopPropagation();
                       openJournal(journal.slug);

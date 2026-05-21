@@ -39,3 +39,15 @@ model Newsletter {
   email        String   @unique
   subscribedAt DateTime @default(now())
 }
+
+model EventInquiry {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  eventType String
+  guests    Int
+  date      String?
+  message   String?
+  createdAt DateTime @default(now())
+}

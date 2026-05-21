@@ -77,14 +77,14 @@ export default function SocialSection() {
           {moments.map((moment, index) => (
             <motion.div
               key={moment.label}
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.9 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{
                 duration: 0.8,
-                ease: 'easeOut',
-                delay: 0.1 * index,
+                ease: [0.25, 0.46, 0.45, 0.94],
+                delay: 0.12 * index,
               }}
-              className={`${moment.span} group relative ${moment.height} rounded-2xl overflow-hidden cursor-pointer polaroid-frame`}
+              className={`${moment.span} group relative ${moment.height} rounded-2xl overflow-hidden cursor-pointer polaroid-frame magnetic-hover`}
             >
               <Image
                 src={moment.image}

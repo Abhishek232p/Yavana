@@ -22,6 +22,8 @@ import TestimonialsSection from '@/components/yavana/TestimonialsSection';
 import FAQSection from '@/components/yavana/FAQSection';
 import WhatsAppButton from '@/components/yavana/WhatsAppButton';
 import GiftCardSection from '@/components/yavana/GiftCardSection';
+import StatsCounter from '@/components/yavana/StatsCounter';
+import WarmModeToggle from '@/components/yavana/WarmModeToggle';
 
 export default function Home() {
   const [reservationOpen, setReservationOpen] = useState(false);
@@ -61,6 +63,10 @@ export default function Home() {
         <div className="section-divider" />
         <div style={{ animation: 'section-fade-in 1s ease-out' }}>
           <StorySection />
+        </div>
+
+        <div style={{ animation: 'section-fade-in 1s ease-out' }}>
+          <StatsCounter />
         </div>
 
         <div style={{ animation: 'section-fade-in 1s ease-out' }}>
@@ -122,6 +128,7 @@ export default function Home() {
       />
       <AmbientPlayer />
       <WhatsAppButton />
+      <WarmModeToggle />
     </div>
   );
 }

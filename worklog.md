@@ -647,3 +647,275 @@ Stage Summary:
   4. Admin dashboard for reservations/newsletter management
   5. Accessibility audit (ARIA, keyboard nav, focus management)
   6. Dark mode toggle implementation
+
+---
+Task ID: 11-b
+Agent: Main
+Task: Enhance MenuSection with Interactive Category Filter + Enhance TestimonialsSection with Auto-Carousel
+
+Work Log:
+
+**MenuSection.tsx — Interactive Category Filter:**
+- Added `useState` for `activeFilter` state (type: 'all' | 'drink' | 'plate' | 'bowl' | 'pastry')
+- Added `useMemo` for filtered items computation
+- Added horizontal filter tabs row: "All", "Drinks", "Food", "Bowls", "Pastry"
+  - Each tab: font-sans, text-xs, tracking-[0.2em] uppercase, px-5 py-2.5, rounded-full
+  - Active tab: bg-olive text-ivory-light, transition-all duration-500
+  - Inactive tab: bg-transparent text-charcoal-light/50 border border-gold/20, hover:border-gold/40 hover:text-olive
+  - Default: "All" is active on load
+- Filtering logic:
+  - When "All" selected: single grid with all items (removed Drinks/Food section headers)
+  - When specific category selected: shows only matching items
+  - "Drinks" → category === 'drink', "Food" → category === 'plate', "Bowls" → category === 'bowl', "Pastry" → category === 'pastry'
+- Extracted `MenuCard` component with AnimatePresence + motion.div for smooth filter transitions
+  - layout prop on motion.div for smooth re-layout
+  - exit animation: opacity 0 + scale 0.95 (0.3s)
+  - entrance: opacity 0, y 40 → opacity 1, y 0 (0.6s, staggered 0.08s)
+- All existing features preserved: card-tilt, btn-press, gold shimmer overlay, steam wisps (drink items), CategoryIcon, warm-shadow, gold accent line, View Full Menu link
+
+**TestimonialsSection.tsx — Auto-Carousel Enhancement:**
+- Auto-rotating carousel on mobile (below md breakpoint):
+  - Shows one testimonial at a time
+  - Auto-rotate every 6 seconds with smooth crossfade (AnimatePresence mode="wait")
+  - Entrance: opacity 0, y 20 → opacity 1, y 0 (0.6s)
+  - Exit: opacity 0, y -20 (0.6s)
+  - Touch swipe support: swipe left → next, swipe right → prev (50px threshold)
+- Dot indicators at bottom:
+  - 4 dots, gold (bg-gold, elongated w-6) for active, ivory-light/60 for inactive
+  - Clickable to jump to specific testimonial
+  - Aria labels for accessibility
+- Desktop: 2x2 grid unchanged (conditional rendering via isMobile state)
+  - isMobile detected via window.innerWidth < 768 with resize listener
+- Large faded lotus SVG watermark in background:
+  - Centered, w-[500px] h-[500px], opacity-[0.03]
+  - Multi-petal lotus design using ellipses and paths with text-olive/text-gold colors
+  - pointer-events-none so it doesn't interfere with interactions
+- Star ratings added above each quote:
+  - 5 gold stars (★), text-gold, text-sm, tracking-wider
+- Enhanced quote marks:
+  - Upgraded from text-4xl to text-5xl serif
+  - Added subtle gold glow text-shadow: 0 0 20px rgba(196,169,106,0.3), 0 0 40px rgba(196,169,106,0.15)
+- Extracted TestimonialCard component for shared card rendering between mobile and desktop views
+- All existing features preserved: glass-warm styling, candlelight animation, hover shadow, gold line divider, staggered entrance
+
+**StatsCounter.tsx — Pre-existing Lint Fix:**
+- Fixed react-hooks/immutability error: `animate` accessed before declaration
+  - Added animateRef to break circular reference
+  - Fixed setState-in-effect error: moved setDisplayValue(0) into setTimeout callback
+- All lint checks now pass cleanly
+
+Stage Summary:
+- MenuSection now has interactive category filtering with smooth AnimatePresence transitions
+- TestimonialsSection has auto-rotating carousel on mobile with touch swipe, dot indicators, lotus watermark, star ratings, and enhanced quote marks
+- Pre-existing lint errors in StatsCounter.tsx fixed
+- ESLint clean, dev server compiling successfully
+
+---
+Task ID: 11-a
+Agent: Main
+Task: Create StatsCounter, PrivateEventModal, Events API, update GiftCardSection & page.tsx
+
+Work Log:
+
+1. **StatsCounter.tsx** — Animated statistics counter section:
+   - Section with bg-ivory-light background, py-24 md:py-32
+   - Horizontal layout of 4 stats, evenly spaced, separated by thin gold vertical lines (horizontal on mobile)
+   - Each stat: large animated counter number in Cormorant Garamond, text-4xl md:text-5xl, font-light, text-gold-dark
+   - Below each number: short label in font-sans, text-xs, tracking-[0.3em] uppercase, text-charcoal-light/60
+   - Counter animation: numbers count up from 0 when scrolled into view using useInView + useEffect with requestAnimationFrame
+   - Ease-out cubic easing for natural feel
+   - Year "2023" uses simple fade-in (no counting animation)
+   - "12000+" animates 0→12000 over 2.5s, then shows "+" suffix
+   - "4.9" animates 0→4.9 over 2s with 1 decimal place
+   - "365" animates 0→365 over 2s
+   - Staggered entrance with framer-motion (0.15s delay per stat)
+   - Gold decorative lines above and below stats row (scaleX animation from center)
+   - Used animateRef pattern to avoid lint errors (setState-in-effect, circular ref)
+
+2. **PrivateEventModal.tsx** — Luxury private event inquiry modal:
+   - Uses shadcn Dialog component (same pattern as ReservationModal.tsx)
+   - Full luxury styling: glass-warm background, gold accents, lotus watermark
+   - 7 form fields: Full Name, Email, Phone, Event Type (select), Expected Guests (number), Preferred Date (date), Message (textarea, 4 rows, max 500 chars)
+   - Event Type options: "Intimate Celebration", "Corporate Retreat", "Creative Workshop", "Wedding Event", "Other"
+   - Submit button: olive bg, font-serif, tracking-[0.15em] uppercase, btn-press
+   - POST to /api/events on submit
+   - Success state: SVG checkmark animation + "We'll whisper back soon" message
+   - Close button: gold X in top right
+   - Candle animation in corner (same as ReservationModal)
+   - Labels float up and turn gold on focus
+   - Gold underline focus animation on all inputs
+   - Diamond texture background pattern
+
+3. **Events API Route** — `/api/events/route.ts`:
+   - POST: Accept event inquiry with Zod validation
+   - Schema: name (string min 2), email (email), phone (optional string), eventType (enum of 5 types), guests (number 1-30), date (optional string), message (optional string max 500)
+   - Uses raw SQL INSERT to avoid Prisma HMR caching issues
+   - Returns 201 on success with { message: "Inquiry received" }
+   - Returns 400 with field-level validation errors
+   - Returns 500 on server error
+
+4. **Prisma Schema** — Added EventInquiry model:
+   - id (String @id @default(cuid())), name, email, phone (optional), eventType, guests (Int), date (optional), message (optional), createdAt (DateTime @default(now()))
+   - Ran `bun run db:push` to sync schema
+
+5. **GiftCardSection.tsx** — Updated to integrate PrivateEventModal:
+   - Added useState for privateEventOpen
+   - "Enquire Now" button now opens PrivateEventModal via onClick
+   - Imported and rendered PrivateEventModal with open/onOpenChange props
+
+6. **page.tsx** — Updated to include StatsCounter:
+   - Imported StatsCounter component
+   - Placed between StorySection and MenuSection
+   - Wrapped with section-fade-in animation
+
+Stage Summary:
+- StatsCounter section adds confident, quiet statement of café presence with animated counters
+- PrivateEventModal provides luxury inquiry form for private events
+- Events API with full Zod validation and raw SQL storage
+- GiftCardSection "Enquire Now" button now functional and opens modal
+- Page section order updated: Hero → Story → **StatsCounter** → Menu → Atmosphere → ...
+- ESLint clean, dev server compiling successfully
+
+---
+Task ID: 11-c
+Agent: Main
+Task: Create WarmModeToggle, add CSS micro-interactions, enhance Journal & Social sections
+
+Work Log:
+
+1. **WarmModeToggle.tsx** — Floating warm dark mode toggle:
+   - Fixed position bottom-20 left-6, z-40 (above AmbientPlayer at bottom-6 right-6)
+   - Small circular button (w-10 h-10) with glass-warm in light mode, bg-charcoal/40 in dark mode
+   - border-gold/20 with smooth transition between states
+   - Hover: scale-110 + gold glow shadow
+   - Light mode icon: Sun SVG (circle with rays)
+   - Dark mode icon: Moon SVG (crescent)
+   - AnimatePresence mode="wait" for smooth icon transitions (rotate + scale + opacity)
+   - Uses lazy useState initializer (getInitialDark) to read localStorage without setState-in-effect
+   - useEffect only for DOM side effect (adding warm-dark class to body)
+   - Persists preference to localStorage key 'yavana-warm-dark'
+   - Spring entrance animation with 2.5s delay (after page loader)
+   - Fixed lint error: avoided setState-in-effect by using lazy initializer pattern
+
+2. **globals.css — Warm Dark Mode CSS rules added:**
+   - .warm-dark class overrides CSS variables: background → #2C2C2C, foreground → #F5F0E8, card → #3A3A3A, etc.
+   - .warm-dark .bg-ivory-light → #2C2C2C
+   - .warm-dark .bg-ivory → #3A3A3A
+   - .warm-dark .text-charcoal → #F5F0E8
+   - .warm-dark .text-charcoal-light → #D4C5A9
+   - .warm-dark .text-charcoal-light/70, /60, /50 → matching opacity variants
+   - .warm-dark .glass-warm → rgba(58,58,58,0.8) with gold border
+   - .warm-dark .section-divider → opacity 0.2
+   - .warm-dark .texture-overlay::before → opacity 0.02
+   - .warm-dark scrollbar styling (track #2C2C2C, thumb #A68B4B)
+
+3. **globals.css — Micro-interaction CSS classes added:**
+   - .magnetic-hover: translateY(-2px) on hover with cubic-bezier
+   - @keyframes reveal-up: translateY(30px) + opacity entrance
+   - @keyframes scale-reveal: scale(0.9→1) + opacity entrance
+   - @keyframes rotate-in: rotate(-5deg) + scale(0.95→1) entrance
+   - @keyframes blur-in: blur(10px→0) + opacity entrance
+   - @keyframes gradient-border: rotating border-image-source gradient
+   - @keyframes scroll-hint: horizontal translateX(8px) bounce
+   - .elegant-link: ::after pseudo-element underline that grows on hover (0→100% width)
+   - .premium-card: border + hover border-color + shadow transition (gold glow on hover)
+   - @keyframes count-up: translateY(10px) + opacity entrance for numbers
+
+4. **page.tsx** — Added WarmModeToggle:
+   - Imported WarmModeToggle component
+   - Placed alongside AmbientPlayer and WhatsAppButton in floating UI section
+
+5. **JournalSection.tsx** — Enhanced with premium interactions:
+   - Added `premium-card` class to card div (replaces inline border/shadow with CSS class)
+   - Added `elegant-link` class to "Read More" span (gold underline grows on hover)
+   - Clock icon now has `animate-warm-pulse` class for subtle pulse animation
+
+6. **SocialSection.tsx** — Enhanced with entrance + hover effects:
+   - Added `magnetic-hover` class to each grid item (translateY lift on hover)
+   - Changed entrance animation from scale 0.95→1 to scale 0.9→1 (more dramatic scale-reveal feel)
+   - Updated easing to cubic-bezier [0.25, 0.46, 0.45, 0.94] for smoother entrance
+   - Slightly increased stagger delay (0.1→0.12 per item)
+
+Stage Summary:
+- WarmModeToggle provides "candlelit evening" dark mode with warm charcoal tones
+- Dark mode persists to localStorage and applies via body class
+- 10 new CSS micro-interaction classes and keyframes for reusable animations
+- JournalSection enhanced with premium-card borders, elegant-link underlines, pulsing clock
+- SocialSection enhanced with magnetic hover lift and refined scale-reveal entrance
+- ESLint clean, dev server compiling successfully
+
+---
+Task ID: 12
+Agent: Main (Cron Review Round 4)
+Task: QA Testing, StatsCounter, Menu Filter, Testimonials Carousel, WarmModeToggle, CSS Enhancements
+
+Work Log:
+
+**QA Testing Phase:**
+- Read worklog.md (845+ lines, 11+ development phases completed)
+- Lint check: Clean ✅
+- Dev server: Compiling successfully (122-253ms)
+- Agent-browser visual QA: Desktop + mobile screenshots taken
+- VLM visual assessment:
+  - Hero: 8/10 (improved from 7 in previous round)
+  - Stats/Menu: New interactive filter working
+  - Bottom/Footer: 8/10 — "elegant, cohesive, premium"
+  - No JavaScript errors or page errors detected
+
+**New Features Implemented:**
+1. **StatsCounter.tsx** — Animated statistics counter between Story and Menu sections
+   - 4 stats: "2023" Established, "12000+" Cups of Stillness, "4.9" Whispers of Praise, "365" Days of Warmth
+   - Animated counting with requestAnimationFrame + ease-out cubic easing
+   - Gold decorative lines above/below, vertical gold separators between stats
+
+2. **PrivateEventModal.tsx** — Luxury private event inquiry form
+   - 7 form fields with floating gold labels, candle animation, lotus watermark
+   - Event Type select, guests number input, date picker, message textarea
+   - Success animation with SVG checkmark
+
+3. **Events API** — `/api/events` with Zod validation
+   - EventInquiry model added to Prisma schema
+   - Raw SQL for INSERT to avoid HMR caching issues
+   - Returns 201 on success
+
+4. **WarmModeToggle.tsx** — Floating dark/warm mode toggle
+   - Sun/Moon icon transition with AnimatePresence
+   - Persisted to localStorage as "yavana-warm-dark"
+   - Adds `.warm-dark` class to body for candlelit evening atmosphere
+   - Warm dark CSS overrides for all components
+
+5. **Menu Interactive Category Filter** — Filter tabs: All, Drinks, Food, Bowls, Pastry
+   - AnimatePresence smooth transitions with layout reflow
+   - Active tab: olive bg, inactive: transparent with gold border
+
+6. **Testimonials Auto-Carousel** — Mobile carousel with 6s auto-rotation
+   - Touch swipe support, dot indicators, lotus watermark background
+   - 5 gold star ratings above quotes, enhanced quote marks with glow
+
+**Styling Enhancements:**
+- 10+ new CSS keyframes: reveal-up, scale-reveal, rotate-in, blur-in, gradient-border, scroll-hint, count-up
+- New utility classes: .magnetic-hover, .elegant-link, .premium-card, .warm-dark (full dark mode overrides)
+- JournalSection: premium-card + elegant-link + clock icon pulse
+- SocialSection: magnetic-hover + scale-reveal entrance
+- GiftCardSection: PrivateEventModal wired to "Enquire Now" button
+
+Stage Summary:
+- **Current project status**: Comprehensive luxury café website with 25+ components, 5 API routes, warm dark mode
+- **Quality rating**: 8/10 stable (VLM confirmed across multiple sections)
+- **Site section order**: Hero → Story → Stats → Menu → Atmosphere → Space → Rooftop → Journal → Social → Testimonials → Gifts → Location → FAQ → Newsletter → ReservationCTA
+- **Components**: Navbar, Hero, Story, StatsCounter, Menu, Atmosphere, Space, Rooftop, Journal, Social, Testimonials, GiftCard, Location, FAQ, Newsletter, ReservationCTA, Footer, ReservationModal, PrivateEventModal, AmbientPlayer, PageLoader, LuxuryCursor, WhatsAppButton, WarmModeToggle, JournalModal, LuxuryImage
+- **APIs**: /api/reservations, /api/journal, /api/journal/[slug], /api/newsletter, /api/events
+- **CSS animations**: 60+ keyframes + 35+ utility classes
+- **Unresolved issues/risks**:
+  - Newsletter/Events APIs use raw SQL workaround for Prisma HMR caching
+  - Custom cursor may impact performance on low-end devices
+  - LuxuryImage not applied to all image instances
+  - Could further refine warm dark mode (not all sections fully themed)
+- **Priority recommendations for next phase**:
+  1. Refine warm dark mode for all sections (some bg-ivory may still appear)
+  2. Performance optimization (lazy loading, image compression, code splitting)
+  3. Accessibility audit (ARIA, keyboard nav, focus management)
+  4. Admin dashboard for reservations/newsletter/events management
+  5. Apply LuxuryImage blur loading across all sections
+  6. Add video hero background option
+  7. SEO optimization (structured data, meta tags, sitemap)

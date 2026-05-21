@@ -1,11 +1,13 @@
 'use client';
 
 import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import PrivateEventModal from '@/components/yavana/PrivateEventModal';
 
 export default function GiftCardSection() {
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const [privateEventOpen, setPrivateEventOpen] = useState(false);
 
   return (
     <section
@@ -187,13 +189,22 @@ export default function GiftCardSection() {
               </div>
 
               {/* CTA Button - transparent with gold border */}
-              <button className="relative z-10 btn-press bg-transparent border border-gold/50 text-charcoal font-serif tracking-[0.15em] uppercase text-sm px-8 py-4 transition-all duration-500 hover:bg-gold/10 hover:border-gold/80">
+              <button
+                onClick={() => setPrivateEventOpen(true)}
+                className="relative z-10 btn-press bg-transparent border border-gold/50 text-charcoal font-serif tracking-[0.15em] uppercase text-sm px-8 py-4 transition-all duration-500 hover:bg-gold/10 hover:border-gold/80"
+              >
                 Enquire Now
               </button>
             </div>
           </motion.div>
         </div>
       </div>
+
+      {/* Private Event Inquiry Modal */}
+      <PrivateEventModal
+        open={privateEventOpen}
+        onOpenChange={setPrivateEventOpen}
+      />
     </section>
   );
 }
