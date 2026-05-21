@@ -1,8 +1,8 @@
 'use client';
 
-import Image from 'next/image';
 import { motion, useInView } from 'framer-motion';
 import { useRef, useEffect, useState } from 'react';
+import Image from 'next/image';
 
 interface ReservationCTAProps {
   onReserveClick: () => void;
@@ -91,7 +91,7 @@ export default function ReservationCTA({ onReserveClick }: ReservationCTAProps) 
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {/* Lotus icon with concentric ripples */}
+        {/* Lotus icon with concentric ripples — using uploaded icon */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={isInView ? { opacity: 1, scale: 1 } : {}}
@@ -116,11 +116,12 @@ export default function ReservationCTA({ onReserveClick }: ReservationCTAProps) 
           <div className="animate-lotus-bloom inline-block">
             <div className="animate-gentle-float">
               <Image
-                src="/lotus-icon.png"
-                alt="Lotus"
+                src="/lotus-icon-transparent.png"
+                alt="YAVANĀ"
                 width={72}
                 height={72}
-                className="mx-auto opacity-60"
+                className="object-contain opacity-60 mx-auto"
+                style={{ filter: 'drop-shadow(0 0 10px rgba(196,169,106,0.3))' }}
               />
             </div>
           </div>

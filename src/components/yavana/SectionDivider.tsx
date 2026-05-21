@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 
@@ -39,20 +40,20 @@ export default function SectionDivider({ variant = 'wave', fromDark = false, toD
           transition={{ duration: 1.5, ease: 'easeOut' }}
           className="h-px w-32 bg-gradient-to-r from-transparent via-gold/30 to-transparent origin-center"
         />
-        <motion.svg
+        <motion.div
           initial={{ opacity: 0, scale: 0.5 }}
           animate={isInView ? { opacity: 0.15, scale: 1 } : {}}
           transition={{ duration: 1, delay: 0.3, ease: 'easeOut' }}
-          width="24" height="24" viewBox="0 0 24 24" fill="none"
-          className="text-gold"
         >
-          <ellipse cx="12" cy="8" rx="3" ry="6" fill="currentColor" />
-          <ellipse cx="12" cy="8" rx="3" ry="6" transform="rotate(72 12 12)" fill="currentColor" />
-          <ellipse cx="12" cy="8" rx="3" ry="6" transform="rotate(144 12 12)" fill="currentColor" />
-          <ellipse cx="12" cy="8" rx="3" ry="6" transform="rotate(216 12 12)" fill="currentColor" />
-          <ellipse cx="12" cy="8" rx="3" ry="6" transform="rotate(288 12 12)" fill="currentColor" />
-          <circle cx="12" cy="12" r="2.5" fill="currentColor" />
-        </motion.svg>
+          <Image
+            src="/lotus-icon-transparent.png"
+            alt=""
+            width={24}
+            height={24}
+            className="object-contain"
+            aria-hidden="true"
+          />
+        </motion.div>
         <motion.div
           initial={{ scaleX: 0 }}
           animate={isInView ? { scaleX: 1 } : {}}

@@ -17,9 +17,9 @@ const faqs = [
       'We welcome walk-ins, but for sunset rooftop seating, we recommend reserving at least a day ahead. The golden hour fills quickly.',
   },
   {
-    question: 'Is Yavanā suitable for working remotely?',
+    question: 'Is YAVANĀ suitable for working remotely?',
     answer:
-      'Absolutely. Our Creative Nook offers power outlets, reliable Wi-Fi, and bottomless ceremonial matcha. We ask that laptop use be mindful of the sanctuary atmosphere after 6 PM.',
+      'Absolutely. Our Creative Nook offers power outlets, reliable Wi-Fi, and bottomless ceremonial matcha. We ask that laptop users be mindful of the sanctuary atmosphere after 6 PM.',
   },
   {
     question: 'What makes the menu special?',
@@ -32,7 +32,7 @@ const faqs = [
       'Yes. Our arched hall and rooftop terrace are available for intimate gatherings, celebrations, and creative workshops. Reach out to us for bespoke arrangements.',
   },
   {
-    question: 'How do I find Yavanā?',
+    question: 'How do I find YAVANĀ?',
     answer:
       "From the Brahma Temple, walk towards the lake for two minutes. Turn left at the blue door with marigolds. We're the arched doorway with the carved lotus — the one that feels like silence.",
   },

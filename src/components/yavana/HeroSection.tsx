@@ -1,9 +1,9 @@
 'use client';
 
 import { useRef } from 'react';
-import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
+import Image from 'next/image';
 
 export default function HeroSection() {
   const ref = useRef<HTMLElement>(null);
@@ -17,6 +17,7 @@ export default function HeroSection() {
   const silhouetteY = useTransform(scrollYProgress, [0, 1], ['0%', '5%']);
   const fogY = useTransform(scrollYProgress, [0, 1], ['0%', '15%']);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const logoOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
 
   return (
     <section ref={ref} className="relative h-screen w-full overflow-hidden">
@@ -24,7 +25,7 @@ export default function HeroSection() {
       <motion.div className="absolute inset-0" style={{ y: bgY }}>
         <Image
           src="/images/hero.png"
-          alt="Yavanā Café Interior"
+          alt="YAVANĀ Café Interior"
           fill
           priority
           className="object-cover scale-110"
@@ -156,48 +157,78 @@ export default function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Right Side - Lotus Icon with enhanced glow */}
+          {/* Right Side — Uploaded Logo with cinematic reveal & aura glow */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 2, ease: 'easeOut', delay: 0.8 }}
+            initial={{ opacity: 0, scale: 0.3, rotate: -15 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            transition={{ duration: 2.5, ease: [0.16, 1, 0.3, 1], delay: 0.8 }}
+            style={{ opacity: logoOpacity }}
             className="hidden md:flex items-center justify-center"
           >
             <div className="relative">
-              {/* Golden aura ring */}
+              {/* Outer pulsing aura ring */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-56 h-56 rounded-full bg-gradient-radial from-gold/10 via-gold/5 to-transparent animate-warm-pulse" />
+                <div className="w-64 h-64 rounded-full bg-gradient-radial from-gold/10 via-gold/5 to-transparent animate-aura-pulse" />
+              </div>
+              {/* Second aura ring — delayed pulse */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div
+                  className="w-80 h-80 rounded-full border border-gold/10"
+                  style={{ animation: 'aura-pulse-glow 4s ease-in-out infinite 1.5s' }}
+                />
+              </div>
+              {/* Third ethereal ring */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div
+                  className="w-96 h-96 rounded-full border border-gold/5"
+                  style={{ animation: 'aura-pulse-glow 6s ease-in-out infinite 3s' }}
+                />
               </div>
               <div className="animate-lotus-bloom">
                 <div className="animate-gentle-float">
                   <Image
-                    src="/lotus-icon.png"
-                    alt="Lotus"
-                    width={180}
-                    height={180}
-                    className="drop-shadow-[0_0_40px_rgba(196,169,106,0.5)] drop-shadow-[0_0_80px_rgba(196,169,106,0.2)]"
+                    src="/yavana-logo-transparent.png"
+                    alt="YAVANĀ Logo"
+                    width={220}
+                    height={220}
+                    priority
+                    className="object-contain drop-shadow-[0_0_40px_rgba(196,169,106,0.5)] drop-shadow-[0_0_80px_rgba(196,169,106,0.2)]"
+                    style={{
+                      filter: 'drop-shadow(0 0 30px rgba(196,169,106,0.4)) drop-shadow(0 0 60px rgba(196,169,106,0.15))',
+                    }}
                   />
                 </div>
               </div>
             </div>
           </motion.div>
 
-          {/* Mobile lotus - smaller */}
+          {/* Mobile logo — smaller with cinematic entrance */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 2, ease: 'easeOut', delay: 0.8 }}
+            initial={{ opacity: 0, scale: 0.3, rotate: -15 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1], delay: 0.8 }}
+            style={{ opacity: logoOpacity }}
             className="flex md:hidden items-center justify-center"
           >
-            <div className="animate-lotus-bloom">
-              <div className="animate-gentle-float">
-                <Image
-                  src="/lotus-icon.png"
-                  alt="Lotus"
-                  width={120}
-                  height={120}
-                  className="drop-shadow-[0_0_30px_rgba(196,169,106,0.4)]"
-                />
+            <div className="relative">
+              {/* Mobile aura ring pulse */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-40 h-40 rounded-full bg-gradient-radial from-gold/8 via-gold/3 to-transparent animate-aura-pulse" />
+              </div>
+              <div className="animate-lotus-bloom">
+                <div className="animate-gentle-float">
+                  <Image
+                    src="/lotus-icon-transparent.png"
+                    alt="YAVANĀ"
+                    width={130}
+                    height={130}
+                    priority
+                    className="object-contain drop-shadow-[0_0_30px_rgba(196,169,106,0.4)]"
+                    style={{
+                      filter: 'drop-shadow(0 0 20px rgba(196,169,106,0.3)) drop-shadow(0 0 40px rgba(196,169,106,0.1))',
+                    }}
+                  />
+                </div>
               </div>
             </div>
           </motion.div>

@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Instagram, Facebook, Twitter, Mail, Send } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import Image from 'next/image';
 
 const footerLinks = [
   { label: 'Story', href: '#story' },
@@ -90,24 +90,16 @@ export default function Footer() {
         </svg>
       </div>
 
-      {/* Decorative lotus watermark */}
+      {/* Decorative lotus watermark using uploaded icon */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-[1]">
-        <svg
-          viewBox="0 0 200 200"
-          className="w-[400px] h-[400px] opacity-[0.03]"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <ellipse cx="100" cy="60" rx="25" ry="50" transform="rotate(0 100 100)" fill="#C4A96A" />
-          <ellipse cx="100" cy="60" rx="25" ry="50" transform="rotate(45 100 100)" fill="#C4A96A" />
-          <ellipse cx="100" cy="60" rx="25" ry="50" transform="rotate(90 100 100)" fill="#C4A96A" />
-          <ellipse cx="100" cy="60" rx="25" ry="50" transform="rotate(135 100 100)" fill="#C4A96A" />
-          <ellipse cx="100" cy="60" rx="25" ry="50" transform="rotate(180 100 100)" fill="#C4A96A" />
-          <ellipse cx="100" cy="60" rx="25" ry="50" transform="rotate(225 100 100)" fill="#C4A96A" />
-          <ellipse cx="100" cy="60" rx="25" ry="50" transform="rotate(270 100 100)" fill="#C4A96A" />
-          <ellipse cx="100" cy="60" rx="25" ry="50" transform="rotate(315 100 100)" fill="#C4A96A" />
-          <circle cx="100" cy="100" r="18" fill="#C4A96A" />
-        </svg>
+        <Image
+          src="/lotus-icon-transparent.png"
+          alt=""
+          width={400}
+          height={400}
+          className="opacity-[0.03] object-contain"
+          aria-hidden="true"
+        />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24">
@@ -116,11 +108,12 @@ export default function Footer() {
           <div className="space-y-5">
             <div className="flex items-center gap-3">
               <Image
-                src="/lotus-icon.png"
-                alt="Yavanā Lotus"
+                src="/lotus-icon-transparent.png"
+                alt="YAVANĀ"
                 width={28}
                 height={28}
-                className="opacity-60"
+                className="object-contain opacity-60"
+                style={{ filter: 'drop-shadow(0 0 4px rgba(196,169,106,0.2))' }}
               />
               <span className="font-serif text-xl tracking-[0.25em] font-medium text-olive-dark">
                 YAVANĀ
@@ -241,19 +234,15 @@ export default function Footer() {
             aria-label="Back to top"
           >
             <div className="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center transition-all duration-500 group-hover:border-gold/60 group-hover:shadow-[0_0_12px_rgba(196,169,106,0.2)]">
-              <svg
-                viewBox="0 0 100 100"
-                fill="currentColor"
-                className="w-4 h-4 text-gold/60 group-hover:text-gold transition-colors duration-500"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <ellipse cx="50" cy="30" rx="12" ry="26" transform="rotate(0 50 50)" />
-                <ellipse cx="50" cy="30" rx="12" ry="26" transform="rotate(72 50 50)" />
-                <ellipse cx="50" cy="30" rx="12" ry="26" transform="rotate(144 50 50)" />
-                <ellipse cx="50" cy="30" rx="12" ry="26" transform="rotate(216 50 50)" />
-                <ellipse cx="50" cy="30" rx="12" ry="26" transform="rotate(288 50 50)" />
-                <circle cx="50" cy="50" r="8" />
-              </svg>
+              <Image
+                src="/lotus-icon-transparent.png"
+                alt=""
+                width={16}
+                height={16}
+                className="object-contain opacity-60 group-hover:opacity-100 transition-opacity duration-500"
+                aria-hidden="true"
+                style={{ filter: 'drop-shadow(0 0 2px rgba(196,169,106,0.3))' }}
+              />
             </div>
             <span className="text-charcoal-light/30 text-[9px] font-sans tracking-[0.3em] uppercase group-hover:text-gold/50 transition-colors duration-500">
               Top
@@ -268,7 +257,7 @@ export default function Footer() {
             transition={{ duration: 1.5, delay: 0.5 }}
             className="text-charcoal-light/30 text-xs font-sans font-light tracking-wider"
           >
-            &copy; 2025 Yavanā Pushkar. All rights reserved.
+            &copy; 2025 YAVANĀ Pushkar. All rights reserved.
           </motion.p>
           <div className="flex items-center gap-6">
             <p className="text-charcoal-light/15 text-[10px] font-sans font-light tracking-[0.3em] uppercase italic">

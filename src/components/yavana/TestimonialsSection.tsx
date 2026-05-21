@@ -24,7 +24,7 @@ const testimonials = [
   },
   {
     quote:
-      "Yavanā isn't a café. It's a portal. You walk in carrying the noise of the world, and you walk out carrying only yourself.",
+      "YAVANĀ isn't a café. It's a portal. You walk in carrying the noise of the world, and you walk out carrying only yourself.",
     author: 'David K.',
     detail: 'Toronto',
   },

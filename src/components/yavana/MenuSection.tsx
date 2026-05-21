@@ -10,7 +10,7 @@ type FilterTab = 'all' | Category;
 const menuItems = [
   {
     name: 'Lotus Bloom Latte',
-    description: 'Saffron-infused espresso with rose petal foam and cardamom whisper.',
+    description: 'Saffron-infused espresso with rose petal foam and a cardamom whisper.',
     image: '/images/menu-coffee.png',
     price: '₹320',
     category: 'drink' as const,
@@ -24,7 +24,7 @@ const menuItems = [
   },
   {
     name: 'Ceremonial Matcha',
-    description: 'Stone-ground Uji matcha, whisked tableside with oat milk cloud.',
+    description: 'Stone-ground Uji matcha, whisked tableside with an oat milk cloud.',
     image: '/images/menu-matcha.png',
     price: '₹380',
     category: 'drink' as const,
@@ -38,7 +38,7 @@ const menuItems = [
   },
   {
     name: 'Masala Chai Ritual',
-    description: 'Seven-spice blend slow-steeped in copper pot, served with jaggery.',
+    description: 'Seven-spice blend slow-steeped in a copper pot, served with jaggery.',
     image: '/images/menu-chai.png',
     price: '₹220',
     category: 'drink' as const,

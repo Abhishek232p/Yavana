@@ -1158,3 +1158,89 @@ html {
   border-radius: 1px;
   transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
+
+/* ============================
+   ENHANCEMENT ANIMATIONS (Task 5)
+   ============================ */
+
+/* Navbar logo gold glow pulse on hover */
+@keyframes navbar-logo-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(196, 169, 106, 0.2));
+  }
+  50% {
+    filter: drop-shadow(0 0 20px rgba(196, 169, 106, 0.5)) drop-shadow(0 0 40px rgba(196, 169, 106, 0.15));
+  }
+}
+
+.navbar-logo-glow-hover:hover {
+  animation: navbar-logo-glow 2s ease-in-out infinite;
+}
+
+/* Hero aura ring pulse glow */
+@keyframes aura-pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 30px rgba(196, 169, 106, 0.1), 0 0 60px rgba(196, 169, 106, 0.05);
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    box-shadow: 0 0 60px rgba(196, 169, 106, 0.25), 0 0 120px rgba(196, 169, 106, 0.1);
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.animate-aura-pulse {
+  animation: aura-pulse-glow 4s ease-in-out infinite;
+}
+
+/* Rooftop star sparkle (cross-shaped with rotation) */
+@keyframes star-sparkle {
+  0%, 100% { opacity: 0.2; transform: scale(1) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.8) rotate(45deg); }
+}
+
+/* Rooftop mist drift slow */
+@keyframes mist-drift-up {
+  0% { transform: translateY(0) translateX(0); opacity: 0.08; }
+  50% { transform: translateY(-15px) translateX(10px); opacity: 0.15; }
+  100% { transform: translateY(0) translateX(0); opacity: 0.08; }
+}
+
+/* Space card warm deep shadow on hover */
+.space-card-deep-hover {
+  transition: box-shadow 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.space-card-deep-hover:hover {
+  box-shadow:
+    0 25px 60px rgba(196, 169, 106, 0.2),
+    0 10px 30px rgba(139, 115, 85, 0.18),
+    0 0 80px rgba(196, 169, 106, 0.08),
+    inset 0 1px 0 rgba(196, 169, 106, 0.15);
+  transform: translateY(-6px);
+}
+
+/* Space card golden border glow on hover */
+.space-card-glow {
+  position: relative;
+}
+.space-card-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(196, 169, 106, 0);
+  transition: border-color 0.8s ease, box-shadow 0.8s ease;
+  pointer-events: none;
+  z-index: 5;
+}
+.space-card-glow:hover::after {
+  border-color: rgba(196, 169, 106, 0.25);
+  box-shadow: inset 0 0 20px rgba(196, 169, 106, 0.05);
+}
+
+/* Navbar smooth text color transition */
+.navbar-text-smooth {
+  transition: color 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), text-shadow 0.7s ease;
+}

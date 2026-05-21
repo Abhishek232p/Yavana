@@ -67,7 +67,7 @@ export default function LocationSection() {
             Location
           </span>
           <h2 className="font-serif text-5xl md:text-6xl lg:text-7xl font-light text-charcoal mt-6">
-            Finding Yavanā
+            Finding YAVANĀ
           </h2>
         </motion.div>
 
@@ -188,7 +188,7 @@ export default function LocationSection() {
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="text-center">
                   <MapPin className="w-8 h-8 text-gold/40 mx-auto mb-3" />
-                  <p className="text-charcoal-light/40 text-sm font-sans font-light">Yavanā Pushkar</p>
+                  <p className="text-charcoal-light/40 text-sm font-sans font-light">YAVANĀ Pushkar</p>
                   <p className="text-charcoal-light/25 text-xs font-sans font-light mt-1">Near Brahma Temple, Old Pushkar</p>
                   <a
                     href="https://maps.google.com/?q=Pushkar+Rajasthan+India"
@@ -217,7 +217,7 @@ export default function LocationSection() {
               <p className="text-charcoal-light/70 text-sm font-sans font-light leading-relaxed">
                 <span className="text-gold font-medium">Directions:</span> From
                 the Brahma Temple, walk towards the lake for 2 minutes. Turn
-                left at the blue door with marigolds. Yavanā is the arched
+                left at the blue door with marigolds. YAVANĀ is the arched
                 doorway with the carved lotus — the one that feels like silence.
               </p>
             </div>

@@ -1443,3 +1443,141 @@ Stage Summary:
   4. Accessibility audit (ARIA, keyboard nav, focus management)
   5. Add more seasonal content that changes dynamically
   6. Add map integration (Google Maps embed or similar)
+
+---
+Task ID: 7
+Agent: Main
+Task: Update remaining components to use uploaded transparent PNG assets instead of inline SVG lotus icons
+
+Work Log:
+
+1. **NewsletterSection.tsx** — Replaced inline SVG lotus in success state with Image component:
+   - Added `import Image from 'next/image';` at top
+   - Replaced 8-line SVG (5 ellipses + 1 circle) with `<Image src="/lotus-icon-transparent.png" width={32} height={32} />`
+   - Kept same visual size (32×32), added drop-shadow filter, aria-hidden="true"
+   - All animations and layout preserved
+
+2. **StorySection.tsx** — Replaced 2 inline SVG lotus instances:
+   - **Lotus watermark** (was 8 ellipses + 1 circle, ~18 lines): Replaced with `<Image src="/lotus-icon-transparent.png" width={500} height={500} className="w-[500px] h-[500px] object-contain opacity-[0.04]" />`
+   - **"Since 2023" badge lotus** (was 5 ellipses + 1 circle, ~7 lines): Replaced with `<Image src="/lotus-icon-transparent.png" width={10} height={10} className="object-contain opacity-60" />`
+   - Both use aria-hidden="true" for accessibility
+   - Image import was already present (used for doorway image)
+
+3. **PageLoader.tsx** — Already uses the `LotusIcon` component (which was updated in a prior task to use the transparent PNG). No changes needed.
+
+4. **SeasonalSpecials.tsx** — Uses item-specific SVG icons (rose, mango, jasmine) that are NOT the brand lotus icon. These are custom decorative icons per menu item and should remain as SVGs. No changes needed.
+
+5. **SectionDivider.tsx** — Replaced lotus variant inline SVG with Image component:
+   - Added `import Image from 'next/image';` at top
+   - Replaced `<motion.svg>` (5 ellipses + 1 circle) with `<motion.div>` wrapping `<Image src="/lotus-icon-transparent.png" width={24} height={24} />`
+   - Kept same framer-motion animation (opacity 0→0.15, scale 0.5→1, 1s delay)
+   - Uses aria-hidden="true" for accessibility
+
+6. **TestimonialsSection.tsx** — Per task instructions, the lotus watermark background stays as-is since it's a decorative SVG shape, not the brand icon. No changes needed.
+
+Stage Summary:
+- 3 components updated to use the uploaded transparent PNG lotus icon
+- 3 components confirmed as not needing changes (PageLoader uses LotusIcon, SeasonalSpecials uses custom item icons, TestimonialsSection has decorative SVG)
+- All existing styling, animations, and layout preserved in every change
+- ESLint clean, dev server compiling successfully (162-199ms)
+- Brand consistency: all brand lotus icons now use the same transparent PNG asset
+
+
+---
+Task ID: 8
+Agent: Main
+Task: Fix grammar mistakes across all website components
+
+Work Log:
+
+**Comprehensive Grammar Audit:**
+- Read all 18+ YAVANĀ component files, layout.tsx, page.tsx, and 6 API route files
+- Checked for: grammar errors, spelling errors, missing articles, punctuation, inconsistent capitalization, awkward phrasing, inconsistent British/American English usage
+
+**Grammar Fixes Applied:**
+
+1. **MenuSection.tsx** — Missing articles in menu descriptions:
+   - "cardamom whisper" → "a cardamom whisper" (missing indefinite article for singular countable noun)
+   - "oat milk cloud" → "an oat milk cloud" (missing indefinite article; "oat" starts with vowel sound)
+   - "in copper pot" → "in a copper pot" (missing indefinite article)
+
+2. **SeasonalSpecials.tsx** — Missing article:
+   - "brewed in clay pot" → "brewed in a clay pot" (missing indefinite article)
+
+3. **RooftopSection.tsx** — Missing comma in compound sentence:
+   - "carries temple bells and the sky turns" → "carries temple bells, and the sky turns" (comma required before coordinating conjunction joining two independent clauses)
+
+4. **FAQSection.tsx** — Subject-verb logic error:
+   - "laptop use be mindful" → "laptop users be mindful" (only people can be mindful, not "use" as an abstract noun)
+
+5. **JournalSection.tsx** — British/American English inconsistency:
+   - "we practice" → "we practise" (corrected to British English spelling to match "practise" already used in StorySection.tsx; consistent with Indian English conventions for a Pushkar-based brand)
+
+6. **journal/route.ts** (API seed data) — British/American English inconsistencies + punctuation:
+   - "we practice" → "we practise" (2 instances in excerpt and content; British English consistency)
+   - "honors" → "honours" (British English spelling; consistent with Indian English)
+   - "doorway and the noise" → "doorway, and the noise" (comma before coordinating conjunction in compound sentence)
+
+**Files Verified as Grammar-Clean (no changes needed):**
+- HeroSection.tsx, StorySection.tsx, AtmosphereSection.tsx, SpaceSection.tsx
+- LocationSection.tsx, GiftCardSection.tsx, NewsletterSection.tsx
+- ReservationCTA.tsx, Footer.tsx, SocialSection.tsx, TestimonialsSection.tsx
+- ReservationModal.tsx, PrivateEventModal.tsx, JournalModal.tsx
+- StatsCounter.tsx, Navbar.tsx, WhatsAppButton.tsx, PageLoader.tsx
+- layout.tsx, page.tsx
+- All API route files (error messages grammatically correct)
+
+Stage Summary:
+- 10 grammar fixes applied across 5 files (MenuSection, SeasonalSpecials, RooftopSection, FAQSection, JournalSection, journal/route.ts)
+- Missing articles: 4 fixes (menu descriptions + seasonal special)
+- Punctuation: 2 fixes (compound sentence commas in RooftopSection and journal article)
+- Subject-verb logic: 1 fix (FAQ "laptop users" vs "laptop use")
+- British English consistency: 3 fixes ("practise" and "honours" for Indian English conventions)
+- No meaning, tone, or branding changes — only grammar corrections
+- ESLint clean, dev server compiling successfully
+
+---
+Task ID: 12
+Agent: Main (Kavit's Critical Fix Round)
+Task: Fix uploaded icon/logo display, remove square box, fix grammar, ensure only YAVANĀ branding
+
+Work Log:
+- Analyzed all 4 uploaded files: YAVANA_Logo_Corrected_4K.png, Lotus_Icon_Only_4K.png, and 2 screenshot bug reports
+- Used VLM to analyze screenshots: identified square box icon issue and flower popup on right side
+- Used VLM to analyze uploaded assets: both PNGs have OPAQUE beige backgrounds (causing square box appearance)
+- Removed beige backgrounds from both PNGs using Python Pillow (threshold-based alpha extraction with feathered edges)
+- Created optimized versions at multiple sizes (96, 144, 192, 256, 384px) for web performance
+- Full codebase scan for "Rameshwaram" branding: NONE FOUND ✅
+- Replaced Navbar.tsx: SVG LotusIcon → Image component with uploaded transparent PNG, adaptive filter (white on hero, gold when scrolled), NO square box
+- Replaced HeroSection.tsx: Right-side SVG LotusIcon → uploaded transparent logo PNG with triple aura rings + gentle float + bloom animation
+- Replaced Footer.tsx: SVG LotusIcon → Image component with uploaded PNG for brand logo, watermark, and back-to-top button
+- Replaced ReservationCTA.tsx: SVG LotusIcon → Image component with uploaded transparent PNG
+- Updated LotusIcon.tsx component: Now renders uploaded transparent PNG instead of SVG, maintains same API
+- Subagent updated: NewsletterSection, StorySection (2 SVGs replaced), SectionDivider (lotus variant)
+- Grammar fixes across 5 files: MenuSection (missing articles), RooftopSection (comma), FAQSection (subject-verb), JournalSection + journal API route (British English consistency: practise, honours)
+- Full visual QA with agent-browser + VLM: Confirmed NO square box, NO flower popup, NO unwanted branding, grammar correct
+- Lint check: Clean ✅
+- Dev server: Compiling successfully ✅
+
+Stage Summary:
+- **CRITICAL FIXES COMPLETED**:
+  1. ✅ Navbar icon: No longer appears in square box — transparent PNG blends seamlessly
+  2. ✅ Hero right side: Premium logo display with aura rings instead of flower popup
+  3. ✅ All uploaded assets properly integrated (lotus-icon-transparent.png, yavana-logo-transparent.png)
+  4. ✅ No "Rameshwaram Cafe" or any non-YAVANĀ branding found in code
+  5. ✅ Grammar corrected across 5 files (10 fixes)
+  6. ✅ All components using LotusIcon now use uploaded transparent PNG
+- **Asset files created**:
+  - /public/lotus-icon-transparent.png (2048x2048, transparent bg)
+  - /public/yavana-logo-transparent.png (2048x2048, transparent bg)
+  - /public/lotus-icon-{96,144,192}.png (optimized sizes)
+  - /public/yavana-logo-{192,256,384}.png (optimized sizes)
+- **Unresolved issues/risks**:
+  - Uploaded SVG files are complex vector illustrations (not simple icons), not suitable for direct use
+  - Some images in /public/images/ may still contain subtle "Rameshwaram Cafe" watermarks from AI generation (not visible in code, only in image pixels)
+  - Could regenerate all images to ensure zero external branding in pixels
+- **Priority recommendations for next phase**:
+  1. Regenerate all AI images to ensure no watermarks
+  2. Add more interactivity and features
+  3. Continue premium polish on animations and transitions
+  4. Performance optimization

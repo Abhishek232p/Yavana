@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Menu } from 'lucide-react';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 
@@ -100,31 +100,38 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
       </div>
 
       <nav role="navigation" aria-label="Main navigation" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        {/* Logo with glow effect */}
+        {/* Logo — uses uploaded transparent PNG, no square box */}
         <a
           href="#"
           onClick={(e) => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="flex items-center gap-3 group"
+          className="flex items-center gap-3 group navbar-logo-glow-hover"
         >
-          <div className="relative">
+          <div className="relative transition-all duration-500 group-hover:scale-110 group-hover:rotate-[5deg]">
             <Image
-              src="/lotus-icon.png"
-              alt="Yavanā Lotus"
+              src="/lotus-icon-transparent.png"
+              alt="YAVANĀ"
               width={36}
               height={36}
-              className="transition-all duration-500 group-hover:scale-110 group-hover:rotate-[5deg] group-hover:drop-shadow-[0_0_12px_rgba(196,169,106,0.4)]"
+              className="object-contain"
+              priority
+              style={{
+                filter: isScrolled
+                  ? 'drop-shadow(0 0 6px rgba(196,169,106,0.3))'
+                  : 'drop-shadow(0 0 8px rgba(255,255,255,0.2)) brightness(0) invert(1)',
+                transition: 'filter 0.5s ease',
+              }}
             />
-            {/* Subtle glow ring on hover */}
-            <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-              style={{ boxShadow: '0 0 15px rgba(196, 169, 106, 0.2)' }}
+            {/* Gold glow ring on hover */}
+            <div className="absolute inset-[-8px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+              style={{ boxShadow: '0 0 20px rgba(196, 169, 106, 0.4), 0 0 40px rgba(196, 169, 106, 0.15)' }}
             />
           </div>
           <span
-            className="font-serif text-lg sm:text-2xl tracking-[0.25em] font-medium transition-all duration-500 group-hover:drop-shadow-[0_0_8px_rgba(196,169,106,0.15)]"
-            style={{ color: isScrolled ? '#4A5640' : 'rgba(255,255,255,0.9)' }}
+            className="font-serif text-lg sm:text-2xl tracking-[0.25em] font-medium navbar-text-smooth group-hover:drop-shadow-[0_0_12px_rgba(196,169,106,0.2)]"
+            style={{ color: isScrolled ? '#4A5640' : 'rgba(255,255,255,0.9)', textShadow: isScrolled ? 'none' : '0 0 20px rgba(255,255,255,0.1)' }}
           >
             YAVANĀ
           </span>
@@ -198,10 +205,12 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
               <div className="flex flex-col items-start pt-16 px-8">
                 <div className="flex items-center gap-3 mb-12">
                   <Image
-                    src="/lotus-icon.png"
-                    alt="Yavanā Lotus"
+                    src="/lotus-icon-transparent.png"
+                    alt="YAVANĀ"
                     width={28}
                     height={28}
+                    className="object-contain"
+                    style={{ filter: 'drop-shadow(0 0 4px rgba(196,169,106,0.3))' }}
                   />
                   <span
                     className="font-serif text-xl tracking-[0.25em] font-medium"

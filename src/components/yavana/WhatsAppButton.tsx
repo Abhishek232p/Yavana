@@ -16,7 +16,7 @@ export default function WhatsAppButton() {
   return (
     <div className="fixed bottom-6 right-6 z-40">
       <motion.a
-        href="https://wa.me/919876543210?text=Hello%20Yavan%C4%81%2C%20I%27d%20like%20to%20know%20more"
+        href="https://wa.me/919876543210?text=Hello%20YAVAN%C4%80%2C%20I%27d%20like%20to%20know%20more"
         target="_blank"
         rel="noopener noreferrer"
         className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-olive shadow-lg transition-all duration-500 hover:scale-110 hover:ring-2 hover:ring-gold/40 cursor-pointer relative"

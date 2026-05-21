@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useToast } from '@/hooks/use-toast';
 import { Send } from 'lucide-react';
@@ -131,14 +132,15 @@ export default function NewsletterSection() {
                 transition={{ duration: 0.6, ease: 'easeOut' }}
                 className="mb-6 inline-block"
               >
-                <svg width="32" height="32" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <ellipse cx="100" cy="60" rx="18" ry="40" transform="rotate(0 100 100)" fill="#C4A96A" opacity="0.6" />
-                  <ellipse cx="100" cy="60" rx="18" ry="40" transform="rotate(72 100 100)" fill="#C4A96A" opacity="0.6" />
-                  <ellipse cx="100" cy="60" rx="18" ry="40" transform="rotate(144 100 100)" fill="#C4A96A" opacity="0.6" />
-                  <ellipse cx="100" cy="60" rx="18" ry="40" transform="rotate(216 100 100)" fill="#C4A96A" opacity="0.6" />
-                  <ellipse cx="100" cy="60" rx="18" ry="40" transform="rotate(288 100 100)" fill="#C4A96A" opacity="0.6" />
-                  <circle cx="100" cy="100" r="12" fill="#6B7B5E" opacity="0.5" />
-                </svg>
+                <Image
+                  src="/lotus-icon-transparent.png"
+                  alt=""
+                  width={32}
+                  height={32}
+                  className="object-contain"
+                  style={{ filter: 'drop-shadow(0 0 4px rgba(196,169,106,0.2))' }}
+                  aria-hidden="true"
+                />
               </motion.div>
 
               <h3 className="font-serif text-2xl md:text-3xl font-light text-olive-dark mb-2">

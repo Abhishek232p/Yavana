@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import Image from 'next/image';
 import {
   Dialog,
   DialogContent,
@@ -9,6 +8,7 @@ import {
 } from '@/components/ui/dialog';
 import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
+import LotusIcon from '@/components/yavana/LotusIcon';
 
 interface JournalPost {
   id: string;
@@ -84,13 +84,7 @@ export default function JournalModal({
           {/* Lotus watermark background */}
           <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-[0.03]">
             <div className="absolute -right-16 -bottom-16">
-              <Image
-                src="/lotus-icon.png"
-                alt=""
-                width={350}
-                height={350}
-                className="rotate-12"
-              />
+              <LotusIcon size={350} color="#C4A265" opacity={0.03} className="rotate-12" />
             </div>
           </div>
 
@@ -108,12 +102,7 @@ export default function JournalModal({
               <div className="flex flex-col items-center justify-center py-20 space-y-6">
                 {/* Loading skeleton */}
                 <div className="w-8 h-8 relative opacity-40 animate-lotus-bloom">
-                  <Image
-                    src="/lotus-icon.png"
-                    alt=""
-                    width={32}
-                    height={32}
-                  />
+                  <LotusIcon size={32} color="#C4A265" />
                 </div>
                 <div className="w-full max-w-md space-y-4">
                   <div className="h-3 bg-gold/10 rounded-full w-24 mx-auto" />
@@ -137,13 +126,7 @@ export default function JournalModal({
                 transition={{ duration: 0.6 }}
                 className="flex flex-col items-center justify-center py-20 text-center"
               >
-                <Image
-                  src="/lotus-icon.png"
-                  alt=""
-                  width={40}
-                  height={40}
-                  className="opacity-20 mb-6"
-                />
+                <LotusIcon size={40} color="#C4A265" opacity={0.2} className="mb-6" />
                 <p className="text-charcoal-light/50 font-serif text-lg mb-2">
                   {error}
                 </p>
@@ -167,12 +150,7 @@ export default function JournalModal({
                   transition={{ duration: 1, delay: 0.2 }}
                   className="mb-8"
                 >
-                  <Image
-                    src="/lotus-icon.png"
-                    alt="Lotus"
-                    width={28}
-                    height={28}
-                  />
+                  <LotusIcon size={28} color="#C4A265" opacity={0.5} />
                 </motion.div>
 
                 {/* Date in gold uppercase */}
@@ -231,12 +209,7 @@ export default function JournalModal({
                   transition={{ duration: 1, delay: 1 }}
                   className="mt-14 mb-4"
                 >
-                  <Image
-                    src="/lotus-icon.png"
-                    alt=""
-                    width={20}
-                    height={20}
-                  />
+                  <LotusIcon size={20} color="#C4A265" opacity={0.2} />
                 </motion.div>
               </motion.div>
             )}

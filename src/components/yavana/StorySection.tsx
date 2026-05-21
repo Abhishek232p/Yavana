@@ -56,8 +56,8 @@ export default function StorySection() {
 
   const paragraphs = [
     'Outside, Pushkar hums with its eternal rhythm — temple bells echoing through narrow lanes, the bustle of pilgrims and wanderers, the scent of marigolds and incense weaving through the warm air. It is beautiful chaos. Sacred chaos.',
-    'Inside Yavanā, time moves differently. The stone walls hold centuries of quiet. Natural light filters through arched windows, painting the olive-textured walls in shifting gold. There is no rush here. No urgency. Just the gentle ceremony of coffee being poured, the turning of a page, the warmth of candlelight at dusk.',
-    'This is spiritual minimalism. European aesthetics meeting the ancient soul of Rajasthan. A sanctuary for those who practice the art of slow living — who understand that silence is not emptiness, but presence.',
+    'Inside YAVANĀ, time moves differently. The stone walls hold centuries of quiet. Natural light filters through arched windows, painting the olive-textured walls in shifting gold. There is no rush here. No urgency. Just the gentle ceremony of coffee being poured, the turning of a page, the warmth of candlelight at dusk.',
+    'This is spiritual minimalism. European aesthetics meeting the ancient soul of Rajasthan. A sanctuary for those who practise the art of slow living — who understand that silence is not emptiness, but presence.',
   ];
 
   return (
@@ -66,25 +66,16 @@ export default function StorySection() {
       id="story"
       className="relative py-32 md:py-40 bg-ivory-light texture-overlay overflow-hidden"
     >
-      {/* Lotus watermark SVG behind text */}
+      {/* Lotus watermark behind text */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-[2]">
-        <svg
-          viewBox="0 0 200 200"
-          className="w-[500px] h-[500px] opacity-[0.04]"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          {/* Lotus petal shapes */}
-          <ellipse cx="100" cy="60" rx="20" ry="45" transform="rotate(0 100 100)" fill="#C4A96A" />
-          <ellipse cx="100" cy="60" rx="20" ry="45" transform="rotate(45 100 100)" fill="#C4A96A" />
-          <ellipse cx="100" cy="60" rx="20" ry="45" transform="rotate(90 100 100)" fill="#C4A96A" />
-          <ellipse cx="100" cy="60" rx="20" ry="45" transform="rotate(135 100 100)" fill="#C4A96A" />
-          <ellipse cx="100" cy="60" rx="20" ry="45" transform="rotate(180 100 100)" fill="#C4A96A" />
-          <ellipse cx="100" cy="60" rx="20" ry="45" transform="rotate(225 100 100)" fill="#C4A96A" />
-          <ellipse cx="100" cy="60" rx="20" ry="45" transform="rotate(270 100 100)" fill="#C4A96A" />
-          <ellipse cx="100" cy="60" rx="20" ry="45" transform="rotate(315 100 100)" fill="#C4A96A" />
-          <circle cx="100" cy="100" r="15" fill="#C4A96A" />
-        </svg>
+        <Image
+          src="/lotus-icon-transparent.png"
+          alt=""
+          width={500}
+          height={500}
+          className="w-[500px] h-[500px] object-contain opacity-[0.04]"
+          aria-hidden="true"
+        />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -163,7 +154,7 @@ export default function StorySection() {
             className="space-y-8"
           >
             <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-light leading-tight text-charcoal pb-4">
-              Built for the people who needed silence.
+              Built for those who seek silence.
             </h2>
             <div className="w-16 h-px bg-gold" />
             {paragraphs.map((text, index) => (
@@ -187,14 +178,14 @@ export default function StorySection() {
               <span className="w-1 h-1 rounded-full bg-gold/40" />
               {/* Lotus icon before "Since 2023" - now more prominent */}
               <span className="flex items-center gap-2 px-4 py-2 bg-ivory/60 border border-gold/10 rounded-full">
-                <svg width="10" height="10" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-60">
-                  <ellipse cx="100" cy="60" rx="15" ry="35" transform="rotate(0 100 100)" fill="#C4A96A" />
-                  <ellipse cx="100" cy="60" rx="15" ry="35" transform="rotate(72 100 100)" fill="#C4A96A" />
-                  <ellipse cx="100" cy="60" rx="15" ry="35" transform="rotate(144 100 100)" fill="#C4A96A" />
-                  <ellipse cx="100" cy="60" rx="15" ry="35" transform="rotate(216 100 100)" fill="#C4A96A" />
-                  <ellipse cx="100" cy="60" rx="15" ry="35" transform="rotate(288 100 100)" fill="#C4A96A" />
-                  <circle cx="100" cy="100" r="10" fill="#C4A96A" />
-                </svg>
+                <Image
+                  src="/lotus-icon-transparent.png"
+                  alt=""
+                  width={10}
+                  height={10}
+                  className="object-contain opacity-60"
+                  aria-hidden="true"
+                />
                 <span className="text-gold/80 text-xs tracking-[0.3em] uppercase font-sans font-medium">
                   Since 2023
                 </span>

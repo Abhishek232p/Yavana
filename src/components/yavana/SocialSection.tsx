@@ -95,7 +95,7 @@ export default function SocialSection() {
             @yavanapushkar
           </span>
           <h2 className="font-serif text-5xl md:text-6xl lg:text-7xl font-light text-ivory mt-6">
-            Moments at Yavanā
+            Moments at YAVANĀ
           </h2>
           <p className="text-ivory/40 text-lg font-sans font-light mt-6 max-w-lg mx-auto">
             Real moments, not staged. The beauty of being present.

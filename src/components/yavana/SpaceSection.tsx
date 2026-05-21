@@ -135,7 +135,7 @@ export default function SpaceSection() {
                 }}
                 className="snap-center flex-shrink-0 w-[90vw] sm:w-[60vw] md:w-[45vw] lg:w-[35vw] group"
               >
-                <div className="arch-shape overflow-hidden relative warm-shadow group-hover:shadow-[0_0_50px_rgba(196,169,106,0.15),0_12px_60px_rgba(139,115,85,0.12)] transition-shadow duration-700">
+                <div className="arch-shape overflow-hidden relative warm-shadow space-card-deep-hover space-card-glow group-hover:shadow-[0_25px_60px_rgba(196,169,106,0.2),0_10px_30px_rgba(139,115,85,0.18),0_0_80px_rgba(196,169,106,0.08)] transition-shadow duration-700">
                   <div className="relative overflow-hidden">
                     <Image
                       src={space.image}

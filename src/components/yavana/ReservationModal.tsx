@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import {
   Dialog,
   DialogContent,
@@ -14,6 +13,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import LotusIcon from '@/components/yavana/LotusIcon';
 
 interface ReservationModalProps {
   open: boolean;
@@ -95,7 +95,7 @@ export default function ReservationModal({
         toast({
           title: 'Reservation Confirmed',
           description:
-            'Your experience at Yavanā has been reserved. We look forward to welcoming you into stillness.',
+            'Your experience at YAVANĀ has been reserved. We look forward to welcoming you into stillness.',
         });
       }, 2000);
     } catch {
@@ -137,13 +137,7 @@ export default function ReservationModal({
           {/* Lotus watermark background */}
           <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-[0.03]">
             <div className="absolute -right-12 -bottom-12">
-              <Image
-                src="/lotus-icon.png"
-                alt=""
-                width={300}
-                height={300}
-                className="rotate-12"
-              />
+              <LotusIcon size={300} color="#C4A265" opacity={0.03} className="rotate-12" />
             </div>
           </div>
 
@@ -199,13 +193,7 @@ export default function ReservationModal({
           <div className="relative z-10 p-6 sm:p-8 sm:p-10">
             <DialogHeader className="mb-6 sm:mb-8">
               <div className="flex items-center gap-3 mb-4">
-                <Image
-                  src="/lotus-icon.png"
-                  alt="Lotus"
-                  width={24}
-                  height={24}
-                  className="opacity-60"
-                />
+                <LotusIcon size={24} color="#C4A265" opacity={0.6} />
               </div>
               <DialogTitle className="font-serif text-2xl sm:text-3xl font-light text-charcoal tracking-wide">
                 Reserve Your Experience

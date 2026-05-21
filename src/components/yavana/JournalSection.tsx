@@ -12,7 +12,7 @@ const journals = [
     title: 'The Art of Doing Nothing',
     slug: 'the-art-of-doing-nothing',
     excerpt:
-      'In a world addicted to productivity, we practice the radical act of being. How silence became our most luxurious offering.',
+      'In a world addicted to productivity, we practise the radical act of being. How silence became our most luxurious offering.',
     readTime: '5 min read',
   },
   {

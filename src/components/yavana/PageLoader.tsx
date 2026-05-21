@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
+import LotusIcon from '@/components/yavana/LotusIcon';
 
 export default function PageLoader() {
   const [visible, setVisible] = useState(true);
@@ -27,7 +27,7 @@ export default function PageLoader() {
           transition={{ duration: 1, ease: 'easeInOut' }}
           className="fixed inset-0 z-[9999] bg-ivory-light flex flex-col items-center justify-center"
         >
-          {/* Lotus with gentle glow */}
+          {/* Lotus with gentle glow (SVG - transparent background) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{
@@ -40,11 +40,9 @@ export default function PageLoader() {
             }}
             className="relative mb-8"
           >
-            <Image
-              src="/lotus-icon.png"
-              alt="YAVANĀ"
-              width={48}
-              height={48}
+            <LotusIcon
+              size={48}
+              color="#C4A265"
               className="animate-lotus-bloom"
             />
           </motion.div>

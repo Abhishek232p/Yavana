@@ -37,26 +37,45 @@ export default function RooftopSection() {
         <div className="absolute inset-0 bg-gradient-to-r from-amber-900/20 via-transparent to-transparent" />
       </motion.div>
 
-      {/* Moving clouds / mist effect */}
+      {/* Moving clouds / mist effect — enhanced with more layers */}
       <div className="absolute inset-0 pointer-events-none z-10">
+        {/* Bottom mist — heavier */}
         <div
           className="absolute bottom-0 left-0 right-0 h-1/3"
           style={{
-            background: 'linear-gradient(to top, rgba(44,44,44,0.15) 0%, transparent 100%)',
+            background: 'linear-gradient(to top, rgba(44,44,44,0.18) 0%, rgba(44,44,44,0.05) 60%, transparent 100%)',
             animation: 'cloud-drift 25s ease-in-out infinite',
           }}
         />
+        {/* Mid-level golden mist */}
         <div
           className="absolute top-1/4 left-0 right-0 h-1/4"
           style={{
-            background: 'linear-gradient(to bottom, rgba(196,169,106,0.04) 0%, transparent 100%)',
+            background: 'linear-gradient(to bottom, rgba(196,169,106,0.06) 0%, rgba(196,169,106,0.02) 50%, transparent 100%)',
             animation: 'cloud-drift-slow 30s ease-in-out infinite',
+          }}
+        />
+        {/* Upper atmospheric haze */}
+        <div
+          className="absolute top-0 left-0 right-0 h-1/4"
+          style={{
+            background: 'linear-gradient(to bottom, rgba(44,44,44,0.08) 0%, transparent 100%)',
+            animation: 'mist-drift-up 20s ease-in-out infinite',
+          }}
+        />
+        {/* Drifting golden fog layer */}
+        <div
+          className="absolute bottom-1/4 left-0 right-0 h-1/6"
+          style={{
+            background: 'linear-gradient(to top, rgba(196,169,106,0.05) 0%, transparent 80%)',
+            animation: 'cloud-drift 35s ease-in-out infinite 5s',
           }}
         />
       </div>
 
-      {/* Star / twinkle effect in dark sky area */}
+      {/* Star / twinkle effect in dark sky area — enhanced with brighter + cross-sparkle stars */}
       <div className="absolute top-0 left-0 right-0 h-1/3 pointer-events-none z-10">
+        {/* Round twinkling stars */}
         {[
           { left: '8%', top: '12%', delay: '0s', duration: '3s', size: '2px' },
           { left: '15%', top: '25%', delay: '1.2s', duration: '2.5s', size: '1.5px' },
@@ -72,7 +91,7 @@ export default function RooftopSection() {
           { left: '68%', top: '30%', delay: '2.2s', duration: '2.8s', size: '1.5px' },
         ].map((star, i) => (
           <div
-            key={i}
+            key={`star-${i}`}
             className="absolute rounded-full bg-gold/60"
             style={{
               left: star.left,
@@ -83,6 +102,33 @@ export default function RooftopSection() {
               animationDelay: star.delay,
             }}
           />
+        ))}
+        {/* Cross-sparkle bright stars — more dramatic */}
+        {[
+          { left: '18%', top: '4%', delay: '0.5s' },
+          { left: '55%', top: '3%', delay: '2.8s' },
+          { left: '82%', top: '8%', delay: '1.5s' },
+          { left: '40%', top: '15%', delay: '3.5s' },
+          { left: '95%', top: '25%', delay: '0.8s' },
+        ].map((star, i) => (
+          <div
+            key={`sparkle-${i}`}
+            className="absolute"
+            style={{
+              left: star.left,
+              top: star.top,
+              width: '6px',
+              height: '6px',
+              animation: `star-sparkle ${3 + i * 0.5}s ease-in-out infinite`,
+              animationDelay: star.delay,
+            }}
+          >
+            <svg width="6" height="6" viewBox="0 0 6 6" fill="none">
+              <line x1="3" y1="0" x2="3" y2="6" stroke="rgba(196,169,106,0.8)" strokeWidth="0.5" />
+              <line x1="0" y1="3" x2="6" y2="3" stroke="rgba(196,169,106,0.8)" strokeWidth="0.5" />
+              <circle cx="3" cy="3" r="0.8" fill="rgba(196,169,106,0.6)" />
+            </svg>
+          </div>
         ))}
       </div>
 
@@ -109,7 +155,7 @@ export default function RooftopSection() {
           </motion.span>
           <motion.h2
             className="font-serif text-5xl md:text-7xl lg:text-8xl font-light text-white mt-8 mb-8"
-            style={{ textShadow: '0 0 60px rgba(196,169,106,0.2), 0 2px 20px rgba(0,0,0,0.4)' }}
+            style={{ textShadow: '0 0 80px rgba(196,169,106,0.25), 0 4px 30px rgba(0,0,0,0.5)' }}
           >
             <motion.span
               initial={{ clipPath: 'inset(100% 0 0 0)' }}
@@ -125,11 +171,12 @@ export default function RooftopSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1.2, ease: 'easeOut', delay: 0.8 }}
-            className="text-white/70 text-lg md:text-xl font-sans font-light leading-relaxed max-w-xl mx-auto"
+            className="text-white/80 text-lg md:text-xl font-sans font-light leading-relaxed max-w-xl mx-auto"
+            style={{ textShadow: '0 1px 8px rgba(0,0,0,0.3)' }}
           >
             Climb the stone stairs as the sun dips lower. The rooftop opens to
             a panorama of temple spires and ancient rooftops. Here, the evening
-            breeze carries temple bells and the sky turns the color of turmeric
+            breeze carries temple bells, and the sky turns the color of turmeric
             and rose.
           </motion.p>
         </motion.div>
