@@ -24,6 +24,8 @@ import WhatsAppButton from '@/components/yavana/WhatsAppButton';
 import GiftCardSection from '@/components/yavana/GiftCardSection';
 import StatsCounter from '@/components/yavana/StatsCounter';
 import WarmModeToggle from '@/components/yavana/WarmModeToggle';
+import SectionDivider from '@/components/yavana/SectionDivider';
+import ScrollProgressRing from '@/components/yavana/ScrollProgressRing';
 
 export default function Home() {
   const [reservationOpen, setReservationOpen] = useState(false);
@@ -43,6 +45,11 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col bg-ivory-light">
+      {/* Skip to content link */}
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:bg-olive focus:text-ivory-light focus:px-4 focus:py-2 focus:text-sm focus:font-sans focus:tracking-wider focus:uppercase focus:rounded">
+        Skip to content
+      </a>
+
       {/* Page loader overlay */}
       <PageLoader />
 
@@ -57,10 +64,10 @@ export default function Home() {
 
       <Navbar onReserveClick={() => setReservationOpen(true)} />
 
-      <main className="flex-1">
+      <main role="main" id="main-content" className="flex-1">
         <HeroSection />
 
-        <div className="section-divider" />
+        <SectionDivider variant="wave" fromDark />
         <div style={{ animation: 'section-fade-in 1s ease-out' }}>
           <StorySection />
         </div>
@@ -73,12 +80,12 @@ export default function Home() {
           <MenuSection />
         </div>
 
-        <div className="section-divider" />
+        <SectionDivider variant="lotus" />
         <div style={{ animation: 'section-fade-in 1s ease-out' }}>
           <AtmosphereSection />
         </div>
 
-        <div className="section-divider" />
+        <SectionDivider variant="arch" toDark />
         <div style={{ animation: 'section-fade-in 1s ease-out' }}>
           <SpaceSection />
         </div>
@@ -87,7 +94,7 @@ export default function Home() {
           <RooftopSection />
         </div>
 
-        <div className="section-divider" />
+        <SectionDivider variant="wave" fromDark />
         <div style={{ animation: 'section-fade-in 1s ease-out' }}>
           <JournalSection />
         </div>
@@ -96,16 +103,17 @@ export default function Home() {
           <SocialSection />
         </div>
 
-        <div className="section-divider" />
+        <SectionDivider variant="lotus" />
         <div style={{ animation: 'section-fade-in 1s ease-out' }}>
           <TestimonialsSection />
         </div>
 
+        <SectionDivider variant="arch" toDark />
         <div style={{ animation: 'section-fade-in 1s ease-out' }}>
           <GiftCardSection />
         </div>
 
-        <div className="section-divider" />
+        <SectionDivider variant="wave" fromDark />
         <div style={{ animation: 'section-fade-in 1s ease-out' }}>
           <LocationSection />
         </div>
@@ -128,6 +136,7 @@ export default function Home() {
       />
       <AmbientPlayer />
       <WhatsAppButton />
+      <ScrollProgressRing />
       <WarmModeToggle />
     </div>
   );

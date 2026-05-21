@@ -166,6 +166,21 @@ export default function AtmosphereSection() {
             {ambientTexts[ambientIndex]}
           </motion.p>
         </div>
+
+        {/* Ambient sound visualization equalizer bars */}
+        <div className="mt-8 flex items-end justify-center gap-1">
+          {[0, 0.3, 0.6, 0.9, 1.2].map((delay, i) => (
+            <div
+              key={i}
+              className="w-1 bg-gold/20 rounded-full"
+              style={{
+                height: '8px',
+                animation: `eq-bar ${1.5 + i * 0.2}s ease-in-out infinite`,
+                animationDelay: `${delay}s`,
+              }}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

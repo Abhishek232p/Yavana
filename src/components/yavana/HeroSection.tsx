@@ -14,6 +14,8 @@ export default function HeroSection() {
 
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '20%']);
   const textY = useTransform(scrollYProgress, [0, 1], ['0%', '10%']);
+  const silhouetteY = useTransform(scrollYProgress, [0, 1], ['0%', '5%']);
+  const fogY = useTransform(scrollYProgress, [0, 1], ['0%', '15%']);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   return (
@@ -36,6 +38,42 @@ export default function HeroSection() {
 
       {/* Vignette effect */}
       <div className="vignette-overlay" />
+
+      {/* Distant temple silhouette — parallax 5% */}
+      <motion.div className="absolute inset-x-0 bottom-0 h-64 z-[5] pointer-events-none" style={{ y: silhouetteY }}>
+        <svg viewBox="0 0 1440 200" className="w-full h-full" preserveAspectRatio="none">
+          {/* Distant hills */}
+          <path d="M0 200 L0 140 Q120 100 240 130 Q360 160 480 110 Q540 85 600 95 L600 95 Q660 105 720 80 Q800 50 880 70 Q960 90 1040 60 Q1100 40 1160 55 Q1260 80 1360 100 Q1400 110 1440 120 L1440 200 Z" fill="rgba(44,44,44,0.12)" />
+          {/* Temple domes */}
+          <path d="M280 130 Q290 95 300 130 Z" fill="rgba(44,44,44,0.1)" />
+          <path d="M295 130 Q305 80 315 130 Z" fill="rgba(44,44,44,0.12)" />
+          <path d="M310 130 Q318 100 326 130 Z" fill="rgba(44,44,44,0.1)" />
+          <path d="M950 70 Q960 30 970 70 Z" fill="rgba(44,44,44,0.1)" />
+          <path d="M965 70 Q977 20 990 70 Z" fill="rgba(44,44,44,0.13)" />
+          <path d="M985 70 Q993 40 1000 70 Z" fill="rgba(44,44,44,0.1)" />
+          {/* Temple spire */}
+          <path d="M975 20 L977 10 L980 20" fill="rgba(44,44,44,0.08)" />
+          {/* Closer ridge */}
+          <path d="M0 200 L0 160 Q180 140 360 155 Q540 170 720 150 Q900 130 1080 145 Q1260 160 1440 150 L1440 200 Z" fill="rgba(44,44,44,0.15)" />
+        </svg>
+      </motion.div>
+
+      {/* Mid-ground warm fog — parallax 15% */}
+      <motion.div className="absolute inset-x-0 bottom-0 h-80 z-[6] pointer-events-none" style={{ y: fogY }}>
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'linear-gradient(to top, rgba(196,169,106,0.06) 0%, rgba(139,115,85,0.04) 30%, rgba(196,169,106,0.02) 60%, transparent 100%)',
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'linear-gradient(to top, rgba(44,44,44,0.08) 0%, rgba(44,44,44,0.03) 40%, transparent 70%)',
+            animation: 'warm-fog 10s ease-in-out infinite',
+          }}
+        />
+      </motion.div>
 
       {/* Warm dust particles */}
       <div className="warm-dust-container z-10">

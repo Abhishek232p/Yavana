@@ -83,6 +83,7 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
 
   return (
     <motion.header
+      role="banner"
       initial={{ y: 0 }}
       animate={{ y: isVisible ? 0 : -100 }}
       transition={{ duration: 0.4, ease: 'easeInOut' }}
@@ -98,7 +99,7 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
         <div className="h-3 bg-gradient-to-b from-gold/[0.06] to-transparent" />
       </div>
 
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <nav role="navigation" aria-label="Main navigation" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Logo with glow effect */}
         <a
           href="#"

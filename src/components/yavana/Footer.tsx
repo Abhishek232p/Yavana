@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Instagram, Facebook, Twitter, Mail, ArrowUp, Send } from 'lucide-react';
+import { Instagram, Facebook, Twitter, Mail, Send } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const footerLinks = [
@@ -71,12 +71,8 @@ export default function Footer() {
     }
   };
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <footer className="relative bg-ivory border-t border-gold/10 linen-texture overflow-hidden">
+    <footer role="contentinfo" className="relative bg-ivory border-t border-gold/10 linen-texture overflow-hidden">
       {/* Decorative arch divider at top */}
       <div className="absolute -top-px left-0 right-0 flex justify-center pointer-events-none overflow-hidden h-8">
         <svg
@@ -239,14 +235,6 @@ export default function Footer() {
             <p className="text-charcoal-light/15 text-[10px] font-sans font-light tracking-[0.3em] uppercase italic">
               Designed with stillness
             </p>
-            {/* Back to top button */}
-            <button
-              onClick={scrollToTop}
-              className="group w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center text-charcoal-light/30 hover:text-gold hover:border-gold/40 hover:-translate-y-0.5 transition-all duration-500"
-              aria-label="Back to top"
-            >
-              <ArrowUp size={12} className="transition-transform duration-300 group-hover:-translate-y-0.5" />
-            </button>
           </div>
         </div>
       </div>

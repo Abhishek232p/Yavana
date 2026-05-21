@@ -16,7 +16,7 @@ export default function WarmModeToggle() {
   // Sync body class with initial state
   useEffect(() => {
     if (isDark) {
-      document.body.classList.add('warm-dark');
+      document.documentElement.classList.add('warm-dark');
     }
   }, []);
 
@@ -26,9 +26,9 @@ export default function WarmModeToggle() {
     localStorage.setItem('yavana-warm-dark', String(newDark));
 
     if (newDark) {
-      document.body.classList.add('warm-dark');
+      document.documentElement.classList.add('warm-dark');
     } else {
-      document.body.classList.remove('warm-dark');
+      document.documentElement.classList.remove('warm-dark');
     }
   };
 
