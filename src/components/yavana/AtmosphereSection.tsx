@@ -2,7 +2,8 @@
 
 import Image from 'next/image';
 import { motion, useInView } from 'framer-motion';
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState, useCallback } from 'react';
+import ImageLightbox from '@/components/yavana/ImageLightbox';
 
 const atmospheres = [
   {
@@ -36,6 +37,18 @@ export default function AtmosphereSection() {
   const [displayedText, setDisplayedText] = useState('');
   const [textStarted, setTextStarted] = useState(false);
   const [ambientIndex, setAmbientIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
+
+  const lightboxImages = atmospheres.map((a) => ({
+    src: a.image,
+    alt: a.title,
+  }));
+
+  const openLightbox = useCallback((index: number) => {
+    setLightboxIndex(index);
+    setLightboxOpen(true);
+  }, []);
 
   useEffect(() => {
     if (isInView && !textStarted) {
@@ -106,7 +119,14 @@ export default function AtmosphereSection() {
               {/* Glass warm card with candlelight animation */}
               <div className="glass-warm rounded-3xl overflow-hidden transition-all duration-700 group-hover:shadow-[0_16px_60px_rgba(196,169,106,0.15)] animate-candlelight">
                 {/* Image */}
-                <div className="relative h-72 sm:h-80 overflow-hidden">
+                <div
+                  className="relative h-72 sm:h-80 overflow-hidden cursor-pointer"
+                  onClick={() => openLightbox(index)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') openLightbox(index); }}
+                  aria-label={`View ${atmosphere.title} image`}
+                >
                   <Image
                     src={atmosphere.image}
                     alt={atmosphere.title}
@@ -182,6 +202,14 @@ export default function AtmosphereSection() {
           ))}
         </div>
       </div>
+
+      {/* Image Lightbox */}
+      <ImageLightbox
+        images={lightboxImages}
+        initialIndex={lightboxIndex}
+        open={lightboxOpen}
+        onOpenChange={setLightboxOpen}
+      />
     </section>
   );
 }

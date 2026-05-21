@@ -225,6 +225,14 @@ export default function TestimonialsSection() {
                 />
               ))}
             </div>
+
+            {/* Scroll progress indicator line */}
+            <div className="carousel-progress-track mt-4">
+              <div
+                className="carousel-progress-fill"
+                style={{ width: `${((activeSlide + 1) / testimonials.length) * 100}%` }}
+              />
+            </div>
           </div>
         )}
 

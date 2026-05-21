@@ -89,7 +89,7 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
       transition={{ duration: 0.4, ease: 'easeInOut' }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
         isScrolled
-          ? 'glass-warm shadow-[0_2px_30px_rgba(196,169,106,0.12),0_1px_8px_rgba(139,115,85,0.08)]'
+          ? 'glass-warm shadow-[0_2px_30px_rgba(196,169,106,0.12),0_1px_8px_rgba(139,115,85,0.08)] navbar-grain'
           : 'bg-transparent'
       }`}
     >
@@ -146,12 +146,21 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
                 onMouseLeave={(e) => { e.currentTarget.style.color = isScrolled ? '#4A4A4A' : 'rgba(255,255,255,0.8)'; }}
               >
                 {link.label}
-                {/* Tiny gold dot indicator for active section */}
-                <span
-                  className={`absolute -top-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-gold transition-all duration-500 ${
-                    isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-0'
-                  }`}
-                />
+                {/* Smooth sliding gold dot indicator for active section */}
+                {isActive && (
+                  <motion.div
+                    layoutId="nav-indicator"
+                    className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-[2px] rounded-full bg-gold"
+                    style={{
+                      boxShadow: '0 0 6px rgba(196,169,106,0.5), 0 0 12px rgba(196,169,106,0.2)',
+                    }}
+                    transition={{
+                      type: 'spring',
+                      stiffness: 350,
+                      damping: 30,
+                    }}
+                  />
+                )}
               </a>
             );
           })}
@@ -164,7 +173,7 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
             className={`hidden sm:flex font-serif tracking-[0.15em] uppercase text-xs px-6 py-3 rounded-none transition-all duration-500 ${
               isScrolled
                 ? 'bg-olive hover:bg-olive-dark text-ivory-light hover:shadow-[0_4px_20px_rgba(107,123,94,0.3)]'
-                : 'bg-transparent border-2 border-white/70 text-white hover:bg-white/10 hover:border-white'
+                : 'bg-transparent border-2 border-white/70 text-white hover:bg-white/10 hover:border-white border-l-gold/80 border-l-[3px]'
             }`}
           >
             Reserve Table

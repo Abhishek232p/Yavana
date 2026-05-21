@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
-import { useRef, useState, useMemo } from 'react';
+import { useRef, useState, useMemo, useEffect } from 'react';
 
 type Category = 'drink' | 'plate' | 'bowl' | 'pastry';
 type FilterTab = 'all' | Category;
@@ -155,10 +155,78 @@ function MenuCard({ item, index }: { item: typeof menuItems[number]; index: numb
   );
 }
 
+// Skeleton card component for loading state
+function MenuSkeletonCard() {
+  return (
+    <div className="rounded-2xl bg-ivory shadow-[0_4px_30px_rgba(44,44,44,0.06)] overflow-hidden">
+      {/* Image placeholder */}
+      <div className="h-52 sm:h-64 lg:h-72 bg-ivory-light relative overflow-hidden">
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'linear-gradient(90deg, rgba(245,240,232,0.4) 0%, rgba(250,247,240,0.7) 40%, rgba(245,240,232,0.4) 80%)',
+            backgroundSize: '200% 100%',
+            animation: 'shimmer-warm 1.8s ease-in-out infinite',
+          }}
+        />
+      </div>
+      {/* Content placeholder */}
+      <div className="p-5 sm:p-6 sm:p-8">
+        <div className="h-px mb-4 bg-gold/10" />
+        <div className="flex items-center justify-between">
+          <div
+            className="h-5 w-32 rounded"
+            style={{
+              background: 'linear-gradient(90deg, rgba(245,240,232,0.5) 0%, rgba(250,247,240,0.8) 40%, rgba(245,240,232,0.5) 80%)',
+              backgroundSize: '200% 100%',
+              animation: 'shimmer-warm 1.8s ease-in-out infinite',
+              animationDelay: '0.1s',
+            }}
+          />
+          <div
+            className="h-4 w-14 rounded-full"
+            style={{
+              background: 'linear-gradient(90deg, rgba(196,169,106,0.1) 0%, rgba(196,169,106,0.2) 40%, rgba(196,169,106,0.1) 80%)',
+              backgroundSize: '200% 100%',
+              animation: 'shimmer-warm 1.8s ease-in-out infinite',
+              animationDelay: '0.2s',
+            }}
+          />
+        </div>
+        <div
+          className="h-3 w-full mt-3 rounded"
+          style={{
+            background: 'linear-gradient(90deg, rgba(245,240,232,0.4) 0%, rgba(250,247,240,0.7) 40%, rgba(245,240,232,0.4) 80%)',
+            backgroundSize: '200% 100%',
+            animation: 'shimmer-warm 1.8s ease-in-out infinite',
+            animationDelay: '0.3s',
+          }}
+        />
+        <div
+          className="h-3 w-3/4 mt-2 rounded"
+          style={{
+            background: 'linear-gradient(90deg, rgba(245,240,232,0.4) 0%, rgba(250,247,240,0.7) 40%, rgba(245,240,232,0.4) 80%)',
+            backgroundSize: '200% 100%',
+            animation: 'shimmer-warm 1.8s ease-in-out infinite',
+            animationDelay: '0.4s',
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
 export default function MenuSection() {
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
   const [activeFilter, setActiveFilter] = useState<FilterTab>('all');
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Simulated loading state on first render
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoading(false), 1500);
+    return () => clearTimeout(timer);
+  }, []);
 
   const filteredItems = useMemo(() => {
     if (activeFilter === 'all') return menuItems;
@@ -197,14 +265,14 @@ export default function MenuSection() {
           transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
           className="flex justify-center mb-16 md:mb-20"
         >
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="relative flex flex-wrap justify-center gap-3 pb-2">
             {filterTabs.map((tab) => (
               <button
                 key={tab.value}
                 onClick={() => setActiveFilter(tab.value)}
-                className={`font-sans text-xs tracking-[0.2em] uppercase px-5 py-2.5 rounded-full transition-all duration-500 ${
+                className={`tab-underline-animated font-sans text-xs tracking-[0.2em] uppercase px-5 py-2.5 rounded-full transition-all duration-500 ${
                   activeFilter === tab.value
-                    ? 'bg-olive text-ivory-light'
+                    ? 'bg-olive text-ivory-light tab-active'
                     : 'bg-transparent text-charcoal-light/50 border border-gold/20 hover:border-gold/40 hover:text-olive'
                 }`}
               >
@@ -214,17 +282,28 @@ export default function MenuSection() {
           </div>
         </motion.div>
 
-        {/* Menu Grid — Filtered */}
-        <AnimatePresence mode="popLayout">
-          <motion.div
-            layout
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10"
-          >
-            {filteredItems.map((item, index) => (
-              <MenuCard key={item.name} item={item} index={index} />
+        {/* Menu Grid — Loading skeletons or filtered items */}
+        {isLoading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+            {[0, 1, 2].map((i) => (
+              <MenuSkeletonCard key={i} />
             ))}
-          </motion.div>
-        </AnimatePresence>
+          </div>
+        ) : (
+          <AnimatePresence mode="popLayout">
+            <motion.div
+              layout
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, ease: 'easeOut' }}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10"
+            >
+              {filteredItems.map((item, index) => (
+                <MenuCard key={item.name} item={item} index={index} />
+              ))}
+            </motion.div>
+          </AnimatePresence>
+        )}
 
         {/* View Full Menu Link */}
         <motion.div

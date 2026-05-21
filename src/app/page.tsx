@@ -26,6 +26,7 @@ import StatsCounter from '@/components/yavana/StatsCounter';
 import WarmModeToggle from '@/components/yavana/WarmModeToggle';
 import SectionDivider from '@/components/yavana/SectionDivider';
 import ScrollProgressRing from '@/components/yavana/ScrollProgressRing';
+import SeasonalSpecials from '@/components/yavana/SeasonalSpecials';
 
 export default function Home() {
   const [reservationOpen, setReservationOpen] = useState(false);
@@ -81,6 +82,11 @@ export default function Home() {
         </div>
 
         <SectionDivider variant="lotus" />
+        <div style={{ animation: 'section-fade-in 1s ease-out' }}>
+          <SeasonalSpecials />
+        </div>
+
+        <SectionDivider variant="minimal" />
         <div style={{ animation: 'section-fade-in 1s ease-out' }}>
           <AtmosphereSection />
         </div>

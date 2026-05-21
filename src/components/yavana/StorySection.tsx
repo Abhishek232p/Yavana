@@ -1,12 +1,58 @@
 'use client';
 
 import Image from 'next/image';
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { motion, useInView, useMotionValue, useTransform } from 'framer-motion';
+import { useRef, useEffect } from 'react';
 
 export default function StorySection() {
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
+
+  // Mouse-following parallax
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  // Image parallax: max 10px movement
+  const imageX = useTransform(mouseX, [0, 1], [-10, 10]);
+  const imageY = useTransform(mouseY, [0, 1], [-10, 10]);
+
+  // Text counter-parallax: max 5px movement (opposite direction)
+  const textX = useTransform(mouseX, [0, 1], [5, -5]);
+  const textY = useTransform(mouseY, [0, 1], [5, -5]);
+
+  const leftColRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const leftCol = leftColRef.current;
+    if (!leftCol) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const rect = leftCol.getBoundingClientRect();
+      // Normalize mouse position to 0-1 within the left column area
+      const x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      mouseX.set(x);
+      mouseY.set(y);
+    };
+
+    const handleMouseLeave = () => {
+      // Reset to center on mouse leave
+      mouseX.set(0.5);
+      mouseY.set(0.5);
+    };
+
+    leftCol.addEventListener('mousemove', handleMouseMove);
+    leftCol.addEventListener('mouseleave', handleMouseLeave);
+
+    // Initialize at center
+    mouseX.set(0.5);
+    mouseY.set(0.5);
+
+    return () => {
+      leftCol.removeEventListener('mousemove', handleMouseMove);
+      leftCol.removeEventListener('mouseleave', handleMouseLeave);
+    };
+  }, [mouseX, mouseY]);
 
   const paragraphs = [
     'Outside, Pushkar hums with its eternal rhythm — temple bells echoing through narrow lanes, the bustle of pilgrims and wanderers, the scent of marigolds and incense weaving through the warm air. It is beautiful chaos. Sacred chaos.',
@@ -55,12 +101,13 @@ export default function StorySection() {
         </motion.div>
 
         {/* Split Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 lg:gap-28 items-center relative">
-          {/* Left - Doorway Image with warm light leak */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 lg:gap-28 items-center relative" ref={leftColRef}>
+          {/* Left - Doorway Image with warm light leak + parallax */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 1.2, ease: 'easeOut', delay: 0.2 }}
+            style={{ x: imageX, y: imageY }}
             className="relative"
           >
             <div className="arch-shape overflow-hidden shadow-[0_30px_80px_rgba(44,44,44,0.2),0_10px_30px_rgba(44,44,44,0.1),0_0_40px_rgba(196,169,106,0.08)] rounded-lg relative">
@@ -107,11 +154,12 @@ export default function StorySection() {
             </svg>
           </div>
 
-          {/* Right - Text */}
+          {/* Right - Text with counter-parallax */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 1.2, ease: 'easeOut', delay: 0.4 }}
+            style={{ x: textX, y: textY }}
             className="space-y-8"
           >
             <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-light leading-tight text-charcoal pb-4">

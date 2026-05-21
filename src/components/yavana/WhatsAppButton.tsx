@@ -19,8 +19,7 @@ export default function WhatsAppButton() {
         href="https://wa.me/919876543210?text=Hello%20Yavan%C4%81%2C%20I%27d%20like%20to%20know%20more"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-lg transition-transform duration-300 hover:scale-110 cursor-pointer relative"
-        style={{ backgroundColor: '#25D366' }}
+        className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-olive shadow-lg transition-all duration-500 hover:scale-110 hover:ring-2 hover:ring-gold/40 cursor-pointer relative"
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 2 }}
@@ -30,26 +29,26 @@ export default function WhatsAppButton() {
         onBlur={() => setShowTooltip(false)}
         aria-label="Chat with us on WhatsApp"
       >
-        {/* Initial attention pulse ring */}
+        {/* Initial attention pulse ring — gold/olive glow */}
         {!hasPulsed && (
           <motion.span
             className="absolute inset-0 rounded-full"
-            style={{ backgroundColor: '#25D366' }}
+            style={{ backgroundColor: '#6B7B5E' }}
             initial={{ scale: 1, opacity: 0.5 }}
             animate={{ scale: 2, opacity: 0 }}
             transition={{ duration: 1.5, repeat: 2, ease: 'easeOut' }}
           />
         )}
 
-        {/* Subtle breathing glow */}
+        {/* Subtle breathing glow — olive/gold tones */}
         <motion.span
           className="absolute inset-0 rounded-full"
-          style={{ boxShadow: '0 0 20px rgba(37, 211, 102, 0.4)' }}
+          style={{ boxShadow: '0 0 20px rgba(107, 123, 94, 0.3)' }}
           animate={{
             boxShadow: [
-              '0 0 15px rgba(37, 211, 102, 0.3)',
-              '0 0 30px rgba(37, 211, 102, 0.5)',
-              '0 0 15px rgba(37, 211, 102, 0.3)',
+              '0 0 15px rgba(107, 123, 94, 0.25), 0 0 5px rgba(196, 169, 106, 0.15)',
+              '0 0 30px rgba(107, 123, 94, 0.4), 0 0 10px rgba(196, 169, 106, 0.25)',
+              '0 0 15px rgba(107, 123, 94, 0.25), 0 0 5px rgba(196, 169, 106, 0.15)',
             ],
           }}
           transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
@@ -69,7 +68,7 @@ export default function WhatsAppButton() {
         </svg>
       </motion.a>
 
-      {/* Tooltip */}
+      {/* Tooltip — warm palette styled */}
       <AnimatePresence>
         {showTooltip && (
           <motion.span
@@ -77,10 +76,10 @@ export default function WhatsAppButton() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 8 }}
             transition={{ duration: 0.25 }}
-            className="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-charcoal text-ivory-light text-xs font-sans tracking-wide px-3 py-2 rounded-lg whitespace-nowrap shadow-lg pointer-events-none"
+            className="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-olive-dark text-ivory-light text-xs font-sans tracking-[0.15em] px-4 py-2.5 rounded-lg whitespace-nowrap shadow-lg pointer-events-none"
           >
             Chat with us
-            <span className="absolute right-[-6px] top-1/2 -translate-y-1/2 w-0 h-0 border-l-[6px] border-l-charcoal border-y-[5px] border-y-transparent" />
+            <span className="absolute right-[-6px] top-1/2 -translate-y-1/2 w-0 h-0 border-l-[6px] border-l-olive-dark border-y-[5px] border-y-transparent" />
           </motion.span>
         )}
       </AnimatePresence>

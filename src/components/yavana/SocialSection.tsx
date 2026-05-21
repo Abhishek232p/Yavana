@@ -2,8 +2,28 @@
 
 import Image from 'next/image';
 import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Instagram } from 'lucide-react';
+
+// Lotus icon SVG for watermark (5-petal consistent with site branding)
+function LotusWatermark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      fill="currentColor"
+      className={className}
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <ellipse cx="50" cy="30" rx="12" ry="26" transform="rotate(0 50 50)" />
+      <ellipse cx="50" cy="30" rx="12" ry="26" transform="rotate(72 50 50)" />
+      <ellipse cx="50" cy="30" rx="12" ry="26" transform="rotate(144 50 50)" />
+      <ellipse cx="50" cy="30" rx="12" ry="26" transform="rotate(216 50 50)" />
+      <ellipse cx="50" cy="30" rx="12" ry="26" transform="rotate(288 50 50)" />
+      <circle cx="50" cy="50" r="8" />
+    </svg>
+  );
+}
+import ImageLightbox from './ImageLightbox';
 
 const moments = [
   {
@@ -47,6 +67,16 @@ const moments = [
 export default function SocialSection() {
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
+
+  // Lightbox images derived from moments data
+  const lightboxImages = moments.map((m) => ({ src: m.image, alt: m.label }));
+
+  const openLightbox = (index: number) => {
+    setLightboxIndex(index);
+    setLightboxOpen(true);
+  };
 
   return (
     <section
@@ -85,6 +115,7 @@ export default function SocialSection() {
                 delay: 0.12 * index,
               }}
               className={`${moment.span} group relative ${moment.height} rounded-2xl overflow-hidden cursor-pointer polaroid-frame magnetic-hover`}
+              onClick={() => openLightbox(index)}
             >
               <Image
                 src={moment.image}
@@ -93,9 +124,9 @@ export default function SocialSection() {
                 className="object-cover transition-all duration-1000 group-hover:scale-110 vintage-hover"
                 sizes="(max-width: 768px) 50vw, 33vw"
               />
-              {/* Instagram icon watermark */}
-              <div className="absolute top-3 right-3 z-10 opacity-0 group-hover:opacity-60 transition-opacity duration-500">
-                <Instagram size={16} className="text-white" />
+              {/* Lotus icon watermark — brand consistent */}
+              <div className="absolute top-3 right-3 z-10 opacity-0 group-hover:opacity-40 transition-opacity duration-500">
+                <LotusWatermark className="w-5 h-5 text-white" />
               </div>
               {/* Hover overlay with warm gradient */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 flex flex-col items-start justify-end p-6">
@@ -110,6 +141,14 @@ export default function SocialSection() {
             </motion.div>
           ))}
         </div>
+
+        {/* Image Lightbox */}
+        <ImageLightbox
+          images={lightboxImages}
+          initialIndex={lightboxIndex}
+          open={lightboxOpen}
+          onOpenChange={setLightboxOpen}
+        />
 
         {/* Instagram link with gradient text */}
         <motion.div

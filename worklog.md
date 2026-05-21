@@ -1118,3 +1118,328 @@ Stage Summary:
   5. Add video hero background option
   6. Fine-tune dark mode edge cases
   7. Consider PWA support for offline capability
+
+---
+Task ID: 12-b
+Agent: Main
+Task: Add ImageLightbox Component + Smooth Scroll Active Nav Indicator
+
+Work Log:
+
+**Feature 1: ImageLightbox Component**
+
+1. **ImageLightbox.tsx** — Full-screen image lightbox/modal:
+   - Props: `images: Array<{src: string, alt: string}>`, `initialIndex: number`, `open: boolean`, `onOpenChange: (open: boolean) => void`
+   - Dark overlay: bg-black/90 with backdrop-blur-md
+   - Image centered with 1px gold/30 border and rounded-lg overflow hidden
+   - Close button: gold X icon (28px) in top-right corner, hover scale + gold drop-shadow
+   - Image counter: "1/6" style in bottom-left, gold/80 text with tracking-[0.2em]
+   - Navigation arrows: gold ChevronLeft/ChevronRight (32px) on left/right sides, hidden on mobile (hidden md:block)
+   - Swipe navigation on mobile: touchStart/touchEnd with 50px threshold and 2x vertical dominance check
+   - Keyboard support: Escape closes, ArrowLeft/ArrowRight navigate
+   - AnimatePresence for smooth open/close (opacity fade 0.3s)
+   - Inner AnimatePresence mode="wait" for image transitions: scale 0.9→1 on enter, scale 1→0.95 on exit (0.35s)
+   - Body scroll lock when open (document.body.style.overflow = 'hidden')
+   - Click overlay (outside image) to close
+   - LotusWatermark SVG component: 8-petal lotus + center circle at 5% opacity in bottom-right corner
+   - ARIA: role="dialog", aria-modal="true", aria-label="Image lightbox"
+   - Lint fix: Removed useEffect setState for initialIndex sync (AnimatePresence unmounts on close, so useState(initialIndex) re-initializes correctly on next open)
+
+2. **SocialSection.tsx** — Lightbox integration:
+   - Added `useState` for `lightboxOpen` (boolean) and `lightboxIndex` (number)
+   - Created `lightboxImages` derived from moments data (maps image→src, label→alt)
+   - Added `openLightbox(index)` function to set index and open lightbox
+   - Added `onClick={() => openLightbox(index)}` to each masonry grid item
+   - Imported and rendered `<ImageLightbox>` component after the grid
+   - All existing features preserved: polaroid-frame, vintage-hover, Instagram watermark, hover gradient overlay, gradient text link
+
+**Feature 2: Smooth Scroll Active Nav Indicator**
+
+3. **Navbar.tsx** — Enhanced active section indicator:
+   - Replaced static gold dot (`<span>` with opacity/scale toggle) with framer-motion `motion.div` using `layoutId="nav-indicator"`
+   - New indicator: 4px wide (w-1), 2px tall (h-[2px]), bg-gold, rounded-full
+   - Positioned below active link: absolute -bottom-1.5 left-1/2 -translate-x-1/2
+   - Subtle gold glow: boxShadow '0 0 6px rgba(196,169,106,0.5), 0 0 12px rgba(196,169,106,0.2)'
+   - Spring animation: type='spring', stiffness=350, damping=30 for smooth sliding between nav links
+   - Only rendered when `isActive` is true (conditionally rendered, hidden on mobile since it's in the `hidden lg:flex` desktop nav section)
+   - IntersectionObserver logic unchanged — continues tracking active section via rootMargin '-30% 0px -70% 0px'
+   - Mobile Sheet nav retains its separate static gold dot indicator (unchanged)
+
+Stage Summary:
+- ImageLightbox component provides full-screen image viewing with keyboard, click, and swipe navigation
+- Social section images now open in a premium lightbox with gold border, lotus watermark, and smooth animations
+- Navbar active indicator smoothly slides between nav links using framer-motion layoutId spring animation
+- ESLint clean, dev server compiling successfully
+
+---
+Task ID: 12-a
+Agent: Main
+Task: Styling Detail Improvements Across 7 Components
+
+Work Log:
+
+**1. WhatsAppButton.tsx — Olive-Gold Restyle:**
+- Changed background from bright green (#25D366) to bg-olive (#6B7B5E)
+- Pulse ring changed from green to olive (#6B7B5E)
+- Breathing glow changed from green box-shadow to olive/gold dual-tone (rgba(107,123,94) + rgba(196,169,106))
+- Hover adds ring-2 ring-gold/40 for subtle gold ring effect
+- Tooltip changed from bg-charcoal to bg-olive-dark with olive-dark arrow
+- WhatsApp SVG icon kept in white, unchanged
+- Text "Chat with us" styled with tracking-[0.15em] to match warm palette
+
+**2. Navbar.tsx — Grain Texture + Gold Border:**
+- Added `navbar-grain` CSS class when scrolled — subtle SVG noise overlay at 2% opacity via ::after pseudo-element with mix-blend-mode: overlay
+- Reserve Table button: when not scrolled (on hero), added `border-l-gold/80 border-l-[3px]` for subtle gold left border accent
+- When scrolled, button remains bg-olive as before
+
+**3. MenuSection.tsx — Gold Underline Animation on Filter Tabs:**
+- Added `tab-underline-animated` CSS class to each filter tab button
+- Added `tab-active` class when active (triggers CSS ::after gold underline)
+- The ::after pseudo-element creates a 2px gold gradient line (linear-gradient #C4A96A → #D4BC8A) below active tab
+- Transition: scaleX from 0 → 1 over 0.5s with cubic-bezier easing
+- Added pb-2 to tab container for underline breathing room
+
+**4. SocialSection.tsx — Lotus Watermark Instead of Instagram:**
+- Replaced Instagram icon watermark overlay (top-right corner of images) with LotusWatermark SVG component
+- LotusWatermark: 5-petal lotus using 5 rotated ellipses + center circle, same design as site's lotus motif
+- Opacity reduced from 60% to 40% on hover for subtlety
+- Brand consistency: uses same lotus icon throughout site instead of third-party Instagram icon
+- Instagram icon still used in "View on Instagram" hover overlay text and bottom link
+
+**5. Footer.tsx — Back to Top with Lotus Icon:**
+- Added circular "Back to Top" button before the gold decorative line in bottom bar
+- Button: w-10 h-10 rounded-full with border-gold/30, contains 5-petal lotus SVG (same as site motif)
+- Hover: border intensifies to gold/60 with gold box-shadow glow, lotus color shifts from gold/60 to gold
+- Small "TOP" label below in text-[9px] tracking-[0.3em] uppercase
+- Smooth scroll to top on click
+- Group hover lifts button up (-translate-y-1)
+
+**6. TestimonialsSection.tsx — Mobile Scroll Progress Indicator:**
+- Added `carousel-progress-track` below dot indicators on mobile view
+- Thin 2px track with gold/10 background
+- `carousel-progress-fill` fills proportionally based on active slide position: width = ((activeSlide + 1) / total) * 100%
+- Fill uses linear-gradient gold (#C4A96A → #D4BC8A)
+- Smooth 0.6s cubic-bezier transition on width change
+
+**7. StatsCounter.tsx — Periodic Gold Shimmer Sweep:**
+- Added `shimmering` state (boolean) to StatsCounter component
+- useEffect triggers shimmer every 8 seconds when section is in view
+- Initial shimmer after 4s delay, then repeats every 8s
+- Shimmer class `shimmer-pass-active` added for 1.5s duration, then removed
+- CSS: linear-gradient (#A68B4B → #D4BC8A → #F0E0C0 → #D4BC8A → #A68B4B) with background-clip: text
+- Passes shimmering prop to each AnimatedNumber component
+- Numbers briefly shimmer with bright gold-to-light sweep, then return to normal text-gold-dark
+
+**8. globals.css — New Keyframes and Utility Classes:**
+- `@keyframes tab-underline-slide`: ScaleX animation for gold underline sliding
+- `.tab-underline-animated` / `.tab-underline-animated.tab-active::after`: Gold underline that appears under active tab
+- `@keyframes shimmer-pass`: Single-pass background-position sweep (-200% → 200%)
+- `.shimmer-pass-active`: Gold gradient shimmer with background-clip: text, 1.5s ease-out forwards
+- `.luxury-badge`: Olive-gold badge style with gold/20 border, gold/08 background, tracking-[0.25em]
+- `.navbar-grain::after`: SVG noise texture at 2% opacity for scrolled navbar
+- `.carousel-progress-track` / `.carousel-progress-fill`: Mobile carousel progress bar utilities
+
+Stage Summary:
+- 7 components enhanced with styling detail improvements
+- WhatsApp button now matches YAVANĀ's olive-gold palette instead of bright green
+- Navbar has subtle grain texture when scrolled + gold left border on Reserve button when on hero
+- Menu filter tabs have animated gold underline on active tab
+- Social section uses consistent lotus brand watermark instead of Instagram icon
+- Footer has elegant "Back to Top" lotus button with gold border
+- Testimonials mobile carousel has progress indicator line
+- Stats numbers periodically shimmer with gold gradient sweep every 8s
+- 6 new CSS keyframes/utility classes added to globals.css
+- ESLint clean, dev server compiling successfully
+
+---
+Task ID: 12-c
+Agent: Main
+Task: Add Seasonal Specials, ImageLightbox to Atmosphere, Parallax Story, Menu Skeletons, Enhanced Footer
+
+Work Log:
+
+**Feature 1: SeasonalSpecials.tsx — New component:**
+- Created `src/components/yavana/SeasonalSpecials.tsx`
+- Section id="seasonal" with bg-ivory background, py-28 md:py-36
+- "THIS SEASON" label in gold, tracking-[0.4em] uppercase, text-xs
+- "What's Blooming" heading in font-serif, text-4xl md:text-5xl, font-light
+- 3 seasonal cards in horizontal grid (stacked on mobile):
+  1. "Rose Petal Chai" — ₹350 — Rose SVG (layered petals with inner/outer layers + center)
+  2. "Mango Lassi Tres Leches" — ₹420 — Mango SVG (rounded fruit + stem + leaf)
+  3. "Evening Jasmine Tea" — ₹280 — Flower SVG (5-petal jasmine + center)
+- Cards use glass-warm styling with gold-border-glow on hover
+- Framer-motion staggered entrance (0.15s delay per card)
+- Icons scale up on hover, decorative line expands on hover (w-8 → w-16)
+- Subtle radial gradient overlay in background
+- Added to page.tsx between MenuSection and AtmosphereSection (after SectionDivider variant="lotus", before SectionDivider variant="minimal")
+
+**Feature 2: AtmosphereSection.tsx — ImageLightbox integration:**
+- Added useState for lightboxOpen and lightboxIndex
+- Added useCallback openLightbox function
+- Created lightboxImages array from atmospheres data
+- Made atmosphere card images clickable (cursor-pointer, onClick → openLightbox)
+- Added keyboard accessibility (role="button", tabIndex, onKeyDown for Enter/Space)
+- Added aria-label for each clickable image
+- Rendered ImageLightbox component at section bottom with images, initialIndex, open, onOpenChange props
+- Imported ImageLightbox from '@/components/yavana/ImageLightbox'
+- All existing functionality preserved (warm-flicker, candlelight, typewriter, cycling text)
+
+**Feature 3: StorySection.tsx — Mouse-following parallax depth effect:**
+- Added useMotionValue + useTransform from framer-motion
+- mouseX/mouseY motion values track normalized (0-1) cursor position
+- Image parallax: useTransform maps [0,1] → [-10, 10] for imageX/Y (max 10px movement)
+- Text counter-parallax: useTransform maps [0,1] → [5, -5] for textX/Y (max 5px opposite movement)
+- Added leftColRef to the grid container div
+- useEffect attaches mousemove/mouseleave listeners to left column
+  - mousemove: normalizes cursor position relative to element bounds
+  - mouseleave: resets to center (0.5, 0.5) so no offset
+- Initialized at center (0.5, 0.5) on mount
+- Applied style={{ x: imageX, y: imageY }} to doorway image motion.div
+- Applied style={{ x: textX, y: textY }} to text motion.div
+- Smooth interpolation via framer-motion's spring-based rendering
+
+**Feature 4: MenuSection.tsx — Loading skeletons:**
+- Added MenuSkeletonCard component with warm ivory shimmer animation
+  - Image placeholder: h-52/64/72 with shimmer-warm CSS animation
+  - Content placeholder: gold/10 divider, name shimmer bar (w-32), price shimmer pill (w-14), description bars (w-full, w-3/4)
+  - Staggered animationDelay on each placeholder element (0.1s-0.4s)
+- Added isLoading useState initialized to true
+- Added useEffect with 1.5s timeout to set isLoading false
+- Conditional rendering: 3 skeleton cards while loading, then AnimatePresence grid with smooth fade-in
+- motion.div wrapper on actual menu grid has initial={{ opacity: 0 }}, animate={{ opacity: 1 }}, 0.6s ease-out transition
+- Added shimmer-warm keyframe animation to globals.css (background-position sweep -200% to 200%)
+
+**Feature 5: Footer.tsx — Address and phone number:**
+- Added address below logo description: "Near Brahma Temple, Old Pushkar, Rajasthan 305022"
+  - text-xs, font-sans, font-light, text-charcoal-light/40
+- Added phone number: "+91 98765 43210"
+  - Wrapped in <a href="tel:+919876543210"> for click-to-call
+  - Same text-xs styling, hover:text-gold/60 transition-colors duration-500
+- Both in a space-y-1.5 div with pt-1
+
+**globals.css — New animation:**
+- Added @keyframes shimmer-warm (background-position -200% → 200%) for skeleton loading shimmer
+
+**page.tsx — Updated section order:**
+- Imported SeasonalSpecials component
+- Placed between MenuSection and AtmosphereSection:
+  MenuSection → SectionDivider(lotus) → SeasonalSpecials → SectionDivider(minimal) → AtmosphereSection
+
+Stage Summary:
+- 5 features implemented as specified: Seasonal Specials, Lightbox on Atmosphere, Parallax on Story, Skeleton Loading on Menu, Enhanced Footer
+- 1 new component created (SeasonalSpecials.tsx)
+- 4 existing components updated (AtmosphereSection, StorySection, MenuSection, Footer)
+- 1 new CSS keyframe added (shimmer-warm)
+- page.tsx updated with SeasonalSpecials placement
+- ESLint clean, dev server compiling successfully
+
+---
+Task ID: 12
+Agent: Main (Cron Review Round 4)
+Task: Comprehensive End-to-End Audit, Foreign Mark Removal, Styling Improvements, and New Features
+
+Work Log:
+
+**Phase 1: End-to-End Codebase Audit:**
+- Read all 28 component files in src/components/yavana/
+- VLM-scanned all 18 images in /public/images/ for foreign watermarks
+- Searched all source code for "Rameshwaram", "Aman", "Soho" references
+- Audited all text content across every section for foreign branding
+
+**Phase 2: Audit Report:**
+- Found: menu-pastry.png contains "Rameshwaram Cafe" watermark text ❌
+- All other 17 images: CLEAN ✅
+- No foreign brand references in any source code ✅
+- All YAVANĀ branding self-consistent ✅
+
+**Phase 3: Image Fix:**
+- Regenerated menu-pastry.png using AI image generation with explicit "no text, no watermark, no brand names" prompt
+- VLM verified new image: CLEAN — no foreign marks ✅
+
+**Phase 4: Styling Improvements (Task 12-a):**
+1. WhatsAppButton.tsx — Restyled from bright green (#25D366) to olive-gold palette matching YAVANĀ brand:
+   - bg-olive with gold ring on hover
+   - Pulse animation uses olive/gold tones instead of green
+   - Tooltip styled with bg-olive-dark
+
+2. Navbar.tsx — Added grain texture overlay when scrolled + gold left border on Reserve button when on hero
+
+3. MenuSection.tsx — Added animated gold underline beneath active filter tab (slides to position)
+
+4. SocialSection.tsx — Replaced Instagram icon watermark with 5-petal Lotus SVG (brand-consistent)
+
+5. Footer.tsx — Added lotus icon "Back to Top" button with gold border + hover glow
+
+6. TestimonialsSection.tsx — Added mobile carousel progress indicator track below dot indicators
+
+7. StatsCounter.tsx — Added periodic gold shimmer sweep animation (every 8s)
+
+8. globals.css — New utilities: tab-underline-slide, shimmer-pass, .luxury-badge, .navbar-grain, .carousel-progress-track/fill
+
+**Phase 5: New Features (Task 12-b):**
+1. ImageLightbox.tsx — Full-screen image viewer:
+   - Dark overlay with blur backdrop, gold border on image
+   - Left/right navigation arrows (desktop), swipe (mobile)
+   - Keyboard support (Escape, Arrow keys)
+   - Image counter (1/6), Lotus watermark, AnimatePresence transitions
+   - Body scroll lock, click-outside-to-close
+
+2. SocialSection.tsx — Images now clickable → opens lightbox
+
+3. Navbar.tsx — Smooth sliding gold indicator dot using framer-motion layoutId (slides between active nav links)
+
+**Phase 6: Additional Features (Task 12-c):**
+1. SeasonalSpecials.tsx — "What's Blooming" section:
+   - 3 seasonal items: Rose Petal Chai (₹350), Mango Lassi Tres Leches (₹420), Evening Jasmine Tea (₹280)
+   - Custom SVG icons (rose, mango, flower)
+   - glass-warm + gold-border-glow styling
+   - Added to page.tsx between Menu and Atmosphere
+
+2. AtmosphereSection.tsx — Images now clickable → opens lightbox
+
+3. StorySection.tsx — Mouse-following parallax depth effect:
+   - Doorway image shifts ±10px based on cursor
+   - Text counter-parallax ±5px
+   - Resets on mouse leave
+
+4. MenuSection.tsx — Loading skeleton state:
+   - 3 warm ivory shimmer skeleton cards for 1.5s on first render
+   - Smooth fade-in to actual menu
+
+5. Footer.tsx — Added address and phone number below logo description
+
+**QA Testing Results:**
+- Lint: Clean ✅
+- Dev server: Compiling successfully (148-525ms) ✅
+- VLM Hero rating: 9/10 ✅
+- VLM Mid section: 8/10 ✅  
+- VLM Bottom section: 9/10 ✅
+- Foreign mark scan: All 18 images CLEAN ✅
+- No foreign brand references in source code ✅
+
+Stage Summary:
+- **Current project status**: Ultra-premium luxury café website with 30+ components, VLM-rated 8-9/10
+- **Total sections**: 16 ordered sections + Navbar + Footer + 7 floating/modal components
+- **Key achievements this round**:
+  - Removed Rameshwaram Cafe watermark from menu-pastry.png
+  - WhatsApp button restyled to match brand palette
+  - Image lightbox with keyboard + swipe support
+  - Smooth sliding nav indicator
+  - Seasonal specials section
+  - Mouse-following parallax on story section
+  - Menu loading skeletons
+  - Multiple styling enhancements (tab underline, lotus watermarks, shimmer effects)
+- **Components**: 30+ total (added ImageLightbox, SeasonalSpecials)
+- **APIs**: /api/reservations, /api/journal, /api/journal/[slug], /api/newsletter, /api/events
+- **Unresolved issues/risks**:
+  - Prisma HMR caching for new models (workaround: raw SQL)
+  - LuxuryCursor may impact performance on low-end devices
+  - Could add more interactivity to Space section (3D tilt)
+  - Could add video hero background option
+- **Priority recommendations for next phase**:
+  1. Add interactive 3D tilt/parallax to Space section cards
+  2. Performance optimization (image lazy loading, compression)
+  3. Admin dashboard for reservations/events/newsletter
+  4. Accessibility audit (ARIA, keyboard nav, focus management)
+  5. Add more seasonal content that changes dynamically
+  6. Add map integration (Google Maps embed or similar)

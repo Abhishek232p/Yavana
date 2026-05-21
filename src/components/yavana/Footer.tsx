@@ -130,6 +130,19 @@ export default function Footer() {
               A hidden sanctuary café in Pushkar. Where silence becomes an
               experience and time moves at the pace of breath.
             </p>
+            {/* Address & Phone */}
+            <div className="space-y-1.5 pt-1">
+              <p className="text-charcoal-light/40 text-xs font-sans font-light leading-relaxed">
+                Near Brahma Temple, Old Pushkar,<br />
+                Rajasthan 305022
+              </p>
+              <a
+                href="tel:+919876543210"
+                className="text-charcoal-light/40 text-xs font-sans font-light hover:text-gold/60 transition-colors duration-500"
+              >
+                +91 98765 43210
+              </a>
+            </div>
           </div>
 
           {/* Navigation Links */}
@@ -221,6 +234,32 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-20 flex flex-col items-center gap-4">
+          {/* Back to Top button with lotus icon */}
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="group flex flex-col items-center gap-2 transition-all duration-500 hover:-translate-y-1"
+            aria-label="Back to top"
+          >
+            <div className="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center transition-all duration-500 group-hover:border-gold/60 group-hover:shadow-[0_0_12px_rgba(196,169,106,0.2)]">
+              <svg
+                viewBox="0 0 100 100"
+                fill="currentColor"
+                className="w-4 h-4 text-gold/60 group-hover:text-gold transition-colors duration-500"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <ellipse cx="50" cy="30" rx="12" ry="26" transform="rotate(0 50 50)" />
+                <ellipse cx="50" cy="30" rx="12" ry="26" transform="rotate(72 50 50)" />
+                <ellipse cx="50" cy="30" rx="12" ry="26" transform="rotate(144 50 50)" />
+                <ellipse cx="50" cy="30" rx="12" ry="26" transform="rotate(216 50 50)" />
+                <ellipse cx="50" cy="30" rx="12" ry="26" transform="rotate(288 50 50)" />
+                <circle cx="50" cy="50" r="8" />
+              </svg>
+            </div>
+            <span className="text-charcoal-light/30 text-[9px] font-sans tracking-[0.3em] uppercase group-hover:text-gold/50 transition-colors duration-500">
+              Top
+            </span>
+          </button>
+
           {/* Gold decorative line */}
           <div className="w-24 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent mb-4" />
           <motion.p

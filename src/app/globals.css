@@ -1046,3 +1046,115 @@ html {
   0%, 100% { height: 8px; }
   50% { height: 24px; }
 }
+
+/* ============================
+   STYLING DETAIL IMPROVEMENTS (Task 12-a)
+   ============================ */
+
+/* Tab underline slide — gold line that slides to active tab position */
+@keyframes tab-underline-slide {
+  0% { transform: scaleX(0); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: left; }
+}
+
+.tab-underline-animated {
+  position: relative;
+}
+.tab-underline-animated::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #C4A96A, #D4BC8A);
+  border-radius: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.tab-underline-animated.tab-active::after {
+  transform: scaleX(1);
+}
+
+/* Warm ivory shimmer for skeleton loading */
+@keyframes shimmer-warm {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Shimmer pass — single gold shimmer sweep (triggered via class) */
+@keyframes shimmer-pass {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer-pass-active {
+  background: linear-gradient(
+    90deg,
+    #A68B4B 0%,
+    #A68B4B 30%,
+    #D4BC8A 45%,
+    #F0E0C0 50%,
+    #D4BC8A 55%,
+    #A68B4B 70%,
+    #A68B4B 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-pass 1.5s ease-out forwards;
+}
+
+/* Luxury badge — subtle olive-gold badge style for tags */
+.luxury-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #6B7B5E;
+  background: rgba(196, 169, 106, 0.08);
+  border: 1px solid rgba(196, 169, 106, 0.2);
+  border-radius: 999px;
+  transition: all 0.4s ease;
+}
+.luxury-badge:hover {
+  background: rgba(196, 169, 106, 0.15);
+  border-color: rgba(196, 169, 106, 0.35);
+  color: #4A5640;
+}
+
+/* Navbar grain overlay when scrolled */
+.navbar-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: overlay;
+}
+
+/* Scroll progress indicator line for mobile carousel */
+.carousel-progress-track {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: rgba(196, 169, 106, 0.1);
+  border-radius: 1px;
+  overflow: hidden;
+}
+.carousel-progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #C4A96A, #D4BC8A);
+  border-radius: 1px;
+  transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}

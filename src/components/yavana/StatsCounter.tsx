@@ -23,10 +23,12 @@ function AnimatedNumber({
   stat,
   isInView,
   delay,
+  shimmering,
 }: {
   stat: StatItem;
   isInView: boolean;
   delay: number;
+  shimmering: boolean;
 }) {
   const [displayValue, setDisplayValue] = useState(0);
   const rafRef = useRef<number>(0);
@@ -100,7 +102,7 @@ function AnimatedNumber({
       }}
       className="flex flex-col items-center text-center px-4 sm:px-6 md:px-8"
     >
-      <span className="font-serif text-4xl md:text-5xl font-light text-gold-dark">
+      <span className={`font-serif text-4xl md:text-5xl font-light text-gold-dark transition-all duration-500 ${shimmering ? 'shimmer-pass-active' : ''}`}>
         {formattedValue}
         {stat.suffix && (
           <span className="text-gold-dark/80">{stat.suffix}</span>
@@ -116,6 +118,28 @@ function AnimatedNumber({
 export default function StatsCounter() {
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const [shimmering, setShimmering] = useState(false);
+
+  // Periodic gold shimmer sweep every 8 seconds
+  useEffect(() => {
+    if (!isInView) return;
+    // Initial delay before first shimmer
+    const initialDelay = setTimeout(() => {
+      setShimmering(true);
+      // Remove class after animation completes
+      setTimeout(() => setShimmering(false), 1500);
+    }, 4000);
+
+    const interval = setInterval(() => {
+      setShimmering(true);
+      setTimeout(() => setShimmering(false), 1500);
+    }, 8000);
+
+    return () => {
+      clearTimeout(initialDelay);
+      clearInterval(interval);
+    };
+  }, [isInView]);
 
   return (
     <section
@@ -139,6 +163,7 @@ export default function StatsCounter() {
                 stat={stat}
                 isInView={isInView}
                 delay={0.15 * i}
+                shimmering={shimmering}
               />
               {/* Gold vertical separator (not after last item) */}
               {i < stats.length - 1 && (
