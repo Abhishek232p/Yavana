@@ -122,7 +122,7 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
             />
           </div>
           <span
-            className="font-serif text-2xl tracking-[0.25em] font-medium transition-all duration-500 group-hover:drop-shadow-[0_0_8px_rgba(196,169,106,0.15)]"
+            className="font-serif text-lg sm:text-2xl tracking-[0.25em] font-medium transition-all duration-500 group-hover:drop-shadow-[0_0_8px_rgba(196,169,106,0.15)]"
             style={{ color: isScrolled ? '#4A5640' : '#2C2C2C' }}
           >
             YAVANĀ
@@ -176,7 +176,7 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="w-80 bg-ivory-light border-l border-gold/20"
+              className="w-80 bg-ivory-light/95 border-l border-gold/20 backdrop-blur-xl"
             >
               <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
               <div className="flex flex-col items-start pt-16 px-8">
@@ -233,7 +233,7 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
                       setMobileOpen(false);
                       onReserveClick();
                     }}
-                    className="w-full bg-olive hover:bg-olive-dark text-ivory-light font-serif tracking-[0.15em] uppercase text-sm py-4 rounded-none transition-all duration-500"
+                    className="w-full bg-olive hover:bg-olive-dark text-ivory-light font-serif tracking-[0.15em] uppercase text-sm py-5 rounded-none transition-all duration-500 min-h-[48px]"
                   >
                     Reserve Table
                   </Button>

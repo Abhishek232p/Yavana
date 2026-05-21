@@ -129,8 +129,8 @@ export default function ReservationModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto bg-ivory-light border-gold/15 rounded-2xl p-0">
-        <div className="relative">
+      <DialogContent className="max-w-lg max-h-[90vh] sm:max-h-[90vh] overflow-y-auto bg-ivory-light border-gold/15 rounded-none sm:rounded-2xl p-0 w-full sm:w-auto h-full sm:h-auto sm:max-h-[90vh]">
+        <div className="relative h-full sm:h-auto">
           {/* Top decorative element */}
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
 
@@ -196,8 +196,8 @@ export default function ReservationModal({
             </div>
           )}
 
-          <div className="relative z-10 p-8 sm:p-10">
-            <DialogHeader className="mb-8">
+          <div className="relative z-10 p-6 sm:p-8 sm:p-10">
+            <DialogHeader className="mb-6 sm:mb-8">
               <div className="flex items-center gap-3 mb-4">
                 <Image
                   src="/lotus-icon.png"
@@ -207,15 +207,15 @@ export default function ReservationModal({
                   className="opacity-60"
                 />
               </div>
-              <DialogTitle className="font-serif text-3xl font-light text-charcoal tracking-wide">
+              <DialogTitle className="font-serif text-2xl sm:text-3xl font-light text-charcoal tracking-wide">
                 Reserve Your Experience
               </DialogTitle>
-              <DialogDescription className="text-charcoal-light/60 text-sm font-sans font-light mt-2">
+              <DialogDescription className="text-charcoal-light/60 text-xs sm:text-sm font-sans font-light mt-2">
                 Your table awaits in the quiet. Let us prepare your moment of stillness.
               </DialogDescription>
             </DialogHeader>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
               {/* Name */}
               <div className="space-y-2">
                 <Label
@@ -235,7 +235,7 @@ export default function ReservationModal({
                     onFocus={() => setFocusedField('name')}
                     onBlur={() => setFocusedField(null)}
                     required
-                    className="bg-ivory/60 border-gold/15 rounded-none focus:border-gold focus:ring-0 font-sans text-sm transition-all duration-500"
+                    className="bg-ivory/60 border-gold/15 rounded-none focus:border-gold focus:ring-0 font-sans text-base sm:text-sm transition-all duration-500 h-11 sm:h-9"
                     placeholder="Your full name"
                   />
                   <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-gold to-gold-light transition-all duration-700 focus-within:w-full" />
@@ -263,7 +263,7 @@ export default function ReservationModal({
                       onFocus={() => setFocusedField('email')}
                       onBlur={() => setFocusedField(null)}
                       required
-                      className="bg-ivory/60 border-gold/15 rounded-none focus:border-gold focus:ring-0 font-sans text-sm transition-all duration-500"
+                      className="bg-ivory/60 border-gold/15 rounded-none focus:border-gold focus:ring-0 font-sans text-base sm:text-sm transition-all duration-500 h-11 sm:h-9"
                       placeholder="your@email.com"
                     />
                     <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-gold to-gold-light transition-all duration-700 focus-within:w-full" />
@@ -287,7 +287,7 @@ export default function ReservationModal({
                       onChange={handleChange}
                       onFocus={() => setFocusedField('phone')}
                       onBlur={() => setFocusedField(null)}
-                      className="bg-ivory/60 border-gold/15 rounded-none focus:border-gold focus:ring-0 font-sans text-sm transition-all duration-500"
+                      className="bg-ivory/60 border-gold/15 rounded-none focus:border-gold focus:ring-0 font-sans text-base sm:text-sm transition-all duration-500 h-11 sm:h-9"
                       placeholder="+91 00000 00000"
                     />
                     <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-gold to-gold-light transition-all duration-700 focus-within:w-full" />
@@ -316,7 +316,7 @@ export default function ReservationModal({
                       onFocus={() => setFocusedField('date')}
                       onBlur={() => setFocusedField(null)}
                       required
-                      className="bg-ivory/60 border-gold/15 rounded-none focus:border-gold focus:ring-0 font-sans text-sm transition-all duration-500"
+                      className="bg-ivory/60 border-gold/15 rounded-none focus:border-gold focus:ring-0 font-sans text-base sm:text-sm transition-all duration-500 h-11 sm:h-9"
                     />
                     <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-gold to-gold-light transition-all duration-700 focus-within:w-full" />
                   </div>
@@ -339,7 +339,7 @@ export default function ReservationModal({
                       onFocus={() => setFocusedField('time')}
                       onBlur={() => setFocusedField(null)}
                       required
-                      className="w-full h-9 bg-ivory/60 border border-gold/15 rounded-none px-3 text-sm font-sans text-charcoal-light focus:border-gold focus:ring-0 focus:outline-none transition-all duration-500"
+                      className="w-full h-11 sm:h-9 bg-ivory/60 border border-gold/15 rounded-none px-3 text-base sm:text-sm font-sans text-charcoal-light focus:border-gold focus:ring-0 focus:outline-none transition-all duration-500"
                     >
                       <option value="">Select time</option>
                       {timeSlots.map((slot) => (
@@ -371,7 +371,7 @@ export default function ReservationModal({
                     onChange={handleChange}
                     onFocus={() => setFocusedField('guests')}
                     onBlur={() => setFocusedField(null)}
-                    className="w-full h-9 bg-ivory/60 border border-gold/15 rounded-none px-3 text-sm font-sans text-charcoal-light focus:border-gold focus:ring-0 focus:outline-none transition-all duration-500"
+                    className="w-full h-11 sm:h-9 bg-ivory/60 border border-gold/15 rounded-none px-3 text-base sm:text-sm font-sans text-charcoal-light focus:border-gold focus:ring-0 focus:outline-none transition-all duration-500"
                   >
                     {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
                       <option key={num} value={num}>
@@ -403,7 +403,7 @@ export default function ReservationModal({
                     onFocus={() => setFocusedField('requests')}
                     onBlur={() => setFocusedField(null)}
                     rows={3}
-                    className="bg-ivory/60 border-gold/15 rounded-none focus:border-gold focus:ring-0 font-sans text-sm resize-none transition-all duration-500"
+                    className="bg-ivory/60 border-gold/15 rounded-none focus:border-gold focus:ring-0 font-sans text-base sm:text-sm resize-none transition-all duration-500 min-h-[100px] sm:min-h-0"
                     placeholder="Any dietary needs, celebrations, or preferences..."
                   />
                   <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-gold to-gold-light transition-all duration-700 focus-within:w-full" />
@@ -414,7 +414,7 @@ export default function ReservationModal({
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-olive hover:bg-olive-dark text-ivory-light font-serif tracking-[0.2em] uppercase text-sm py-5 rounded-none transition-all duration-500 hover:shadow-[0_6px_30px_rgba(107,123,94,0.3)] disabled:opacity-60"
+                className="w-full bg-olive hover:bg-olive-dark text-ivory-light font-serif tracking-[0.2em] uppercase text-sm py-5 rounded-none transition-all duration-500 hover:shadow-[0_6px_30px_rgba(107,123,94,0.3)] disabled:opacity-60 min-h-[48px]"
                 style={{ boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.08)' }}
               >
                 {isSubmitting ? 'Reserving...' : 'Confirm Your Experience'}

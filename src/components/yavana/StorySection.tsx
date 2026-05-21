@@ -55,7 +55,7 @@ export default function StorySection() {
         </motion.div>
 
         {/* Split Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center relative">
           {/* Left - Doorway Image with warm light leak */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -85,6 +85,27 @@ export default function StorySection() {
             <div className="absolute -bottom-4 -right-4 w-32 h-32 border border-gold/20 arch-shape" />
             <div className="absolute -top-4 -left-4 w-20 h-20 border border-gold/10 arch-shape" />
           </motion.div>
+
+          {/* Decorative SVG divider between image and text - visible on desktop */}
+          <div className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none">
+            <svg width="60" height="200" viewBox="0 0 60 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-[0.15]">
+              {/* Curved line with lotus at center */}
+              <path
+                d="M30 0 C30 60 10 80 30 100 C50 120 30 140 30 200"
+                stroke="#C4A96A"
+                strokeWidth="1"
+                fill="none"
+                strokeDasharray="4 4"
+              />
+              {/* Lotus at center */}
+              <ellipse cx="30" cy="90" rx="4" ry="12" transform="rotate(0 30 100)" fill="#C4A96A" opacity="0.5" />
+              <ellipse cx="30" cy="90" rx="4" ry="12" transform="rotate(72 30 100)" fill="#C4A96A" opacity="0.5" />
+              <ellipse cx="30" cy="90" rx="4" ry="12" transform="rotate(144 30 100)" fill="#C4A96A" opacity="0.5" />
+              <ellipse cx="30" cy="90" rx="4" ry="12" transform="rotate(216 30 100)" fill="#C4A96A" opacity="0.5" />
+              <ellipse cx="30" cy="90" rx="4" ry="12" transform="rotate(288 30 100)" fill="#C4A96A" opacity="0.5" />
+              <circle cx="30" cy="100" r="3" fill="#C4A96A" opacity="0.4" />
+            </svg>
+          </div>
 
           {/* Right - Text */}
           <motion.div
@@ -116,9 +137,9 @@ export default function StorySection() {
                 Pushkar
               </span>
               <span className="w-1 h-1 rounded-full bg-gold/40" />
-              {/* Lotus icon before "Since 2023" */}
-              <span className="flex items-center gap-1.5 text-gold/60 text-xs tracking-[0.3em] uppercase font-sans">
-                <svg width="10" height="10" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-50">
+              {/* Lotus icon before "Since 2023" - now more prominent */}
+              <span className="flex items-center gap-2 px-4 py-2 bg-ivory/60 border border-gold/10 rounded-full">
+                <svg width="10" height="10" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-60">
                   <ellipse cx="100" cy="60" rx="15" ry="35" transform="rotate(0 100 100)" fill="#C4A96A" />
                   <ellipse cx="100" cy="60" rx="15" ry="35" transform="rotate(72 100 100)" fill="#C4A96A" />
                   <ellipse cx="100" cy="60" rx="15" ry="35" transform="rotate(144 100 100)" fill="#C4A96A" />
@@ -126,7 +147,9 @@ export default function StorySection() {
                   <ellipse cx="100" cy="60" rx="15" ry="35" transform="rotate(288 100 100)" fill="#C4A96A" />
                   <circle cx="100" cy="100" r="10" fill="#C4A96A" />
                 </svg>
-                Since 2023
+                <span className="text-gold/80 text-xs tracking-[0.3em] uppercase font-sans font-medium">
+                  Since 2023
+                </span>
               </span>
             </div>
           </motion.div>

@@ -346,3 +346,80 @@ Stage Summary:
   4. Add newsletter signup integration
   5. Optimize image loading with blur placeholders
   6. Add more interactive elements to the Space section (3D-like effects)
+
+---
+Task ID: 8-c
+Agent: Main (Cron Review Round 2)
+Task: New Features + Advanced Styling Enhancements
+
+Work Log:
+- QA Testing Phase:
+  - Lint: Clean ✅
+  - Dev server: Compiling successfully (133-273ms)
+  - API tests: Journal (3 posts) ✅, Reservations (creates + validates) ✅
+  - VLM visual assessment: 8/10 across hero, mid, rooftop, bottom sections
+  - No critical visual bugs found
+- Fixed newsletter API 500 error:
+  - Root cause: Next.js HMR cached the old PrismaClient without Newsletter model
+  - Fix: Used raw SQL queries ($queryRaw/$executeRaw) to bypass stale client cache
+  - Newsletter API now working: creates subscriptions + handles duplicates ✅
+
+- New Features Implemented:
+  1. **LuxuryCursor.tsx** — Custom cursor replacing default:
+     - Gold dot (8px) follows mouse with lerp 0.35
+     - Olive outer ring (40px) with lerp 0.12 for smooth delay
+     - 3 subtle trail dots fading behind cursor
+     - Ring expands to 60px on interactive hover with gold border
+     - Hidden on touch devices
+     - requestAnimationFrame for 60fps smoothness
+
+  2. **NewsletterSection.tsx** — "Stay in Stillness" newsletter signup:
+     - Elegant single-email inline form with gold accent lines
+     - POST to /api/newsletter with Zod validation
+     - Success state: "Welcome to the sanctuary" with lotus SVG + fade animation
+     - Placed before ReservationCTA section
+
+  3. **Newsletter API** — `/api/newsletter`:
+     - POST: Add email (Zod validated, duplicate check via raw SQL)
+     - Returns 201 on success, 200 if already subscribed, 400 on invalid email
+
+  4. **LuxuryImage.tsx** — Image blur placeholder component:
+     - Warm ivory shimmer skeleton during loading
+     - Smooth blur(20px)→blur(0px) fade-in over 1.5s on load
+     - SVG-based warm gradient blurDataURL
+
+  5. **Prisma Schema** — Added Newsletter model (id, email @unique, subscribedAt)
+
+- Mobile Responsiveness Refinements:
+  - Navbar: Smaller logo on mobile (text-lg→sm:text-2xl), backdrop-blur Sheet, full-width Reserve
+  - Hero: text-5xl on mobile, smaller lotus (120px), responsive scroll indicator
+  - Space: Wider cards (w-[90vw]), taller, touch swipe hint, larger counter
+  - Menu: Responsive image heights, title/price same line on mobile
+  - ReservationModal: Full-screen on mobile, larger touch-friendly fields
+
+- Styling Polish Added:
+  - globals.css: morph, grain-overlay, arch-portal, gold-border-glow, draw-line, text-balance, warm-gradient-drift animations
+  - StorySection: SVG lotus divider between columns, prominent "Since 2023" pill
+  - MenuSection: Category headers (Drinks/Food), "View Full Menu" link
+  - LocationSection: Opening Hours card with gold-border-glow, map placeholder
+  - ReservationCTA: Animated warm gradient background, larger ripple rings
+  - Footer: Compact newsletter signup, "Designed with stillness" text
+
+Stage Summary:
+- **Current project status**: Feature-complete ultra-premium luxury café website with custom cursor, newsletter, ambient sound, journal modal, page loader
+- **Quality rating**: 8/10 stable (VLM assessments consistent)
+- **Key new features**: Custom luxury cursor, newsletter API + section, blur image loading
+- **Bug fixed**: Newsletter API 500 error resolved via raw SQL queries
+- **Unresolved issues/risks**:
+  - Prisma client HMR caching issue (workaround: raw SQL for new models)
+  - Custom cursor may have performance impact on low-end devices
+  - LuxuryImage not yet applied to all image instances (only component created)
+  - Could still improve mobile experience further
+- **Priority recommendations for next phase**:
+  1. Apply LuxuryImage component across all sections for consistent loading UX
+  2. Add more interactivity to the Space section (3D tilt/parallax)
+  3. Performance optimization (lazy loading, image compression)
+  4. Add a "Gift Card" or "Private Event" booking feature
+  5. Create an admin panel for reservations/newsletter management
+  6. Add accessibility audit (ARIA, keyboard nav, focus management)
+  7. Consider adding a video hero background option

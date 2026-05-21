@@ -63,7 +63,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.2, ease: 'easeOut', delay: 0.3 }}
-              className="font-serif text-7xl sm:text-8xl md:text-9xl font-light tracking-[0.15em] text-white mb-6"
+              className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light tracking-[0.15em] text-white mb-6"
               style={{
                 textShadow: '0 0 40px rgba(196, 169, 106, 0.15), 0 2px 10px rgba(0,0,0,0.3)',
                 backgroundImage: 'linear-gradient(90deg, #ffffff 0%, #D4BC8A 25%, #ffffff 50%, #D4BC8A 75%, #ffffff 100%)',
@@ -80,7 +80,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.2, ease: 'easeOut', delay: 0.7 }}
-              className="font-serif text-xl sm:text-2xl md:text-3xl italic text-white/90 mb-8 tracking-wide"
+              className="font-serif text-lg sm:text-xl md:text-2xl lg:text-3xl italic text-white/90 mb-8 tracking-wide"
             >
               Where silence becomes an experience.
             </motion.p>
@@ -141,6 +141,26 @@ export default function HeroSection() {
               </div>
             </div>
           </motion.div>
+
+          {/* Mobile lotus - smaller */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 2, ease: 'easeOut', delay: 0.8 }}
+            className="flex md:hidden items-center justify-center"
+          >
+            <div className="animate-lotus-bloom">
+              <div className="animate-gentle-float">
+                <Image
+                  src="/lotus-icon.png"
+                  alt="Lotus"
+                  width={120}
+                  height={120}
+                  className="drop-shadow-[0_0_30px_rgba(196,169,106,0.4)]"
+                />
+              </div>
+            </div>
+          </motion.div>
         </div>
       </motion.div>
 
@@ -164,16 +184,16 @@ export default function HeroSection() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 2 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-3"
+        className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 sm:gap-3"
       >
-        <span className="text-white/50 text-xs tracking-[0.3em] uppercase font-sans">
+        <span className="text-white/50 text-[10px] sm:text-xs tracking-[0.3em] uppercase font-sans">
           Scroll
         </span>
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <ChevronDown className="text-white/50" size={20} />
+          <ChevronDown className="text-white/50" size={18} />
         </motion.div>
       </motion.div>
     </section>

@@ -703,3 +703,101 @@ html {
   pointer-events: none;
   z-index: 0;
 }
+
+/* ============================
+   ADDITIONAL KEYFRAMES & UTILITIES (Task 8-c)
+   ============================ */
+
+/* Blob morph animation for background accents */
+@keyframes morph {
+  0%, 100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+    transform: rotate(3deg) scale(1.02);
+  }
+  50% {
+    border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%;
+    transform: rotate(-2deg) scale(0.98);
+  }
+  75% {
+    border-radius: 60% 30% 60% 40% / 70% 40% 50% 60%;
+    transform: rotate(2deg) scale(1.01);
+  }
+}
+
+/* Film grain CSS effect using SVG turbulence */
+.grain-overlay {
+  position: relative;
+}
+.grain-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: overlay;
+  animation: subtle-vignette 8s ease-in-out infinite;
+}
+
+/* Arch portal - decorative arch frame */
+.arch-portal {
+  position: relative;
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+  border: 1.5px solid rgba(196, 169, 106, 0.25);
+  overflow: hidden;
+}
+.arch-portal::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+  border: 1px solid rgba(196, 169, 106, 0.12);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Gold glowing border effect */
+.gold-border-glow {
+  border: 1px solid rgba(196, 169, 106, 0.3);
+  box-shadow:
+    0 0 10px rgba(196, 169, 106, 0.08),
+    0 0 20px rgba(196, 169, 106, 0.04),
+    inset 0 0 10px rgba(196, 169, 106, 0.02);
+  transition: box-shadow 0.8s ease, border-color 0.8s ease;
+}
+.gold-border-glow:hover {
+  border-color: rgba(196, 169, 106, 0.5);
+  box-shadow:
+    0 0 15px rgba(196, 169, 106, 0.15),
+    0 0 30px rgba(196, 169, 106, 0.08),
+    inset 0 0 15px rgba(196, 169, 106, 0.04);
+}
+
+/* SVG path drawing animation */
+@keyframes draw-line {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Better text wrapping for headings */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Slow moving warm gradient for CTA backgrounds */
+@keyframes warm-gradient-drift {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 50% 100%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 50% 0%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-warm-gradient {
+  background-size: 200% 200%;
+  animation: warm-gradient-drift 20s ease infinite;
+}

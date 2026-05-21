@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
-import { motion, useInView, useScroll, useTransform, motionValue, useMotionValue, animate } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 
 const spaces = [
   {
@@ -101,7 +101,7 @@ export default function SpaceSection() {
 
         {/* Counter & Progress */}
         <div className="flex items-center justify-between mb-8 px-4">
-          <span className="text-gold/60 text-sm font-mono tracking-[0.2em] gold-glow-text">
+          <span className="text-gold/60 text-sm sm:text-base font-mono tracking-[0.2em] gold-glow-text">
             {String(activeIndex + 1).padStart(2, '0')} / {String(spaces.length).padStart(2, '0')}
           </span>
           <div className="flex-1 mx-6 h-px bg-ivory/10 relative">
@@ -133,7 +133,7 @@ export default function SpaceSection() {
                   ease: 'easeOut',
                   delay: 0.15 * index,
                 }}
-                className="snap-center flex-shrink-0 w-[85vw] sm:w-[60vw] md:w-[45vw] lg:w-[35vw] group"
+                className="snap-center flex-shrink-0 w-[90vw] sm:w-[60vw] md:w-[45vw] lg:w-[35vw] group"
               >
                 <div className="arch-shape overflow-hidden relative warm-shadow group-hover:shadow-[0_0_50px_rgba(196,169,106,0.15),0_12px_60px_rgba(139,115,85,0.12)] transition-shadow duration-700">
                   <div className="relative overflow-hidden">
@@ -142,7 +142,7 @@ export default function SpaceSection() {
                       alt={space.title}
                       width={1344}
                       height={768}
-                      className="w-full h-72 sm:h-80 md:h-96 object-cover transition-transform duration-1000 group-hover:scale-105"
+                      className="w-full h-80 sm:h-80 md:h-96 object-cover transition-transform duration-1000 group-hover:scale-105"
                       style={{
                         transform: `translateY(${parallaxOffsets[index]}px)`,
                       }}
@@ -187,15 +187,28 @@ export default function SpaceSection() {
           </div>
         </div>
 
-        {/* Scroll hint */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 1, delay: 1.2 }}
-          className="text-center text-ivory/30 text-xs tracking-[0.3em] uppercase font-sans mt-8"
-        >
-          Scroll to explore →
-        </motion.p>
+        {/* Scroll hint with touch-friendly indicator */}
+        <div className="flex flex-col items-center gap-2 mt-8">
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : {}}
+            transition={{ duration: 1, delay: 1.2 }}
+            className="text-center text-ivory/30 text-xs tracking-[0.3em] uppercase font-sans"
+          >
+            Scroll to explore
+          </motion.p>
+          {/* Touch-friendly swipe hint */}
+          <motion.div
+            animate={{ x: [0, 10, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+            className="text-ivory/20 sm:hidden"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14" />
+              <path d="M12 5l7 7-7 7" />
+            </svg>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -147,17 +147,6 @@ export default function LocationSection() {
                 </div>
               </div>
               <div className="flex items-start gap-4">
-                <Clock className="w-5 h-5 text-gold mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-charcoal text-sm font-sans">
-                    7:00 AM — 11:00 PM Daily
-                  </p>
-                  <p className="text-charcoal-light/60 text-sm font-sans font-light mt-1">
-                    Rooftop opens at 5:00 PM for sunset
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
                 <Phone className="w-5 h-5 text-gold mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-charcoal text-sm font-sans">
@@ -168,6 +157,59 @@ export default function LocationSection() {
                   </p>
                 </div>
               </div>
+            </div>
+
+            {/* Opening Hours Card - more prominent */}
+            <div className="bg-ivory rounded-2xl p-6 border border-gold/15 gold-border-glow">
+              <div className="flex items-center gap-3 mb-4">
+                <Clock className="w-5 h-5 text-gold flex-shrink-0" />
+                <span className="text-gold text-xs tracking-[0.3em] uppercase font-sans font-medium">Opening Hours</span>
+              </div>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-charcoal text-sm font-sans">Café</span>
+                  <span className="text-charcoal-light text-sm font-sans font-light">7:00 AM — 11:00 PM</span>
+                </div>
+                <div className="h-px bg-gold/10" />
+                <div className="flex items-center justify-between">
+                  <span className="text-charcoal text-sm font-sans">Rooftop</span>
+                  <span className="text-charcoal-light text-sm font-sans font-light">5:00 PM — 11:00 PM</span>
+                </div>
+                <div className="h-px bg-gold/10" />
+                <div className="flex items-center justify-between">
+                  <span className="text-charcoal text-sm font-sans">Daily</span>
+                  <span className="text-olive text-sm font-sans font-medium">Open Every Day</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Map Placeholder */}
+            <div className="relative h-48 rounded-2xl overflow-hidden border border-gold/15 bg-gradient-to-br from-limestone via-ivory to-sand">
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="text-center">
+                  <MapPin className="w-8 h-8 text-gold/40 mx-auto mb-3" />
+                  <p className="text-charcoal-light/40 text-sm font-sans font-light">Yavanā Pushkar</p>
+                  <p className="text-charcoal-light/25 text-xs font-sans font-light mt-1">Near Brahma Temple, Old Pushkar</p>
+                  <a
+                    href="https://maps.google.com/?q=Pushkar+Rajasthan+India"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 mt-4 text-gold/60 hover:text-gold text-xs tracking-[0.2em] uppercase font-sans transition-colors duration-500"
+                  >
+                    Open in Maps
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              {/* Decorative grid lines */}
+              <div className="absolute inset-0 opacity-[0.04]" style={{
+                backgroundImage: `linear-gradient(rgba(196,169,106,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(196,169,106,0.3) 1px, transparent 1px)`,
+                backgroundSize: '30px 30px'
+              }} />
             </div>
 
             {/* Directions note */}

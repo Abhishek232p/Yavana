@@ -1,8 +1,10 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Instagram, Facebook, Twitter, Mail, ArrowUp } from 'lucide-react';
+import { Instagram, Facebook, Twitter, Mail, ArrowUp, Send } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 const footerLinks = [
   { label: 'Story', href: '#story' },
@@ -21,6 +23,44 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  const [footerEmail, setFooterEmail] = useState('');
+  const [footerSubmitting, setFooterSubmitting] = useState(false);
+  const { toast } = useToast();
+
+  const handleFooterNewsletter = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!footerEmail) return;
+    setFooterSubmitting(true);
+    try {
+      const response = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: footerEmail }),
+      });
+      const data = await response.json();
+      if (response.ok || response.status === 200) {
+        setFooterEmail('');
+        toast({
+          title: 'Welcome to the sanctuary',
+          description: data.message || 'Your first letter is on its way.',
+        });
+      } else {
+        toast({
+          title: 'Could not subscribe',
+          description: data.message || 'Please try again.',
+          variant: 'destructive',
+        });
+      }
+    } catch {
+      toast({
+        title: 'Connection Error',
+        description: 'Unable to reach our server.',
+        variant: 'destructive',
+      });
+    } finally {
+      setFooterSubmitting(false);
+    }
+  };
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.startsWith('#')) {
       e.preventDefault();
@@ -100,7 +140,7 @@ export default function Footer() {
             <span className="text-gold text-xs tracking-[0.3em] uppercase font-sans mb-6">
               Connect
             </span>
-            <div className="flex gap-4 mb-8">
+            <div className="flex gap-4 mb-6">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
@@ -112,14 +152,39 @@ export default function Footer() {
                 </a>
               ))}
             </div>
-            <p className="text-charcoal-light/40 text-xs font-sans font-light">
+            <p className="text-charcoal-light/40 text-xs font-sans font-light mb-6">
               hello@yavanapushkar.com
             </p>
+            {/* Compact Newsletter */}
+            <div className="w-full max-w-xs">
+              <span className="text-gold/60 text-[10px] tracking-[0.3em] uppercase font-sans mb-3 block">Letters from the sanctuary</span>
+              <form onSubmit={handleFooterNewsletter} className="flex items-center">
+                <input
+                  type="email"
+                  value={footerEmail}
+                  onChange={(e) => setFooterEmail(e.target.value)}
+                  required
+                  placeholder="your@email.com"
+                  className="flex-1 bg-ivory/60 border border-gold/15 border-r-0 px-3 py-2 text-xs font-sans text-charcoal placeholder:text-charcoal-light/25 focus:outline-none focus:border-gold/30 transition-all duration-500"
+                />
+                <button
+                  type="submit"
+                  disabled={footerSubmitting}
+                  className="bg-olive hover:bg-olive-dark text-ivory-light px-3 py-2 border border-olive hover:border-olive-dark transition-all duration-500 disabled:opacity-60 flex-shrink-0"
+                >
+                  {footerSubmitting ? (
+                    <div className="w-3 h-3 border border-ivory-light/30 border-t-ivory-light rounded-full animate-spin" />
+                  ) : (
+                    <Send size={12} />
+                  )}
+                </button>
+              </form>
+            </div>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-16 pt-8 border-t border-gold/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-16 pt-8 border-t border-gold/10 flex flex-col items-center gap-4">
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -129,8 +194,8 @@ export default function Footer() {
             &copy; 2025 Yavanā Pushkar. All rights reserved.
           </motion.p>
           <div className="flex items-center gap-6">
-            <p className="text-charcoal-light/20 text-xs font-sans font-light tracking-wider">
-              Crafted with stillness
+            <p className="text-charcoal-light/15 text-[10px] font-sans font-light tracking-[0.3em] uppercase italic">
+              Designed with stillness
             </p>
             {/* Back to top button */}
             <button

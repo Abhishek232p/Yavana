@@ -33,3 +33,9 @@ model JournalPost {
   published Boolean  @default(true)
   createdAt DateTime @default(now())
 }
+
+model Newsletter {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  subscribedAt DateTime @default(now())
+}

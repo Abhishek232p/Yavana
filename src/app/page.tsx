@@ -16,6 +16,8 @@ import Footer from '@/components/yavana/Footer';
 import ReservationModal from '@/components/yavana/ReservationModal';
 import AmbientPlayer from '@/components/yavana/AmbientPlayer';
 import PageLoader from '@/components/yavana/PageLoader';
+import LuxuryCursor from '@/components/yavana/LuxuryCursor';
+import NewsletterSection from '@/components/yavana/NewsletterSection';
 
 export default function Home() {
   const [reservationOpen, setReservationOpen] = useState(false);
@@ -37,6 +39,9 @@ export default function Home() {
     <div className="min-h-screen flex flex-col bg-ivory-light">
       {/* Page loader overlay */}
       <PageLoader />
+
+      {/* Luxury cursor effect */}
+      <LuxuryCursor />
 
       {/* Scroll progress indicator with subtle glow */}
       <div
@@ -85,6 +90,8 @@ export default function Home() {
         <div style={{ animation: 'section-fade-in 1s ease-out' }}>
           <LocationSection />
         </div>
+
+        <NewsletterSection />
 
         <ReservationCTA onReserveClick={() => setReservationOpen(true)} />
       </main>

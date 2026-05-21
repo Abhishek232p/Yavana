@@ -57,8 +57,8 @@ export default function ReservationCTA({ onReserveClick }: ReservationCTAProps) 
       className="relative py-32 md:py-44 overflow-hidden mouse-glow"
       style={{ '--mouse-x': mousePos.x, '--mouse-y': mousePos.y } as React.CSSProperties}
     >
-      {/* Warm gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-ivory-light via-ivory to-limestone" />
+      {/* Warm gradient background with slow animated drift */}
+      <div className="absolute inset-0 bg-gradient-to-b from-ivory-light via-ivory to-limestone animate-warm-gradient" />
       <div className="absolute inset-0 cinematic-gradient-warm" />
 
       {/* Warm radial gradient spotlight */}
@@ -101,15 +101,15 @@ export default function ReservationCTA({ onReserveClick }: ReservationCTAProps) 
           {/* Concentric ripple rings */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <div
-              className="absolute w-20 h-20 rounded-full border border-gold/20"
+              className="absolute w-24 h-24 rounded-full border border-gold/25"
               style={{ animation: 'ripple 3s ease-out infinite', animationDelay: '0s' }}
             />
             <div
-              className="absolute w-20 h-20 rounded-full border border-gold/15"
+              className="absolute w-24 h-24 rounded-full border border-gold/20"
               style={{ animation: 'ripple 3s ease-out infinite', animationDelay: '1s' }}
             />
             <div
-              className="absolute w-20 h-20 rounded-full border border-gold/10"
+              className="absolute w-24 h-24 rounded-full border border-gold/15"
               style={{ animation: 'ripple 3s ease-out infinite', animationDelay: '2s' }}
             />
           </div>
