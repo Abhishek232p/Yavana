@@ -55,7 +55,7 @@ export default function StorySection() {
         </motion.div>
 
         {/* Split Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center relative">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 lg:gap-28 items-center relative">
           {/* Left - Doorway Image with warm light leak */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -63,7 +63,7 @@ export default function StorySection() {
             transition={{ duration: 1.2, ease: 'easeOut', delay: 0.2 }}
             className="relative"
           >
-            <div className="arch-shape overflow-hidden shadow-[0_30px_80px_rgba(44,44,44,0.2),0_10px_30px_rgba(44,44,44,0.1)] relative">
+            <div className="arch-shape overflow-hidden shadow-[0_30px_80px_rgba(44,44,44,0.2),0_10px_30px_rgba(44,44,44,0.1),0_0_40px_rgba(196,169,106,0.08)] rounded-lg relative">
               <Image
                 src="/images/story-doorway.png"
                 alt="Pushkar Doorway"
@@ -114,7 +114,7 @@ export default function StorySection() {
             transition={{ duration: 1.2, ease: 'easeOut', delay: 0.4 }}
             className="space-y-8"
           >
-            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-light leading-tight text-charcoal">
+            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-light leading-tight text-charcoal pb-4">
               Built for the people who needed silence.
             </h2>
             <div className="w-16 h-px bg-gold" />

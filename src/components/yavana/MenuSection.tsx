@@ -148,7 +148,7 @@ export default function MenuSection() {
                     ease: 'easeOut',
                     delay: 0.12 * index,
                   }}
-                  className="group cursor-pointer"
+                  className="group cursor-pointer card-tilt"
                 >
                   <div className="relative overflow-hidden rounded-2xl bg-ivory shadow-[0_4px_30px_rgba(44,44,44,0.06)] transition-all duration-700 group-hover:shadow-[0_12px_50px_rgba(44,44,44,0.12)] group-hover:-translate-y-1 warm-shadow">
                     <div className="relative h-52 sm:h-64 lg:h-72 overflow-hidden">
@@ -204,7 +204,7 @@ export default function MenuSection() {
                     ease: 'easeOut',
                     delay: 0.12 * index + 0.4,
                   }}
-                  className="group cursor-pointer"
+                  className="group cursor-pointer card-tilt"
                 >
                   <div className="relative overflow-hidden rounded-2xl bg-ivory shadow-[0_4px_30px_rgba(44,44,44,0.06)] transition-all duration-700 group-hover:shadow-[0_12px_50px_rgba(44,44,44,0.12)] group-hover:-translate-y-1 warm-shadow">
                     <div className="relative h-52 sm:h-64 lg:h-72 overflow-hidden">
@@ -241,7 +241,7 @@ export default function MenuSection() {
         >
           <a
             href="#"
-            className="group inline-flex items-center gap-3 font-serif text-lg text-olive tracking-wide hover:text-gold-dark transition-colors duration-500"
+            className="group inline-flex items-center gap-3 font-serif text-lg text-olive tracking-wide hover:text-gold-dark transition-colors duration-500 btn-press"
             onClick={(e) => e.preventDefault()}
           >
             <span className="relative">

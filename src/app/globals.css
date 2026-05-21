@@ -801,3 +801,100 @@ html {
   background-size: 200% 200%;
   animation: warm-gradient-drift 20s ease infinite;
 }
+
+/* ============================
+   ADDITIONAL KEYFRAMES & UTILITIES (Task 9-c)
+   ============================ */
+
+/* Gift card shimmer */
+@keyframes gift-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-gift-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(196, 169, 106, 0.08) 40%, rgba(196, 169, 106, 0.15) 50%, rgba(196, 169, 106, 0.08) 60%, transparent 100%);
+  background-size: 200% 100%;
+  animation: gift-shimmer 3s ease-in-out infinite;
+}
+
+/* Elegant underline animation for links */
+@keyframes underline-expand {
+  0% { transform: scaleX(0); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: left; }
+}
+
+/* Card tilt effect on hover (3D perspective) */
+.card-tilt {
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform-style: preserve-3d;
+}
+.card-tilt:hover {
+  transform: perspective(800px) rotateY(-2deg) rotateX(1deg) translateY(-4px);
+}
+
+/* Elegant border draw animation */
+@keyframes border-draw {
+  0% { clip-path: inset(0 100% 0 0); }
+  25% { clip-path: inset(0 0 100% 0); }
+  50% { clip-path: inset(0 0 0 100%); }
+  75% { clip-path: inset(100% 0 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
+/* Fade in from left */
+@keyframes fade-in-left {
+  0% { opacity: 0; transform: translateX(-30px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Fade in from right */
+@keyframes fade-in-right {
+  0% { opacity: 0; transform: translateX(30px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Subtle warm glow for dark sections */
+.warm-glow-dark {
+  box-shadow: 0 0 40px rgba(196, 169, 106, 0.05), 0 0 80px rgba(196, 169, 106, 0.03);
+}
+
+/* Gold accent border that draws on scroll */
+.gold-border-animate {
+  position: relative;
+}
+.gold-border-animate::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #C4A96A, transparent);
+  transform: scaleX(0);
+  transition: transform 1s ease-out;
+}
+.gold-border-animate:hover::before {
+  transform: scaleX(1);
+}
+
+/* Premium button press effect */
+.btn-press {
+  transition: all 0.2s ease;
+}
+.btn-press:active {
+  transform: scale(0.97);
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Staggered list animation helper */
+.stagger-item {
+  opacity: 0;
+  animation: gentle-fade-in 0.8s ease-out forwards;
+}
+.stagger-item:nth-child(1) { animation-delay: 0.1s; }
+.stagger-item:nth-child(2) { animation-delay: 0.2s; }
+.stagger-item:nth-child(3) { animation-delay: 0.3s; }
+.stagger-item:nth-child(4) { animation-delay: 0.4s; }
+.stagger-item:nth-child(5) { animation-delay: 0.5s; }
+.stagger-item:nth-child(6) { animation-delay: 0.6s; }

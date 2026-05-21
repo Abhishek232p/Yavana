@@ -160,7 +160,7 @@ export default function ReservationCTA({ onReserveClick }: ReservationCTAProps) 
         >
           <button
             onClick={onReserveClick}
-            className="group relative inline-flex items-center gap-3 bg-olive hover:bg-olive-dark text-ivory-light font-serif tracking-[0.2em] uppercase text-sm px-10 py-5 transition-all duration-700 hover:shadow-[0_8px_40px_rgba(107,123,94,0.3)] animate-breathing-glow"
+            className="group relative inline-flex items-center gap-3 bg-olive hover:bg-olive-dark text-ivory-light font-serif tracking-[0.2em] uppercase text-sm px-10 py-5 transition-all duration-700 hover:shadow-[0_8px_40px_rgba(107,123,94,0.3)] animate-breathing-glow btn-press"
             style={{
               boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.1), inset 0 -1px 2px rgba(255,255,255,0.05), 0 0 20px rgba(196,169,106,0.15), 0 0 60px rgba(107,123,94,0.1)',
             }}

@@ -76,7 +76,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-ivory border-t border-gold/10 linen-texture">
+    <footer className="relative bg-ivory border-t border-gold/10 linen-texture overflow-hidden">
       {/* Decorative arch divider at top */}
       <div className="absolute -top-px left-0 right-0 flex justify-center pointer-events-none overflow-hidden h-8">
         <svg
@@ -94,8 +94,28 @@ export default function Footer() {
         </svg>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 items-start">
+      {/* Decorative lotus watermark */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-[1]">
+        <svg
+          viewBox="0 0 200 200"
+          className="w-[400px] h-[400px] opacity-[0.03]"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <ellipse cx="100" cy="60" rx="25" ry="50" transform="rotate(0 100 100)" fill="#C4A96A" />
+          <ellipse cx="100" cy="60" rx="25" ry="50" transform="rotate(45 100 100)" fill="#C4A96A" />
+          <ellipse cx="100" cy="60" rx="25" ry="50" transform="rotate(90 100 100)" fill="#C4A96A" />
+          <ellipse cx="100" cy="60" rx="25" ry="50" transform="rotate(135 100 100)" fill="#C4A96A" />
+          <ellipse cx="100" cy="60" rx="25" ry="50" transform="rotate(180 100 100)" fill="#C4A96A" />
+          <ellipse cx="100" cy="60" rx="25" ry="50" transform="rotate(225 100 100)" fill="#C4A96A" />
+          <ellipse cx="100" cy="60" rx="25" ry="50" transform="rotate(270 100 100)" fill="#C4A96A" />
+          <ellipse cx="100" cy="60" rx="25" ry="50" transform="rotate(315 100 100)" fill="#C4A96A" />
+          <circle cx="100" cy="100" r="18" fill="#C4A96A" />
+        </svg>
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 items-start">
           {/* Logo & Description */}
           <div className="space-y-5">
             <div className="flex items-center gap-3">
@@ -118,7 +138,7 @@ export default function Footer() {
 
           {/* Navigation Links */}
           <div className="flex flex-col items-start md:items-center">
-            <span className="text-gold text-xs tracking-[0.3em] uppercase font-sans mb-6">
+            <span className="text-gold text-sm tracking-[0.3em] uppercase font-sans mb-6">
               Navigate
             </span>
             <nav className="flex flex-col gap-3">
@@ -127,9 +147,10 @@ export default function Footer() {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="text-charcoal-light/60 text-sm font-sans font-light tracking-wider hover:text-olive-dark transition-colors duration-500"
+                  className="relative text-charcoal-light/60 text-sm font-sans font-light tracking-wider hover:text-olive-dark transition-colors duration-500 group"
                 >
                   {link.label}
+                  <span className="absolute bottom-0 left-0 w-0 h-px bg-gold/50 transition-all duration-500 group-hover:w-full" />
                 </a>
               ))}
             </nav>
@@ -137,7 +158,7 @@ export default function Footer() {
 
           {/* Social & Contact */}
           <div className="flex flex-col items-start md:items-end">
-            <span className="text-gold text-xs tracking-[0.3em] uppercase font-sans mb-6">
+            <span className="text-gold text-sm tracking-[0.3em] uppercase font-sans mb-6">
               Connect
             </span>
             <div className="flex gap-4 mb-6">
@@ -181,10 +202,31 @@ export default function Footer() {
               </form>
             </div>
           </div>
+
+          {/* Opening Hours */}
+          <div className="flex flex-col items-start md:items-center">
+            <span className="text-gold text-sm tracking-[0.3em] uppercase font-sans mb-6">
+              Hours
+            </span>
+            <div className="space-y-2">
+              <div className="flex items-center gap-3">
+                <span className="text-charcoal-light/60 text-sm font-sans font-light tracking-wider">Mon — Fri</span>
+                <span className="w-6 h-px bg-gold/20" />
+                <span className="text-charcoal-light/50 text-sm font-sans font-light">8:00 — 22:00</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="text-charcoal-light/60 text-sm font-sans font-light tracking-wider">Sat — Sun</span>
+                <span className="w-6 h-px bg-gold/20" />
+                <span className="text-charcoal-light/50 text-sm font-sans font-light">9:00 — 23:00</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-16 pt-8 border-t border-gold/10 flex flex-col items-center gap-4">
+        <div className="mt-20 flex flex-col items-center gap-4">
+          {/* Gold decorative line */}
+          <div className="w-24 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent mb-4" />
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

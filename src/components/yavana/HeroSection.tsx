@@ -80,7 +80,8 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.2, ease: 'easeOut', delay: 0.7 }}
-              className="font-serif text-lg sm:text-xl md:text-2xl lg:text-3xl italic text-white/90 mb-8 tracking-wide"
+              className="font-serif text-lg sm:text-xl md:text-2xl lg:text-3xl italic text-white mb-8 tracking-wide"
+              style={{ textShadow: '0 2px 16px rgba(0,0,0,0.5), 0 1px 4px rgba(0,0,0,0.4)' }}
             >
               Where silence becomes an experience.
             </motion.p>
@@ -107,6 +108,7 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.2, ease: 'easeOut', delay: 1.1 }}
               className="flex items-center gap-3 text-white/70 text-sm tracking-[0.3em] uppercase font-sans"
+              style={{ textShadow: '0 1px 8px rgba(0,0,0,0.4), 0 0 2px rgba(0,0,0,0.3)' }}
             >
               <span>Pushkar</span>
               <span className="w-1.5 h-1.5 rounded-full bg-gold" style={{ animation: 'dot-pulse 3s ease-in-out infinite' }} />
@@ -186,14 +188,14 @@ export default function HeroSection() {
         transition={{ duration: 1, delay: 2 }}
         className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 sm:gap-3"
       >
-        <span className="text-white/50 text-[10px] sm:text-xs tracking-[0.3em] uppercase font-sans">
+        <span className="text-white/50 text-xs sm:text-sm tracking-[0.3em] uppercase font-sans">
           Scroll
         </span>
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <ChevronDown className="text-white/50" size={18} />
+          <ChevronDown className="text-white/50" size={22} />
         </motion.div>
       </motion.div>
     </section>

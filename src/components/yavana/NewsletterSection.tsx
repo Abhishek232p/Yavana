@@ -102,7 +102,7 @@ export default function NewsletterSection() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-olive hover:bg-olive-dark text-ivory-light px-6 py-3.5 border border-olive hover:border-olive-dark transition-all duration-500 disabled:opacity-60 flex items-center gap-2 flex-shrink-0"
+                  className="bg-olive hover:bg-olive-dark text-ivory-light px-6 py-3.5 border border-olive hover:border-olive-dark transition-all duration-500 disabled:opacity-60 flex items-center gap-2 flex-shrink-0 btn-press"
                 >
                   {isSubmitting ? (
                     <div className="w-4 h-4 border border-ivory-light/30 border-t-ivory-light rounded-full animate-spin" />

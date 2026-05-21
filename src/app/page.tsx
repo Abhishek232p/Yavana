@@ -18,6 +18,10 @@ import AmbientPlayer from '@/components/yavana/AmbientPlayer';
 import PageLoader from '@/components/yavana/PageLoader';
 import LuxuryCursor from '@/components/yavana/LuxuryCursor';
 import NewsletterSection from '@/components/yavana/NewsletterSection';
+import TestimonialsSection from '@/components/yavana/TestimonialsSection';
+import FAQSection from '@/components/yavana/FAQSection';
+import WhatsAppButton from '@/components/yavana/WhatsAppButton';
+import GiftCardSection from '@/components/yavana/GiftCardSection';
 
 export default function Home() {
   const [reservationOpen, setReservationOpen] = useState(false);
@@ -88,7 +92,20 @@ export default function Home() {
 
         <div className="section-divider" />
         <div style={{ animation: 'section-fade-in 1s ease-out' }}>
+          <TestimonialsSection />
+        </div>
+
+        <div style={{ animation: 'section-fade-in 1s ease-out' }}>
+          <GiftCardSection />
+        </div>
+
+        <div className="section-divider" />
+        <div style={{ animation: 'section-fade-in 1s ease-out' }}>
           <LocationSection />
+        </div>
+
+        <div style={{ animation: 'section-fade-in 1s ease-out' }}>
+          <FAQSection />
         </div>
 
         <NewsletterSection />
@@ -104,6 +121,7 @@ export default function Home() {
         onOpenChange={setReservationOpen}
       />
       <AmbientPlayer />
+      <WhatsAppButton />
     </div>
   );
 }

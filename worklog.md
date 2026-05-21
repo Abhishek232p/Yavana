@@ -423,3 +423,227 @@ Stage Summary:
   5. Create an admin panel for reservations/newsletter management
   6. Add accessibility audit (ARIA, keyboard nav, focus management)
   7. Consider adding a video hero background option
+
+---
+Task ID: 9-b
+Agent: Main
+Task: Create 3 new feature components (TestimonialsSection, FAQSection, WhatsAppButton)
+
+Work Log:
+
+1. **TestimonialsSection.tsx** — Luxury testimonials section:
+   - Section id="testimonials" with bg-ivory background
+   - "VOICES" label in gold with tracking-[0.4em] uppercase
+   - "Moments Remembered" heading in Cormorant Garamond, text-5xl/6xl/7xl, font-light
+   - 4 testimonial cards in responsive 2x2 grid (1 column on mobile)
+   - Each card: glass-warm styling with candlelight animation
+   - Gold left curly quote marks (4xl serif), italic quote text, olive-dark author names, gold/60 detail text with tracking-[0.2em] uppercase
+   - Decorative gold line divider between heading and cards (scaleX animation)
+   - Framer-motion staggered entrance animations (0.2s stagger between cards)
+
+2. **FAQSection.tsx** — Luxury FAQ accordion section:
+   - Section id="faq" with bg-ivory-light background
+   - "QUESTIONS" label in gold, "Before You Arrive" heading in Cormorant Garamond
+   - Uses shadcn Accordion component (single collapsible mode)
+   - Custom styled triggers: font-serif text-lg text-charcoal, gold left border on hover, custom gold ChevronDown icon that rotates on open
+   - Content: font-sans text-charcoal-light/70, text-sm, font-light, leading-relaxed, gold left border accent
+   - Gold divider lines between items (border-gold/20)
+   - 6 FAQ items with all specified data
+
+3. **WhatsAppButton.tsx** — Floating WhatsApp chat button:
+   - Fixed position bottom-6 right-6, z-40
+   - Circular button (#25D366 olive-green background) with WhatsApp SVG icon in white
+   - Initial pulse animation on load (2 repeats over 4 seconds to draw attention)
+   - Subtle breathing glow animation (box-shadow cycles green)
+   - Hover: scale up to 1.1, show "Chat with us" tooltip with arrow
+   - Links to wa.me/919876543210 with pre-filled message
+   - Opens in new tab, 44px+ touch target, spring entrance animation after 2s delay
+
+4. **Updated page.tsx**:
+   - TestimonialsSection placed between SocialSection and LocationSection
+   - FAQSection placed between LocationSection and NewsletterSection
+   - WhatsAppButton placed at bottom alongside AmbientPlayer and ReservationModal
+   - All sections wrapped with section-fade-in animation and section dividers
+
+Stage Summary:
+- 3 new components created with luxury design language matching existing site
+- ESLint clean, dev server compiling successfully
+- Testimonials section adds social proof with elegant glass-warm cards
+- FAQ section provides practical info with custom-styled accordion
+- WhatsApp button enables direct customer communication channel
+
+---
+Task ID: 9-a
+Agent: Main
+Task: Fix VLM-identified issues in Hero + Navbar + Story + Footer
+
+Work Log:
+
+**HeroSection.tsx — Text Readability Improvements:**
+- Changed tagline from text-white/90 to text-white with stronger shadow (0 2px 16px rgba(0,0,0,0.5))
+- Added subtle text-shadow to Pushkar/Cafe/Sanctuary subtitle (0 1px 8px rgba(0,0,0,0.4))
+- Enlarged scroll indicator: text-[10px] to text-xs, ChevronDown 18 to 22
+- All changes preserve shimmer gradient, dot-pulse, parallax effects
+
+**Navbar.tsx — Hero Visibility Fix:**
+- YAVANA logo: #2C2C2C to rgba(255,255,255,0.9) when not scrolled
+- Nav links: #2C2C2C to rgba(255,255,255,0.8) when not scrolled
+- Hamburger icon: #2C2C2C to rgba(255,255,255,0.9) when not scrolled
+- Reserve button: transparent bg + white border when not scrolled, olive solid when scrolled
+- Nav hover: dynamic onMouseEnter/onMouseLeave for both states
+- All scrolled states remain unchanged
+
+**StorySection.tsx — Spacing & Depth:**
+- Grid gap: gap-16 lg:gap-24 to gap-20 lg:gap-28
+- Added pb-4 to heading for breathing room
+- Added rounded-lg + warm gold shadow to doorway image
+
+**Footer.tsx — Premium Upgrade:**
+- Decorative lotus SVG watermark (3% opacity) in background
+- Grid: 3 to 4 columns for Opening Hours section
+- Section headers: text-xs to text-sm
+- Footer link hover: underline animation (gold line grows from left)
+- Added Opening Hours (Mon-Fri 8-22, Sat-Sun 9-23)
+- Copyright: elegant gold decorative line instead of border-t
+- Increased padding to py-20 md:py-24, mt-20
+
+Stage Summary:
+- Hero text more readable with stronger shadows
+- Navbar white on dark hero, dark when scrolled
+- Story section more spacious with depth
+- Footer premium upgrade with watermark, hours, underline animations
+- ESLint clean, dev server compiling successfully
+
+---
+Task ID: 9-c
+Agent: Main
+Task: Create Gift Card Section + Advanced Styling Polish
+
+Work Log:
+
+1. **GiftCardSection.tsx** — Luxury gift card & private events section:
+   - Section id="gifts" with charcoal (#2C2C2C) background — dark cinematic aesthetic
+   - "GIFTS & GATHERINGS" label in gold/60, tracking-[0.4em] uppercase, text-xs
+   - "Share the Stillness" heading in Cormorant Garamond, text-5xl/6xl/7xl, font-light, text-ivory
+   - Subtitle in ivory/50, font-sans, font-light
+   - Two side-by-side cards (stacked on mobile via grid-cols-1 md:grid-cols-2):
+
+   **Card 1: "The Gift of Stillness"** (Gift Card)
+   - Arch-shaped card top (arch-shape class)
+   - Glass-warm bg with gold-border-glow
+   - Custom gift box with bow SVG icon (48x48)
+   - Title: font-serif text-2xl text-charcoal
+   - Description in charcoal-light/70, font-sans, text-sm, font-light
+   - Two sub-items with gold dot bullets (1.5px bg-gold/60 circles)
+   - CTA: "Purchase Gift Card" — olive bg, font-serif, tracking-[0.15em] uppercase, btn-press
+
+   **Card 2: "Private Gatherings"** (Events)
+   - Arch-shaped card top, glass-warm + gold-border-glow
+   - Custom lantern/candle SVG icon with flame and light rays
+   - Title: "Private Gatherings" in font-serif text-2xl text-charcoal
+   - Description in charcoal-light/70
+   - Two sub-items with gold dot bullets
+   - CTA: "Enquire Now" — transparent bg with gold border, font-serif, tracking-[0.15em] uppercase, btn-press
+
+   - Framer-motion staggered entrance: Card 1 slides from left (x: -30), Card 2 from right (x: 30), 0.2s stagger
+   - 16 floating gold particles in background (particle-float animation)
+   - Subtle animated gradient overlay (warm-gradient-drift 25s)
+   - Gift shimmer effect on both cards (animate-gift-shimmer)
+   - card-tilt class for 3D perspective hover on both cards
+
+2. **globals.css** — 10+ new keyframes and utility classes:
+   - gift-shimmer: Background-position sweep for gift card shimmer effect
+   - .animate-gift-shimmer: Gold gradient shimmer with 3s infinite animation
+   - underline-expand: ScaleX from left expansion for links
+   - .card-tilt: 3D perspective hover effect (rotateY(-2deg) rotateX(1deg) translateY(-4px))
+   - border-draw: Clip-path inset animation for border draw effect
+   - fade-in-left / fade-in-right: Directional fade entrance animations
+   - .warm-glow-dark: Subtle gold box-shadow for dark sections
+   - .gold-border-animate: Gold top border that draws on hover (::before pseudo-element)
+   - .btn-press: Premium button press effect (scale(0.97) + inset shadow on :active)
+   - .stagger-item: Staggered list animation helper with nth-child delays (0.1s–0.6s)
+
+3. **page.tsx** — Added GiftCardSection:
+   - Imported GiftCardSection component
+   - Placed between TestimonialsSection and LocationSection
+   - Wrapped with section-fade-in animation
+
+4. **Style Enhancements on existing components:**
+
+   **MenuSection.tsx:**
+   - Added `card-tilt` class to both drink and food menu card outer divs (group cursor-pointer → group cursor-pointer card-tilt)
+   - Added `btn-press` class to "View Full Menu" link for tactile press feedback
+
+   **ReservationCTA.tsx:**
+   - Added `btn-press` class to "Reserve Experience" button for tactile press feedback
+
+   **NewsletterSection.tsx:**
+   - Added `btn-press` class to submit button for tactile press feedback
+
+Stage Summary:
+- New GiftCardSection with luxury gift card & private events cards on dark charcoal background
+- 10+ new CSS animations and utility classes for advanced styling effects
+- 3 existing components enhanced with card-tilt and btn-press interactions
+- ESLint clean, dev server compiling successfully (136-337ms)
+- Site section order: Hero → Story → Menu → Atmosphere → Space → Rooftop → Journal → Social → Testimonials → **Gifts** → Location → FAQ → Newsletter → ReservationCTA
+
+---
+Task ID: 10
+Agent: Main (Cron Review Round 3)
+Task: QA Testing, Bug Fixes, Styling Improvements, and New Features
+
+Work Log:
+
+**QA Testing Phase:**
+- Read worklog.md (588 lines, 9+ development phases completed)
+- Lint check: Clean ✅
+- Dev server: Compiling successfully (136-337ms)
+- Agent-browser visual QA: Screenshots taken of hero, mid, atmosphere, rooftop, journal, bottom sections
+- VLM visual assessment across all sections:
+  - Hero: 7/10 → Identified text readability issues, navbar invisible on dark background
+  - Mid-section: 7/10 → Spacing, typography contrast needs work
+  - Bottom/Footer: 8/10 → Good premium feel after enhancements
+  - No critical JavaScript errors found
+  - No page errors detected
+
+**Bug Fixes (VLM-identified issues):**
+1. Hero text readability — Tagline changed from text-white/90 to text-white with stronger shadow
+2. Navbar invisible on hero — Logo/nav changed to white/light colors when not scrolled
+3. Story section spacing — Increased grid gap, added heading padding
+4. Footer premium upgrade — Added lotus watermark, opening hours, underline animations
+
+**New Features Implemented:**
+1. **TestimonialsSection.tsx** — "Moments Remembered" with 4 luxury testimonial cards, glass-warm + candlelight animation, staggered entrance
+2. **FAQSection.tsx** — "Before You Arrive" with shadcn Accordion, 6 FAQ items, gold accents, custom styling
+3. **WhatsAppButton.tsx** — Floating green WhatsApp button with pulse animation, tooltip, opens chat
+4. **GiftCardSection.tsx** — "Share the Stillness" with gift card + private events cards on dark charcoal background, floating particles, card-tilt
+
+**Styling Enhancements:**
+- 10+ new CSS keyframes and utility classes added (gift-shimmer, card-tilt, btn-press, fade-in-left/right, warm-glow-dark, gold-border-animate, stagger-item)
+- MenuSection: card-tilt 3D hover on menu cards, btn-press on View Full Menu
+- ReservationCTA: btn-press on Reserve Experience button
+- NewsletterSection: btn-press on submit button
+- Navbar: White text on dark hero, dark text when scrolled — adaptive visibility
+- Footer: Lotus SVG watermark, 4-column layout with Opening Hours, underline animations on links
+
+Stage Summary:
+- **Current project status**: Feature-rich ultra-premium luxury café website with 20+ components
+- **Quality rating**: 8/10 (VLM final assessment on footer/bottom)
+- **Total sections**: 14 ordered sections + Navbar + Footer + 5 floating/modal components
+- **Components**: Navbar, Hero, Story, Menu, Atmosphere, Space, Rooftop, Journal, Social, Testimonials, GiftCard, Location, FAQ, Newsletter, ReservationCTA, Footer, ReservationModal, AmbientPlayer, PageLoader, LuxuryCursor, WhatsAppButton, JournalModal, LuxuryImage
+- **APIs**: /api/reservations, /api/journal, /api/journal/[slug], /api/newsletter
+- **CSS animations**: 50+ keyframes + 25+ utility classes
+- **Unresolved issues/risks**:
+  - Newsletter API uses raw SQL workaround for Prisma HMR caching
+  - Custom cursor may impact performance on low-end devices
+  - LuxuryImage component not applied to all image instances
+  - Could add dark mode toggle
+  - Could create admin dashboard
+  - Could add video hero background option
+- **Priority recommendations for next phase**:
+  1. Apply LuxuryImage blur loading across all sections
+  2. Add 3D tilt/parallax to Space section
+  3. Performance optimization (lazy loading, image compression)
+  4. Admin dashboard for reservations/newsletter management
+  5. Accessibility audit (ARIA, keyboard nav, focus management)
+  6. Dark mode toggle implementation

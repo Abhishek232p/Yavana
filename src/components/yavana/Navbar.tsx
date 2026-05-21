@@ -123,7 +123,7 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
           </div>
           <span
             className="font-serif text-lg sm:text-2xl tracking-[0.25em] font-medium transition-all duration-500 group-hover:drop-shadow-[0_0_8px_rgba(196,169,106,0.15)]"
-            style={{ color: isScrolled ? '#4A5640' : '#2C2C2C' }}
+            style={{ color: isScrolled ? '#4A5640' : 'rgba(255,255,255,0.9)' }}
           >
             YAVANĀ
           </span>
@@ -139,8 +139,10 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="nav-underline-center relative text-sm tracking-[0.15em] uppercase font-sans font-light transition-colors duration-500 hover:text-olive-dark"
-                style={{ color: isScrolled ? '#4A4A4A' : '#2C2C2C' }}
+                className="nav-underline-center relative text-sm tracking-[0.15em] uppercase font-sans font-light transition-colors duration-500"
+                style={{ color: isScrolled ? '#4A4A4A' : 'rgba(255,255,255,0.8)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = isScrolled ? '#3A4A32' : 'rgba(255,255,255,1)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = isScrolled ? '#4A4A4A' : 'rgba(255,255,255,0.8)'; }}
               >
                 {link.label}
                 {/* Tiny gold dot indicator for active section */}
@@ -158,7 +160,11 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
         <div className="flex items-center gap-4">
           <Button
             onClick={onReserveClick}
-            className="hidden sm:flex bg-olive hover:bg-olive-dark text-ivory-light font-serif tracking-[0.15em] uppercase text-xs px-6 py-3 rounded-none transition-all duration-500 hover:shadow-[0_4px_20px_rgba(107,123,94,0.3)]"
+            className={`hidden sm:flex font-serif tracking-[0.15em] uppercase text-xs px-6 py-3 rounded-none transition-all duration-500 ${
+              isScrolled
+                ? 'bg-olive hover:bg-olive-dark text-ivory-light hover:shadow-[0_4px_20px_rgba(107,123,94,0.3)]'
+                : 'bg-transparent border-2 border-white/70 text-white hover:bg-white/10 hover:border-white'
+            }`}
           >
             Reserve Table
           </Button>
@@ -168,7 +174,7 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
             <SheetTrigger asChild>
               <button
                 className="lg:hidden p-2 transition-colors duration-300"
-                style={{ color: isScrolled ? '#4A5640' : '#2C2C2C' }}
+                style={{ color: isScrolled ? '#4A5640' : 'rgba(255,255,255,0.9)' }}
                 aria-label="Open menu"
               >
                 <Menu size={24} />
