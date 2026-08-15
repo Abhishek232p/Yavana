@@ -12,12 +12,10 @@ interface NavbarProps {
 }
 
 const navLinks = [
-  { label: 'Story', href: '#story' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Menu', href: '#menu' },
-  { label: 'Space', href: '#space' },
-  { label: 'Journal', href: '#journal' },
-  { label: 'Visit', href: '#visit' },
+  { label: 'Home', href: '/' },
+  { label: 'Menu', href: '/menu' },
+  { label: 'Space', href: '/space' },
+  { label: 'Visit', href: '/visit' },
 ];
 
 export default function Navbar({ onReserveClick }: NavbarProps) {

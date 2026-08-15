@@ -48,17 +48,4 @@ export async function POST(request: NextRequest) {
   }
 }
 
-export async function GET() {
-  try {
-    const reservations = await db.reservation.findMany({
-      orderBy: { createdAt: 'desc' },
-    });
-    return NextResponse.json({ reservations });
-  } catch (error) {
-    console.error('Fetch reservations error:', error);
-    return NextResponse.json(
-      { message: 'Failed to fetch reservations' },
-      { status: 500 }
-    );
-  }
-}
+// The unprotected GET route has been removed for security reasons (A01 Broken Access Control).

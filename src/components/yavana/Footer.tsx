@@ -259,9 +259,18 @@ export default function Footer() {
           >
             &copy; 2025 YAVANĀ Pushkar. All rights reserved.
           </motion.p>
-          <div className="flex items-center gap-6">
-            <p className="text-charcoal-light/15 text-[10px] font-sans font-light tracking-[0.3em] uppercase italic">
-              Designed with stillness
+          <div className="flex flex-col items-center gap-4 mt-6">
+            <div className="flex items-center gap-6">
+              <a href="/invest" className="text-charcoal-light/40 hover:text-gold text-[10px] font-sans tracking-widest uppercase transition-colors">
+                Investment & Partnership
+              </a>
+              <span className="text-gold/20">•</span>
+              <a href="/privacy" className="text-charcoal-light/40 hover:text-gold text-[10px] font-sans tracking-widest uppercase transition-colors">
+                Privacy
+              </a>
+            </div>
+            <p className="text-charcoal-light/30 text-[10px] font-sans font-light tracking-widest uppercase">
+              A Project by <a href="https://www.kavitt.co.in/" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">KAVITT Consulting</a>
             </p>
           </div>
         </div>
