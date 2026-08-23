@@ -17,10 +17,10 @@ export default function StorySection() {
             className="relative h-[600px] w-full rounded-sm overflow-hidden"
           >
             <Image
-              src="/images/story_sketch.jpg"
+              src="/images/story-doorway.png"
               alt="YAVANĀ Courtyard"
               fill
-              className="object-cover object-center transition-transform duration-[1500ms] hover:scale-105"
+              className="object-cover"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
           </motion.div>

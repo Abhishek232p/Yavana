@@ -7,7 +7,7 @@ import ImageLightbox from '@/components/yavana/ImageLightbox';
 
 const atmospheres = [
   {
-    image: '/images/atmosphere_reading.jpg',
+    image: '/images/atmosphere-reading.png',
     title: 'The Reading Corner',
     description: 'Soft lamplight falls on worn pages. Time dissolves into story.',
   },
@@ -17,7 +17,7 @@ const atmospheres = [
     description: 'Where ideas breathe. Screens glow gently under warm arches.',
   },
   {
-    image: '/images/atmosphere_candle.jpg',
+    image: '/images/atmosphere-candle.png',
     title: 'The Evening Glow',
     description: 'Candlelight transforms stone into gold. The space becomes a whisper.',
   },
@@ -117,7 +117,7 @@ export default function AtmosphereSection() {
               className="group relative"
             >
               {/* Glass warm card with candlelight animation */}
-              <div className="glass-warm rounded-3xl overflow-hidden transition-all duration-[1200ms] hover:rotate-1 hover:-translate-y-2 hover:shadow-[0_24px_80px_rgba(196,169,106,0.25)] animate-candlelight">
+              <div className="glass-warm rounded-3xl overflow-hidden transition-all duration-700 group-hover:shadow-[0_16px_60px_rgba(196,169,106,0.15)] animate-candlelight">
                 {/* Image */}
                 <div
                   className="relative h-72 sm:h-80 overflow-hidden cursor-pointer"
@@ -131,7 +131,7 @@ export default function AtmosphereSection() {
                     src={atmosphere.image}
                     alt={atmosphere.title}
                     fill
-                    className="object-cover object-center transition-transform duration-[1500ms] group-hover:scale-110"
+                    className="object-cover transition-transform duration-1000 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
                   {/* Warm amber glow overlay */}

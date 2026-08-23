@@ -20,11 +20,11 @@ export default function HeroSection() {
       {/* Background Image with minimal Parallax */}
       <motion.div className="absolute inset-0" style={{ y: bgY }}>
         <Image
-          src="/images/hero_sketch.jpg"
+          src="/images/hero.png"
           alt="YAVANĀ Café Interior"
           fill
           priority
-          className="object-cover object-center"
+          className="object-cover"
           sizes="100vw"
         />
         {/* Simple darkening overlay for text readability */}
