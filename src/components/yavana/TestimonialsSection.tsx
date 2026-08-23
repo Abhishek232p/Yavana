@@ -12,7 +12,7 @@ const testimonials = [
   },
   {
     quote:
-      "This is the only place here where you can hear yourself think. And that's the most luxurious thing.",
+      "This is the only place in Pushkar where you can hear yourself think. And that's the most luxurious thing.",
     author: 'James R.',
     detail: 'London',
   },

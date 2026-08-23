@@ -49,7 +49,7 @@ const seasonalItems = [
   },
   {
     name: 'Evening Jasmine Tea',
-    description: 'Hand-picked local jasmine, brewed in a clay pot with honey and lemon balm.',
+    description: 'Hand-picked Pushkar jasmine, brewed in a clay pot with honey and lemon balm.',
     price: '₹280',
     icon: (
       <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -120,20 +120,20 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-charcoal-light/50 text-sm font-sans font-light leading-relaxed max-w-xs">
-              A hidden sanctuary café. Where silence becomes an
+              A hidden sanctuary café in Pushkar. Where silence becomes an
               experience and time moves at the pace of breath.
             </p>
             {/* Address & Phone */}
             <div className="space-y-1.5 pt-1">
               <p className="text-charcoal-light/40 text-xs font-sans font-light leading-relaxed">
-                Near Brahma Temple,<br />
+                Near Brahma Temple, Old Pushkar,<br />
                 Rajasthan 305022
               </p>
               <a
-                href="mailto:hello@yavana.com"
+                href="tel:+919876543210"
                 className="text-charcoal-light/40 text-xs font-sans font-light hover:text-gold/60 transition-colors duration-500"
               >
-                hello@yavana.com
+                +91 98765 43210
               </a>
             </div>
           </div>
@@ -176,7 +176,7 @@ export default function Footer() {
               ))}
             </div>
             <p className="text-charcoal-light/40 text-xs font-sans font-light mb-6">
-                hello@yavana.com
+              hello@yavanapushkar.com
             </p>
             {/* Compact Newsletter */}
             <div className="w-full max-w-xs">
@@ -255,22 +255,13 @@ export default function Footer() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1.5, delay: 0.5 }}
-            className="text-charcoal-light/20 text-[10px] font-sans font-light uppercase tracking-widest"
+            className="text-charcoal-light/30 text-xs font-sans font-light tracking-wider"
           >
-            &copy; 2025 YAVANĀ. All rights reserved.
+            &copy; 2025 YAVANĀ Pushkar. All rights reserved.
           </motion.p>
-          <div className="flex flex-col items-center gap-4 mt-6">
-            <div className="flex items-center gap-6">
-              <a href="/invest" className="text-charcoal-light/40 hover:text-gold text-[10px] font-sans tracking-widest uppercase transition-colors">
-                Investment & Partnership
-              </a>
-              <span className="text-gold/20">•</span>
-              <a href="/privacy" className="text-charcoal-light/40 hover:text-gold text-[10px] font-sans tracking-widest uppercase transition-colors">
-                Privacy
-              </a>
-            </div>
-            <p className="text-charcoal-light/30 text-[10px] font-sans font-light tracking-widest uppercase">
-              A Project by <a href="https://www.kavitt.co.in/" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">KAVITT Consulting</a>
+          <div className="flex items-center gap-6">
+            <p className="text-charcoal-light/15 text-[10px] font-sans font-light tracking-[0.3em] uppercase italic">
+              Designed with stillness
             </p>
           </div>
         </div>

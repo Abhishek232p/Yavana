@@ -18,25 +18,28 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "YAVANĀ",
+  title: "YAVANĀ Pushkar — Where Silence Becomes an Experience",
   description:
-    "A quiet courtyard café. Coffee, fresh food, and thick stone walls.",
+    "A hidden sanctuary café in Pushkar. Spiritual minimalism meets European aesthetics. Step into stillness.",
   keywords: [
     "YAVANA",
+    "Pushkar",
     "Café",
-    "Coffee",
-    "Roastery",
-    "Food",
-    "Rajasthan",
+    "Sanctuary",
+    "Spiritual",
+    "Minimalism",
+    "Luxury",
+    "Rooftop",
+    "Slow Living",
   ],
-  authors: [{ name: "YAVANĀ" }],
+  authors: [{ name: "YAVANĀ Pushkar" }],
   icons: {
     icon: "/lotus-icon.png",
   },
   openGraph: {
-    title: "YAVANĀ",
+    title: "YAVANĀ Pushkar — Where Silence Becomes an Experience",
     description:
-      "A quiet courtyard café. Coffee, fresh food, and thick stone walls.",
+      "A hidden sanctuary café in Pushkar. Spiritual minimalism meets European aesthetics.",
     type: "website",
   },
 };
@@ -51,43 +54,6 @@ export default function RootLayout({
       <body
         className={`${cormorant.variable} ${inter.variable} antialiased bg-background text-foreground`}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "CafeOrCoffeeShop",
-              "name": "YAVANĀ",
-              "image": "https://yavana.vercel.app/images/space-arch.jpg",
-              "description": "A quiet courtyard café. Coffee, fresh food, and thick stone walls.",
-              "url": "https://yavana.vercel.app",
-              "telephone": "+91 73879 49950",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Brahma Temple Road",
-                "addressRegion": "Rajasthan",
-                "postalCode": "305022",
-                "addressCountry": "IN"
-              },
-              "openingHoursSpecification": [
-                {
-                  "@type": "OpeningHoursSpecification",
-                  "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                  "opens": "08:00",
-                  "closes": "22:00"
-                },
-                {
-                  "@type": "OpeningHoursSpecification",
-                  "dayOfWeek": ["Saturday", "Sunday"],
-                  "opens": "09:00",
-                  "closes": "23:00"
-                }
-              ],
-              "priceRange": "₹₹",
-              "menu": "https://yavana.vercel.app/menu"
-            })
-          }}
-        />
         {children}
         <Toaster />
       </body>
