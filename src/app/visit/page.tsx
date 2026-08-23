@@ -4,14 +4,14 @@ import LocationSection from '@/components/yavana/LocationSection';
 import FAQSection from '@/components/yavana/FAQSection';
 
 export const metadata = {
-  title: 'Visit | YAVANĀ Pushkar',
-  description: 'Find us in Pushkar. Hours, directions, and frequently asked questions.',
+  title: 'Visit | YAVANĀ',
+  description: 'Find us here. Hours, directions, and frequently asked questions.',
 };
 
 export default function VisitPage() {
   return (
     <div className="min-h-screen flex flex-col bg-ivory-light">
-      <Navbar onReserveClick={() => {}} />
+      <Navbar />
       <main className="flex-1 pt-24 pb-20">
         <LocationSection />
         <FAQSection />

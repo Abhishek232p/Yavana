@@ -81,8 +81,8 @@ export default function LocationSection() {
           >
             <div className="relative h-64 sm:h-80 rounded-3xl overflow-hidden">
               <Image
-                src="/images/pushkar-street.png"
-                alt="Pushkar Street"
+                src="/images/street.png"
+                alt="Street View"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -92,7 +92,7 @@ export default function LocationSection() {
             <div className="relative h-48 sm:h-56 rounded-3xl overflow-hidden">
               <Image
                 src="/images/location-evening.png"
-                alt="Pushkar Evening"
+                alt="Evening View"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -109,7 +109,7 @@ export default function LocationSection() {
             className="space-y-10"
           >
             <p className="text-charcoal-light text-lg leading-relaxed font-sans font-light">
-              Through the winding lanes of old Pushkar, past the flower sellers
+              Through the winding lanes, past the flower sellers
               and the temple steps, past the sound of evening aarti rising from
               the ghats — there is a doorway. An arched doorway, weathered by
               time, marked only by a small lotus carved in stone above the
@@ -139,10 +139,10 @@ export default function LocationSection() {
                 <MapPin className="w-5 h-5 text-gold mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-charcoal text-sm font-sans">
-                    Near Brahma Temple, Old Pushkar
+                    Near Brahma Temple
                   </p>
                   <p className="text-charcoal-light/60 text-sm font-sans font-light mt-1">
-                    Pushkar, Rajasthan 305022, India
+                    Rajasthan 305022, India
                   </p>
                 </div>
               </div>
@@ -188,10 +188,10 @@ export default function LocationSection() {
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="text-center">
                   <MapPin className="w-8 h-8 text-gold/40 mx-auto mb-3" />
-                  <p className="text-charcoal-light/40 text-sm font-sans font-light">YAVANĀ Pushkar</p>
-                  <p className="text-charcoal-light/25 text-xs font-sans font-light mt-1">Near Brahma Temple, Old Pushkar</p>
+                  <p className="text-charcoal-light/40 text-sm font-sans font-light">YAVANĀ</p>
+                  <p className="text-charcoal-light/25 text-xs font-sans font-light mt-1">Near Brahma Temple</p>
                   <a
-                    href="https://maps.google.com/?q=Pushkar+Rajasthan+India"
+                    href="https://maps.google.com/?q=Rajasthan+India"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 mt-4 text-gold/60 hover:text-gold text-xs tracking-[0.2em] uppercase font-sans transition-colors duration-500"

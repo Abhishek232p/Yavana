@@ -17,10 +17,10 @@ const journals = [
   },
   {
     date: 'November 2024',
-    title: 'Pushkar After Dark',
-    slug: 'pushkar-after-dark',
+    title: 'After Dark',
+    slug: 'after-dark',
     excerpt:
-      'When the tourists leave and the temple bells quiet, Pushkar reveals its truest self. A guide to the night.',
+      'When the tourists leave and the temple bells quiet, the city reveals its truest self. A guide to the night.',
     readTime: '4 min read',
   },
   {

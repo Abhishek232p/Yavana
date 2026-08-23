@@ -92,7 +92,7 @@ export default function SocialSection() {
           className="text-center mb-20 md:mb-28"
         >
           <span className="text-gold/60 text-xs tracking-[0.4em] uppercase font-sans">
-            @yavanapushkar
+            @yavana
           </span>
           <h2 className="font-serif text-5xl md:text-6xl lg:text-7xl font-light text-ivory mt-6">
             Moments at YAVANĀ
@@ -158,7 +158,7 @@ export default function SocialSection() {
           className="text-center mt-16"
         >
           <a
-            href="https://instagram.com/yavanapushkar"
+            href="https://instagram.com/yavana"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-xs tracking-[0.3em] uppercase font-sans hover:opacity-80 transition-opacity duration-500"
@@ -170,7 +170,7 @@ export default function SocialSection() {
             }}
           >
             <Instagram size={14} style={{ WebkitTextFillColor: '#C4A96A' }} />
-            Follow the journey @yavanapushkar
+            Follow the journey @yavana
           </a>
         </motion.div>
       </div>

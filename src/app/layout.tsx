@@ -18,12 +18,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "YAVANĀ Pushkar",
+  title: "YAVANĀ",
   description:
-    "A quiet courtyard café in Pushkar. Coffee, fresh food, and thick stone walls.",
+    "A quiet courtyard café. Coffee, fresh food, and thick stone walls.",
   keywords: [
     "YAVANA",
-    "Pushkar",
     "Café",
     "Coffee",
     "Roastery",
@@ -35,9 +34,9 @@ export const metadata: Metadata = {
     icon: "/lotus-icon.png",
   },
   openGraph: {
-    title: "YAVANĀ Pushkar",
+    title: "YAVANĀ",
     description:
-      "A quiet courtyard café in Pushkar. Coffee, fresh food, and thick stone walls.",
+      "A quiet courtyard café. Coffee, fresh food, and thick stone walls.",
     type: "website",
   },
 };
@@ -58,15 +57,14 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "CafeOrCoffeeShop",
-              "name": "YAVANĀ Pushkar",
+              "name": "YAVANĀ",
               "image": "https://yavana.vercel.app/images/space-arch.jpg",
-              "description": "A quiet courtyard café in Pushkar. Coffee, fresh food, and thick stone walls.",
+              "description": "A quiet courtyard café. Coffee, fresh food, and thick stone walls.",
               "url": "https://yavana.vercel.app",
               "telephone": "+91 73879 49950",
               "address": {
                 "@type": "PostalAddress",
                 "streetAddress": "Brahma Temple Road",
-                "addressLocality": "Pushkar",
                 "addressRegion": "Rajasthan",
                 "postalCode": "305022",
                 "addressCountry": "IN"

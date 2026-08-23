@@ -3,14 +3,14 @@ import Footer from '@/components/yavana/Footer';
 import SectionDivider from '@/components/yavana/SectionDivider';
 
 export const metadata = {
-  title: 'Investment & Partnership | YAVANĀ Pushkar',
+  title: 'Investment & Partnership | YAVANĀ',
   description: 'Business and partnership enquiries for YAVANĀ, a project by KAVITT Consulting.',
 };
 
 export default function InvestPage() {
   return (
     <div className="min-h-screen flex flex-col bg-ivory-light">
-      <Navbar onReserveClick={() => {}} />
+      <Navbar />
 
       <main className="flex-1 pt-32 pb-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -35,7 +35,7 @@ export default function InvestPage() {
               <h2 className="text-2xl font-serif text-charcoal mb-6">The Concept</h2>
               <div className="space-y-4 text-charcoal-light/80 font-sans text-sm font-light leading-relaxed">
                 <p>
-                  YAVANĀ is a premium café and hospitality concept rooted in Pushkar, Rajasthan. Our focus is on delivering exceptional quality through carefully sourced coffee, fresh ingredients, and a highly considered physical space.
+                  YAVANĀ is a premium café and hospitality concept rooted in Rajasthan. Our focus is on delivering exceptional quality through carefully sourced coffee, fresh ingredients, and a highly considered physical space.
                 </p>
                 <p>
                   We are open to conversations regarding strategic hospitality partnerships, brand collaborations, and property expansion opportunities that align with our core values of quiet quality and grounded hospitality.

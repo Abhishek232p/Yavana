@@ -17,10 +17,10 @@ export default function StorySection() {
             className="relative h-[600px] w-full rounded-sm overflow-hidden"
           >
             <Image
-              src="/images/story-doorway.png"
+              src="/images/story_sketch.jpg"
               alt="YAVANĀ Courtyard"
               fill
-              className="object-cover"
+              className="object-cover object-center transition-transform duration-[1500ms] hover:scale-105"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
           </motion.div>
@@ -42,15 +42,15 @@ export default function StorySection() {
             
             <div className="space-y-6 text-charcoal/80 font-serif text-lg leading-relaxed">
               <p>
-                Pushkar is busy. It is loud, vibrant, and constantly moving. 
-                When we built YAVANĀ, we didn't want to compete with the streets outside. 
-                We just wanted to offer a quiet place to sit down.
+                The world demands our constant motion. It is loud, insistent, and perpetually rushing. 
+                When we conceived YAVANĀ, we chose not to echo the noise outside, but to craft its antidote. 
+                We sought to curate a space where time decelerates.
               </p>
               <p>
-                We serve carefully sourced coffee, fresh food, and cold drinks. 
-                The walls are thick stone, the light is soft, and the courtyard 
-                is shaded. Whether you are reading a book for hours or just 
-                stopping by for an espresso, you are welcome here.
+                This courtyard transcends mere hospitality; it is an architectural embrace for the 
+                exhausted mind. We hold a deep psychological conviction that true luxury is not excess, 
+                but the reclamation of silence. Here, a cup of coffee is a meditation, the raw stone walls 
+                ground the spirit, and the act of sitting quietly becomes a profound return to oneself.
               </p>
             </div>
           </motion.div>

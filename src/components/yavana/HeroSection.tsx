@@ -20,11 +20,11 @@ export default function HeroSection() {
       {/* Background Image with minimal Parallax */}
       <motion.div className="absolute inset-0" style={{ y: bgY }}>
         <Image
-          src="/images/hero.png"
+          src="/images/hero_sketch.jpg"
           alt="YAVANĀ Café Interior"
           fill
           priority
-          className="object-cover"
+          className="object-cover object-center"
           sizes="100vw"
         />
         {/* Simple darkening overlay for text readability */}
@@ -52,7 +52,7 @@ export default function HeroSection() {
               transition={{ duration: 0.8, ease: 'easeOut', delay: 0.4 }}
               className="font-serif text-xl sm:text-2xl text-white/90 mb-8 max-w-lg"
             >
-              A quiet courtyard in Pushkar. Good coffee, thick stone walls, and nowhere you need to be.
+              A quiet courtyard. Good coffee, thick stone walls, and nowhere you need to be.
             </motion.p>
 
             <motion.div
@@ -65,7 +65,7 @@ export default function HeroSection() {
               <span className="w-1 h-1 rounded-full bg-gold" />
               <span>Roastery</span>
               <span className="w-1 h-1 rounded-full bg-gold" />
-              <span>Pushkar</span>
+              <span>Sanctuary</span>
             </motion.div>
           </div>
         </div>

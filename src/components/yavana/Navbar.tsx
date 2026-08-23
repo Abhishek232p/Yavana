@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 
 interface NavbarProps {
-  onReserveClick: () => void;
+  onReserveClick?: () => void;
 }
 
 const navLinks = [
@@ -174,7 +174,13 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
         {/* Reserve Button + Mobile Menu */}
         <div className="flex items-center gap-4">
           <Button
-            onClick={onReserveClick}
+            onClick={() => {
+                if (onReserveClick) {
+                  onReserveClick();
+                } else {
+                  window.location.href = '/';
+                }
+              }}
             className={`hidden sm:flex font-serif tracking-[0.15em] uppercase text-xs px-6 py-3 rounded-none transition-all duration-500 ${
               isScrolled
                 ? 'bg-olive hover:bg-olive-dark text-ivory-light hover:shadow-[0_4px_20px_rgba(107,123,94,0.3)]'
@@ -253,9 +259,13 @@ export default function Navbar({ onReserveClick }: NavbarProps) {
                 >
                   <Button
                     onClick={() => {
-                      setMobileOpen(false);
-                      onReserveClick();
-                    }}
+                        setMobileOpen(false);
+                        if (onReserveClick) {
+                          onReserveClick();
+                        } else {
+                          window.location.href = '/';
+                        }
+                      }}
                     className="w-full bg-olive hover:bg-olive-dark text-ivory-light font-serif tracking-[0.15em] uppercase text-sm py-5 rounded-none transition-all duration-500 min-h-[48px]"
                   >
                     Reserve Table

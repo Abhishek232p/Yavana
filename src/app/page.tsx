@@ -8,6 +8,7 @@ import Footer from '@/components/yavana/Footer';
 import ReservationModal from '@/components/yavana/ReservationModal';
 import NewsletterSection from '@/components/yavana/NewsletterSection';
 import SectionDivider from '@/components/yavana/SectionDivider';
+import WhatsAppButton from '@/components/yavana/WhatsAppButton';
 
 export default function Home() {
   const [reservationOpen, setReservationOpen] = useState(false);

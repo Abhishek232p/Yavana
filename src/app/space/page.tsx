@@ -4,14 +4,14 @@ import StorySection from '@/components/yavana/StorySection';
 import SpaceSection from '@/components/yavana/SpaceSection';
 
 export const metadata = {
-  title: 'Space | YAVANĀ Pushkar',
+  title: 'Space | YAVANĀ',
   description: 'Thick stone walls, soft light, and a shaded courtyard.',
 };
 
 export default function SpacePage() {
   return (
     <div className="min-h-screen flex flex-col bg-ivory-light">
-      <Navbar onReserveClick={() => {}} />
+      <Navbar />
       <main className="flex-1 pt-24 pb-20">
         <StorySection />
         <SpaceSection />
